@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('penetapan_tim_penyusuns', function (Blueprint $table) {
             $table->id();
-            $tablse->string('nama_PIC');
-            $tablse->string('surat_tugas');
-            $tablse->text('kriteria');
+            $table->string('nama_PIC');
+            $table->string('surat_tugas');
+            $table->text('kriteria');
             $table->timestamps();
         });
     }
