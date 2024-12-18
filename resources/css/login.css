@@ -1,0 +1,272 @@
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #024CAA;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #024CAA;
+    height: 100vh;
+    padding: 20px;
+}
+
+.left-section {
+    width: 40%;
+    padding: 20px;
+}
+
+.left-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.left-section .small-text {
+    text-transform: lowercase;
+}
+
+.left-section .text-warning {
+    color: #f59e42;
+}
+
+.benefits-list {
+    list-style: none;
+    padding: 0;
+}
+
+
+.benefit-icon {
+    width: 50px;
+    height: auto;
+}
+
+.benefits-list li {
+    display: flex;
+    align-items: start;
+    margin-bottom: 30px;
+}
+
+.benefits-list li div {
+    font-size: 1rem;
+    color: #333;
+}
+
+.benefits-list li strong {
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.social-login a {
+    text-decoration: none;
+    display: inline-block;
+    width: 48%;
+    text-align: center;
+    padding: 10px;
+    color: #fff;
+    font-size: 1rem;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+.social-login a.facebook {
+    background-color: #3b5998;
+}
+
+.social-login a.google {
+    background-color: #db4437;
+}
+
+.right-section {
+    width: 55%;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Register Form */
+.register-box {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.register-box h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: bold;
+    text-align: center;
+}
+
+.register-box input[type="text"],
+.register-box input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.register-box button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #f59e42;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.register-box button[type="submit"]:hover {
+    background-color: #e68729;
+}
+
+.register-box .text-center {
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.register-box .terms {
+    font-size: 0.9rem;
+    color: #777;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.register-box .terms a {
+    color: #f59e42;
+}
+
+.register-box .login {
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.register-box .login a {
+    color: #f59e42;
+    text-decoration: none;
+}
+
+/* Login Form */
+.login-box {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.login-box h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: bold;
+    text-align: center;
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.login-box button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #024CAA !important;
+    border: none;
+    color: #D4EBF8;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-box button[type="submit"]:hover {
+    background-color: #e68729;
+}
+
+.login-box .social-login a {
+    margin-bottom: 10px;
+}
+
+.login-box .terms {
+    font-size: 0.9rem;
+    color: #777;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.login-box .terms a {
+    color: #f59e42;
+}
+
+.login-box .register {
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.login-box .register a {
+    color: #f59e42;
+    text-decoration: none;
+}
+
+/* Logo container on login */
+.logo-container {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.logo-container img {
+    width: 300px;
+    height: auto;
+}
+
+h3 {
+    font-size: 2.5rem;
+    margin-top: 10px;
+    color: #fff;
+    font-weight: bold;
+}
+
+h3 span {
+    color: #fff;
+}
+
+p {
+    font-size: 1.2rem;
+    color: #f59e42;
+    margin-top: 10px;
+}
+
+.error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: -10px;
+}
+
+    
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .left-section, .right-section {
+        width: 100%;
+    }
+
+    .login-box, .register-box {
+        width: 100%;
+    }
+}

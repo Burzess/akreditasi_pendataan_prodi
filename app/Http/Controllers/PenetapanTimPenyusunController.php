@@ -29,23 +29,25 @@ class PenetapanTimPenyusunController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
+        $validatedData = $request->validate([
             'nama_PIC' => 'required|string|max:255',
+            'kriteria' => 'required|string|max:255',
             'surat_tugas' => 'required|file',
-            'kriteria' => 'required|string',
         ]);
 
-        // Upload file surat tugas
         $path = $request->file('surat_tugas')->store('surat_tugas');
 
         PenetapanTimPenyusun::create([
-            'nama_PIC' => $request->nama_PIC,
+            'nama_PIC' => $validatedData['nama_PIC'],
+            'kriteria' => $validatedData['kriteria'],
             'surat_tugas' => $path,
-            'kriteria' => $request->kriteria,
+            'created_by' => auth()->id(),
+            'updated_by' => auth()->id(),
         ]);
 
         return redirect()->route('penetapan_tim_penyusun.index')->with('success', 'Data berhasil ditambahkan.');
     }
+
 
     /**
      * Display the specified resource.
@@ -68,25 +70,29 @@ class PenetapanTimPenyusunController extends Controller
      */
     public function update(Request $request, PenetapanTimPenyusun $penetapanTimPenyusun)
     {
-        $request->validate([
+        $validatedData = $request->validate([
             'nama_PIC' => 'required|string|max:255',
-            'surat_tugas' => 'nullable|file',
             'kriteria' => 'required|string',
+            'surat_tugas' => 'nullable|file',
         ]);
 
-        // Update file surat tugas jika ada file baru
         if ($request->hasFile('surat_tugas')) {
-            $path = $request->file('surat_tugas')->store('surat_tugas');
-            $penetapanTimPenyusun->surat_tugas = $path;
+            if ($penetapanTimPenyusun->surat_tugas) {
+                Storage::delete($penetapanTimPenyusun->surat_tugas);
+            }
+            $validatedData['surat_tugas'] = $request->file('surat_tugas')->store('surat_tugas');
         }
 
         $penetapanTimPenyusun->update([
-            'nama_PIC' => $request->nama_PIC,
-            'kriteria' => $request->kriteria,
+            'nama_PIC' => $validatedData['nama_PIC'],
+            'kriteria' => $validatedData['kriteria'],
+            'surat_tugas' => $validatedData['surat_tugas'] ?? $penetapanTimPenyusun->surat_tugas,
+            'updated_by' => auth()->id(),
         ]);
 
         return redirect()->route('penetapan_tim_penyusun.index')->with('success', 'Data berhasil diperbarui.');
     }
+
 
     /**
      * Remove the specified resource from storage.

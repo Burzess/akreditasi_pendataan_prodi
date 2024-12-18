@@ -1,37 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="description" content="Deskripsi aplikasi">
+    <meta name="author" content="Nama Developer">
+    <meta name="keywords" content="Laravel, Aplikasi, Bootstrap">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Aplikasi Laravel')</title>
-    @vite('resources/js/app.js')
+    @vite(['resources/css/dashboard.css', 'resources/js/app.js'])
 </head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Navbar</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Features</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
 
-    <div class="container mt-4">
-        @yield('content')
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            {{-- Include Sidebar --}}
+            @include('layouts.sidebar')
+
+            {{-- Content Area --}}
+            <div class="main-content col-md-10 bg-light">
+                <div class="container py-4" style="padding: 40px;">
+                    @yield('content')
+                </div>
+            </div>
+
+            {{-- Footer --}}
+            {{-- <footer class="text-center mt-5">
+                <p>&copy; 2024 INFORMATIKA ITATS</p>
+            </footer> --}}
+        </div>
     </div>
 
-    <footer class="text-center mt-5">
-        <p>&copy; 2024 INFORMATIKA ITATS</p>
-    </footer>
 </body>
+
 </html>

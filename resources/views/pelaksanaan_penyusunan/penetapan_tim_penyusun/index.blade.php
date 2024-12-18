@@ -3,6 +3,9 @@
 @section('title', 'Daftar Tim Penyusun')
 
 @section('content')
+
+    @include('components.nav_pelaksanaan_penyusunan')
+
     <h1>Daftar Tim Penyusun</h1>
     <a href="{{ route('penetapan_tim_penyusun.create') }}" class="btn btn-primary mb-3">Tambah Data</a>
 
@@ -12,6 +15,7 @@
                 <th>#</th>
                 <th>Nama PIC</th>
                 <th>Kriteria</th>
+                <th>Surat Tugas</th>
                 <th>Aksi</th>
             </tr>
         </thead>
@@ -21,12 +25,14 @@
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $tim->nama_PIC }}</td>
                     <td>{{ $tim->kriteria }}</td>
+                    <td>{{ $tim->surat_tugas }}</td>
                     <td>
                         <a href="{{ route('penetapan_tim_penyusun.edit', $tim) }}" class="btn btn-warning btn-sm">Edit</a>
                         <form action="{{ route('penetapan_tim_penyusun.destroy', $tim) }}" method="POST" class="d-inline">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Yakin?')">Hapus</button>
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Yakin?')">Hapus</button>
                         </form>
                     </td>
                 </tr>

@@ -1,0 +1,27 @@
+.card {
+    height: 200px; /* Tetapkan tinggi tetap */
+    width: 100%; /* Gunakan lebar penuh kolom */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Pusatkan konten secara vertikal */
+    text-align: center; /* Pusatkan konten secara horizontal */
+    -webkit-transition: 0.5s ease;
+    transition: 0.5s;
+    cursor: pointer;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.card:hover{
+    -webkit-transform: scale(1.05);
+    transform: scale(1.05);
+}
+
+.card-title {
+    font-size: 1.5rem; /* Atur ukuran font judul */
+    margin-bottom: 10px; /* Spasi bawah */
+}
+
+.card-text {
+    font-size: 1rem; /* Atur ukuran font teks */
+}
