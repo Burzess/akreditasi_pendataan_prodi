@@ -39,8 +39,10 @@
                     <td>{{ $tim->nama_PIC }}</td>
                     <td>{{ $tim->kriteria }}</td>
                     <td>
-                        <a href="{{ asset('storage/' . $tim->surat_tugas) }}" class="btn btn-info btn-sm">Lihat Surat
-                            Tugas</a>
+                        <a href="#" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#fileModal"
+                            data-file="{{ asset('storage/surat_tugas/' . $tim->surat_tugas) }}">
+                            Lihat Surat Tugas
+                        </a>
                     </td>
                     <td>{{ $tim->created_by?->name ?? 'Tidak diketahui' }}</td>
                     <td>{{ $tim->created_by?->name ?? 'Tidak diketahui' }}</td>
@@ -65,28 +67,28 @@
     </div>
 
     <script>
-        // document.addEventListener('DOMContentLoaded', function() {
-        //     var fileModal = document.getElementById('fileModal');
-        //     fileModal.addEventListener('show.bs.modal', function(event) {
-        //         var button = event.relatedTarget;
-        //         var filePath = button.getAttribute('data-file'); // Ambil data-file
+        document.addEventListener('DOMContentLoaded', function() {
+            var fileModal = document.getElementById('fileModal');
+            fileModal.addEventListener('show.bs.modal', function(event) {
+                var button = event.relatedTarget;
+                var filePath = button.getAttribute('data-file');
 
         //         var fileExtension = filePath.split('.').pop().toLowerCase();
         //         var contentHtml = '';
 
-        //         if (fileExtension === 'pdf') {
-        //             contentHtml = '<iframe src="' + filePath + '" width="100%" height="500px"></iframe>';
-        //         } else if (fileExtension === 'docx' || fileExtension === 'doc') {
-        //             console.log(fileExtension)
-        //             // contentHtml = '<embed src="' + filePath + '" width="100%" height="500px">';
-        //             contentHtml = '<iframe src="https://docs.google.com/gview?url=' + filePath +
-        //                 '&embedded=true" width="100%" height="500px"></iframe>';
-        //         } else if (fileExtension === 'xlsx' || fileExtension === 'csv') {
-        //             contentHtml = '<iframe src="https://docs.google.com/gview?url=' + filePath +
-        //                 '&embedded=true" width="100%" height="500px"></iframe>';
-        //         } else {
-        //             contentHtml = '<p>File tidak dapat ditampilkan.</p>';
-        //         }
+                if (fileExtension === 'pdf') {
+                    contentHtml = '<iframe src="' + filePath + '" width="100%" height="500px"></iframe>';
+                } else if (fileExtension === 'docx' || fileExtension === 'doc') {
+                    console.log(filePath)
+                    // contentHtml = '<embed src="' + filePath + '" width="100%" height="500px">';
+                    contentHtml = '<iframe src="https://docs.google.com/gview?url=' + filePath +
+                        '&embedded=true" width="100%" height="500px"></iframe>';
+                } else if (fileExtension === 'xlsx' || fileExtension === 'csv') {
+                    contentHtml = '<iframe src="https://docs.google.com/gview?url=' + filePath +
+                        '&embedded=true" width="100%" height="500px"></iframe>';
+                } else {
+                    contentHtml = '<p>File tidak dapat ditampilkan.</p>';
+                }
 
         //         document.getElementById('fileContent').innerHTML = contentHtml;
         //     });

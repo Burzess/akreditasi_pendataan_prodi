@@ -6,6 +6,7 @@ use App\Models\PenetapanTimPenyusun;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
+
 class PenetapanTimPenyusunController extends Controller
 {
     /**
@@ -50,7 +51,11 @@ class PenetapanTimPenyusunController extends Controller
             'surat_tugas' => 'required|file',
         ]);
 
-        $path = $request->file('surat_tugas')->store('surat_tugas');
+        if (!Storage::disk('public')->exists('surat_tugas')) {
+            Storage::disk('public')->makeDirectory('surat_tugas');
+        }
+
+        $path = $request->file('surat_tugas')->store('surat_tugas', 'public');
 
         PenetapanTimPenyusun::create([
             'nama_PIC' => $validatedData['nama_PIC'],
@@ -60,7 +65,6 @@ class PenetapanTimPenyusunController extends Controller
 
         return redirect()->route('penetapan_tim_penyusun.index')->with('success', 'Data berhasil ditambahkan.');
     }
-
 
     /**
      * Display the specified resource.
