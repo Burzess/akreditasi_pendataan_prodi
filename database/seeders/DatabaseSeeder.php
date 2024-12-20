@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\PembagianTugas;
 use App\Models\PenetapanTimPenyusun;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -16,6 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
         PenetapanTimPenyusun::factory()->count(10)->create();
+        PembagianTugas::factory()->count(10)->create();
 
         User::factory()->create([
             'name' => 'Halim',

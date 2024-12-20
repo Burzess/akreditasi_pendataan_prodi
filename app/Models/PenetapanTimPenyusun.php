@@ -23,8 +23,6 @@ class PenetapanTimPenyusun extends Model
         'nama_PIC',
         'surat_tugas',
         'kriteria',
-        'created_by',
-        'updated_by',
     ];
 
     public function createdBy()
