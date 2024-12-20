@@ -9,18 +9,24 @@
                 <li class="nav-item">
                     <a class="nav-link {{ request()->is('penetapan-tim-penyusun') ? 'active' : '' }}"
                         href="{{ route('penetapan-tim-penyusun.index') }}">
+                    <a class="nav-link {{ request()->is('penetapan-tim-penyusun') ? 'active' : '' }}"
+                        href="{{ route('penetapan_tim_penyusun.index') }}">
                         Penetapan Tim Penyusun
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ request()->is('jadwal-kegiatan') ? 'active' : '' }}"
                         href="{{ route('jadwal-kegiatan.index') }}">
+                    <a class="nav-link {{ request()->is('jadwal-kegiatan') ? 'active' : '' }}"
+                        href="{{ route('jadwal_kegiatan.index') }}">
                         Jadwal Kegiatan
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link {{ request()->is('pembagian-tugas') ? 'active' : '' }}"
                         href="{{ route('pembagian-tugas.index') }}">
+                    <a class="nav-link {{ request()->is('pembagian-tugas') ? 'active' : '' }}"
+                        href="{{ route('pembagian_tugas.index') }}">
                         Pembagian Tugas
                     </a>
                 </li>

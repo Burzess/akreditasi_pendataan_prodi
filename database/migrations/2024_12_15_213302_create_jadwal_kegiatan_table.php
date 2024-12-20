@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('jadwal_kegiatans', function (Blueprint $table) {
+        Schema::create('jadwal_kegiatan', function (Blueprint $table) {
             $table->id();
-            $table->string('periode');
+            $table->string('judul');
+            $table->string('periode'); // Menambahkan kolom periode
+            $table->string('file_jadwal');
             $table->timestamps();
         });
     }
@@ -23,6 +25,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('jadwal_kegiatans');
+        Schema::dropIfExists('jadwal_kegiatan');
     }
 };
+

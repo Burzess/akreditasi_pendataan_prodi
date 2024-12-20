@@ -3,16 +3,27 @@
 @section('title', 'Daftar Tim Penyusun')
 
 @section('content')
-
     @include('components.nav_pelaksanaan_penyusunan')
 
-    <h1>Daftar Tim Penyusun</h1>
-    <a href="{{ route('penetapan_tim_penyusun.create') }}" class="btn btn-primary mb-3">Tambah Data</a>
+    <h1 class="mb-3 mt-2">Daftar Tim Penyusun</h1>
+    <nav aria-label="breadcrumb" class="mt-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Kerangka</a></li>
+            <li class="breadcrumb-item"><a href="#">Pelaksanaan Penyusunan</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Daftar Tim Penyusun</li>
+        </ol>
+    </nav>
+    <hr>
 
-    <table class="table table-bordered">
+    <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
+        <a href="{{ route('penetapan_tim_penyusun.create') }}" class="btn btn-success mb-3">Tambah Data</a>
+        <input type="text" id="searchInput" class="form-control w-25" placeholder="Cari tim..." onkeyup="searchTasks()">
+    </div>
+
+    <table class="table table-bordered" id="tasksTable">
         <thead>
             <tr>
-                <th>#</th>
+                <th>No</th>
                 <th>Nama PIC</th>
                 <th>Kriteria</th>
                 <th>Surat Tugas</th>
@@ -28,14 +39,17 @@
                     <td>{{ $tim->nama_PIC }}</td>
                     <td>{{ $tim->kriteria }}</td>
                     <td>
-                        <a href="{{ asset('storage/' . $tim->surat_tugas) }}" class="btn btn-info btn-sm">Lihat Surat
-                            Tugas</a>
+                        <a href="#" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#fileModal"
+                            data-file="{{ asset('storage/surat_tugas/' . $tim->surat_tugas) }}">
+                            Lihat Surat Tugas
+                        </a>
                     </td>
-                    <td>{{ $tim->createdBy?->name ?? 'Tidak diketahui' }}</td>
-                    <td>{{ $tim->updatedBy?->name ?? 'Tidak diketahui' }}</td>
+                    <td>{{ $tim->created_by?->name ?? 'Tidak diketahui' }}</td>
+                    <td>{{ $tim->created_by?->name ?? 'Tidak diketahui' }}</td>
                     <td>
-                        <a href="{{ route('penetapan_tim_penyusun.edit', $tim) }}" class="btn btn-warning btn-sm">Edit</a>
-                        <form action="{{ route('penetapan_tim_penyusun.destroy', $tim) }}" method="POST" class="d-inline">
+                        <a href="{{ route('penetapan_tim_penyusun.edit', $tim->id) }}" class="btn btn-warning btn-sm">Edit</a>
+
+                        <form action="{{ route('penetapan_tim_penyusun.destroy', $tim->id) }}" method="POST" class="d-inline">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm"
@@ -47,18 +61,9 @@
         </tbody>
     </table>
 
-    <div class="modal fade" id="fileModal" tabindex="-1" aria-labelledby="fileModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="fileModalLabel">Surat Tugas</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div id="fileContent"></div>
-                </div>
-            </div>
-        </div>
+    <!-- Menampilkan navigasi pagination -->
+    <div class="d-flex justify-content-center">
+        {{ $timPenyusuns->onEachSide(1)->links('pagination::bootstrap-4') }}
     </div>
 
     <script>
@@ -66,15 +71,15 @@
             var fileModal = document.getElementById('fileModal');
             fileModal.addEventListener('show.bs.modal', function(event) {
                 var button = event.relatedTarget;
-                var filePath = button.getAttribute('data-file'); // Ambil data-file
+                var filePath = button.getAttribute('data-file');
 
-                var fileExtension = filePath.split('.').pop().toLowerCase();
-                var contentHtml = '';
+        //         var fileExtension = filePath.split('.').pop().toLowerCase();
+        //         var contentHtml = '';
 
                 if (fileExtension === 'pdf') {
                     contentHtml = '<iframe src="' + filePath + '" width="100%" height="500px"></iframe>';
                 } else if (fileExtension === 'docx' || fileExtension === 'doc') {
-                    console.log(fileExtension)
+                    console.log(filePath)
                     // contentHtml = '<embed src="' + filePath + '" width="100%" height="500px">';
                     contentHtml = '<iframe src="https://docs.google.com/gview?url=' + filePath +
                         '&embedded=true" width="100%" height="500px"></iframe>';
@@ -85,9 +90,19 @@
                     contentHtml = '<p>File tidak dapat ditampilkan.</p>';
                 }
 
-                document.getElementById('fileContent').innerHTML = contentHtml;
-            });
-        });
+        //         document.getElementById('fileContent').innerHTML = contentHtml;
+        //     });
+        //
+
+        function searchTasks() {
+            const query = document.getElementById('searchInput').value;
+            fetch(`/pencarian-tim?query=${query}`)
+                .then(response => response.text())
+                .then(data => {
+                    // Hanya update bagian body tabel
+                    document.querySelector('#tasksTable tbody').innerHTML = data;
+                });
+        }
     </script>
 
 @endsection
