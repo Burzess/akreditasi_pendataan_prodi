@@ -7,19 +7,19 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="nav nav-tabs">
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('penetapan-tim-penyusun') ? 'active' : '' }}" 
+                    <a class="nav-link {{ request()->is('penetapan-tim-penyusun') ? 'active' : '' }}"
                         href="{{ route('penetapan-tim-penyusun.index') }}">
                         Penetapan Tim Penyusun
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('jadwal-kegiatan') ? 'active' : '' }}" 
+                    <a class="nav-link {{ request()->is('jadwal-kegiatan') ? 'active' : '' }}"
                         href="{{ route('jadwal-kegiatan.index') }}">
                         Jadwal Kegiatan
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->is('pembagian-tugas') ? 'active' : '' }}" 
+                    <a class="nav-link {{ request()->is('pembagian-tugas') ? 'active' : '' }}"
                         href="{{ route('pembagian-tugas.index') }}">
                         Pembagian Tugas
                     </a>
@@ -30,7 +30,7 @@
 </nav>
 
 
-{{-- 
+{{--
 <nav class="navbar navbar-expand-lg" style="background-color: #f8f9fa;">
     <div class="container-fluid">
         <ul class="nav nav-tabs" id="nav-tabs">
