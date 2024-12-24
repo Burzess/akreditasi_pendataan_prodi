@@ -29,7 +29,7 @@
                     <td>{{ $tim->kriteria }}</td>
                     <td>
                         <a href="#" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#fileModal"
-                            data-file="{{ asset('storage/surat_tugas/' . $tim->surat_tugas) }}">
+                            data-file="{{ asset('storage/' . $tim->surat_tugas) }}">
                             Lihat Surat Tugas
                         </a>
                     </td>
