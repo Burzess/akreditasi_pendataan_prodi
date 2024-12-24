@@ -17,9 +17,9 @@
             <ul class="dropdown-menu" aria-labelledby="kerangkaDropdown">
                 <li><a class="dropdown-item" href="{{ route('kerangka.evaluasi_diri_dan _pengembangan') }}">Evaluasi Diri & Pengembangan</a></li>
                 <li><a class="dropdown-item" href="{{ route('kerangka.konsep_evaluasi_diri') }}">Konsep Evaluasi Diri</a></li>
-                <li><a class="dropdown-item" href="#">Indikator Kinerja dan Kualitas</a></li>
-                <li><a class="dropdown-item" href="#">Langkah-langkah Penyusunan</a></li>
-                <li><a class="dropdown-item" href="{{ route('penetapan-tim-penyusun.index') }}">Pelaksanaan Penyusunan</a></li>
+                <li><a class="dropdown-item" href="{{ route('kerangka.indikator_kinerja')}}">Indikator Kinerja dan Kualitas</a></li>
+                <li><a class="dropdown-item" href="{{ route('kerangka.langkah_penyusunan')}}">Langkah-langkah Penyusunan</a></li>
+                <li><a class="dropdown-item" href="{{ route('penetapan_tim_penyusun.index') }}">Pelaksanaan Penyusunan</a></li>
             </ul>
         </li>
         <!-- Struktur Laporan Dropdown -->
@@ -29,7 +29,7 @@
             </a>
             <ul class="dropdown-menu" aria-labelledby="strukturDropdown">
                 <li>
-                    <a class="dropdown-item" href="#">Pendahuluan</a>
+                    <a class="dropdown-item" href="{{ route('pendahuluan.index')}}">Pendahuluan</a>
                     {{-- <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="#">Dasar Penyusunan</a></li>
                         <li><a class="dropdown-item" href="#">Tim Penyusun dan Tanggungjawabnya</a></li>

@@ -14,16 +14,30 @@ class PenetapanTimPenyusunController extends Controller
      */
     public function index()
     {
-        $timPenyusuns = PenetapanTimPenyusun::all();
+        $timPenyusuns = PenetapanTimPenyusun::paginate(5);
         return view('penetapan_tim_penyusun.index', compact('timPenyusuns'));
     }
 
+    public function search(Request $request)
+    {
+        $searchTerm = $request->input('query');
+
+        // Menggunakan paginasi dengan pencarian
+        $timPenyusuns = PenetapanTimPenyusun::where('nama_PIC', 'like', "%$searchTerm%")
+            ->orWhere('createdBy', 'like', "%$searchTerm%")
+            ->orWhere('updatedBy', 'like', "%$searchTerm%")
+            ->orWhere('kriteria', 'like', "%$searchTerm%")
+            ->paginate(5);  // Tentukan jumlah item per halaman
+
+        // Return hanya body tabel
+        return view('penetapan_tim_penyusun.partial_table_penetapan', compact('penetapan_tim_penyusun'));
+    }
     /**
      * Show the form for creating a new resource.
      */
     public function create()
     {
-        return view('penetapan_tim_penyusun.create');
+        return view('penetapan_tim_penyusun.form_penetapan');
     }
 
     /**
@@ -65,33 +79,43 @@ class PenetapanTimPenyusunController extends Controller
      */
     public function edit(PenetapanTimPenyusun $penetapanTimPenyusun)
     {
-        return view('penetapan_tim_penyusun.edit', compact('penetapanTimPenyusun'));
+        return view('penetapan_tim_penyusun.form_penetapan', ['tim' => $penetapanTimPenyusun]);
     }
+
 
     /**
      * Update the specified resource in storage.
      */
     public function update(Request $request, PenetapanTimPenyusun $penetapanTimPenyusun)
-    {
-        $validatedData = $request->validate([
-            'nama_PIC' => 'required|string|max:255',
-            'kriteria' => 'required|string',
-            'surat_tugas' => 'nullable|file',
-        ]);
+{
+    $validatedData = $request->validate([
+        'nama_PIC' => 'required|string|max:255',
+        'kriteria' => 'required|string',
+        'surat_tugas' => 'nullable|file|mimes:pdf,doc,docx|max:2048',
+    ]);
 
-        if ($request->hasFile('surat_tugas')) {
-            if ($penetapanTimPenyusun->surat_tugas) {
-                Storage::delete($penetapanTimPenyusun->surat_tugas);
+    if ($request->hasFile('surat_tugas')) {
+        // Hapus file lama jika ada
+        if ($penetapanTimPenyusun->surat_tugas) {
+            $isDeleted = Storage::delete($penetapanTimPenyusun->surat_tugas);
+            if (!$isDeleted) {
+                // Tangani jika file gagal dihapus
+                dd('Penghapusan file gagal');
             }
-            $validatedData['surat_tugas'] = $request->file('surat_tugas')->store('surat_tugas');
         }
+        // Simpan file baru
+        $validatedData['surat_tugas'] = $request->file('surat_tugas')->store('surat_tugas');
+    } else {
+        // Jika tidak ada file yang diunggah, gunakan path file yang lama
+        $validatedData['surat_tugas'] = $penetapanTimPenyusun->surat_tugas;
+    }
 
-        $penetapanTimPenyusun->update([
-            'nama_PIC' => $validatedData['nama_PIC'],
-            'kriteria' => $validatedData['kriteria'],
-            'surat_tugas' => $validatedData['surat_tugas'] ?? $penetapanTimPenyusun->surat_tugas,
-            'updated_by' => auth()->id(),
-        ]);
+    // Update model
+    $penetapanTimPenyusun->update([
+        'nama_PIC' => $validatedData['nama_PIC'],
+        'kriteria' => $validatedData['kriteria'],
+        'surat_tugas' => $validatedData['surat_tugas'],
+    ]);
 
         return redirect()->route('penetapan_tim_penyusun.index')->with('success', 'Data berhasil diperbarui.');
     }
