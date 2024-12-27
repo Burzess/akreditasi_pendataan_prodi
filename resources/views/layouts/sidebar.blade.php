@@ -40,7 +40,7 @@
                     <a href="#" class="dropdown-item dropdown-toggle" id="laporanEvaluasiDropdown">Laporan Evaluasi Diri</a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="#">Kondisi External</a></li>
-                        <li><a class="dropdown-item" href="#">Profit Unit Pengelola Program Studi</a></li>
+                        <li><a class="dropdown-item" href="{{ route('profit_unit.index')}}">Profit Unit Pengelola Program Studi</a></li>
                         <li><a class="dropdown-item" href="#">Kriteria</a></li>
                         <li><a class="dropdown-item" href="#">Suplemen Program Studi</a></li>
                         <li><a class="dropdown-item" href="#">Analisis dan Penetapan Program Pengembangan Unit Pengelola</a></li>
