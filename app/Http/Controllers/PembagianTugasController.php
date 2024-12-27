@@ -39,13 +39,21 @@ class PembagianTugasController extends Controller
 
     public function store(Request $request)
     {
+        Log::info($request);
         $request->validate([
             'nama_PIC' => 'required|string|max:255',
             'nama_anggota' => 'required|string|max:255',
             'kriteria_tugas' => 'required|string|max:255',
+            'custom_kriteria' => 'nullable|string|max:255'
         ]);
 
-        PembagianTugas::create($request->all());
+        $kriteria = $request->kriteria_tugas === 'lainnya' ? $request->custom_kriteria : $request->kriteria_tugas;
+
+        PembagianTugas::create([
+            'nama_PIC' => $request->nama_PIC,
+            'nama_anggota' => $request->nama_anggota,
+            'kriteria_tugas' => $kriteria,
+        ]);
 
         return redirect()->route('pembagian_tugas.index')->with('success', 'Tugas berhasil ditambahkan.');
     }
@@ -61,13 +69,19 @@ class PembagianTugasController extends Controller
             'nama_PIC' => 'required|string|max:255',
             'nama_anggota' => 'required|string|max:255',
             'kriteria_tugas' => 'required|string|max:255',
+            'custom_kriteria' => 'nullable|string|max:255'
         ]);
 
-        $pembagian_tugas->update($request->all());
+        $kriteria = $request->kriteria_tugas === 'lainnya' ? $request->custom_kriteria : $request->kriteria_tugas;
+
+        $pembagian_tugas->update([
+            'nama_PIC' => $request->nama_PIC,
+            'nama_anggota' => $request->nama_anggota,
+            'kriteria_tugas' => $kriteria,
+        ]);
 
         return redirect()->route('pembagian_tugas.index')->with('success', 'Tugas berhasil diperbarui.');
     }
-
 
 
     /**
@@ -75,6 +89,9 @@ class PembagianTugasController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $data = PembagianTugas::findOrFail($id);
+        $data->delete();
+
+        return redirect()->route('pembagian_tugas.index')->with('success', 'Data berhasil dihapus.');
     }
 }

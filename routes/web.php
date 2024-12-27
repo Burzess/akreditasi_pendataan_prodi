@@ -64,10 +64,69 @@ Route::get('/pelaksanaan-penyusunan', function () {
 })->name('pelaksanaan-penyusunan');
 
 
-
 Route::get('/pendahuluan', function() {
     return view('pendahuluan.index');
 })->name('pendahuluan.index');
 
+Route::get('/kondisi_external', function() {
+    return view('kondisi_external.index');
+})->name('kondisi_external.index');
+
+Route::get('/kriteria', function () {
+    return redirect('/kriteria/c1');
+})->name('kriteria.redirect');
+
+//------- Kriteria C1 ---------------
+
+Route::get('/kriteria/c1', function () {
+    return view('kriteria.c1.index');
+})->name('kriteria.c1.index');
+
+Route::get('/kriteria/c1/penetapan', function () {
+    return view('kriteria.c1.penetapan');
+})->name('kriteria.c1.penetapan');
+
+Route::get('/kriteria/c1/pelaksanaan', function () {
+    return view('kriteria.c1.pelaksanaan');
+})->name('kriteria.c1.pelaksanaan');
+
+//-------- Kriteria C2 ---------------
+
+Route::get('/kriteria/c12', function () {
+    return view('kriteria.c2.index');
+})->name('kriteria.c2.index');
+
+Route::get('/kriteria/c3', function () {
+    return view('kriteria.c3.index');
+})->name('kriteria.c3.index');
+
+Route::get('/kriteria/c4', function () {
+    return view('kriteria.c4.index');
+})->name('kriteria.c4.index');
+
+Route::get('/kriteria/c5', function () {
+    return view('kriteria.c5.index');
+})->name('kriteria.c5.index');
+
+Route::get('/kriteria/c6', function () {
+    return view('kriteria.c6.index');
+})->name('kriteria.c6.index');
+
+Route::get('/kriteria/c7', function () {
+    return view('kriteria.c7.index');
+})->name('kriteria.c7.index');
+
+Route::get('/kriteria/c8', function () {
+    return view('kriteria.c8.index');
+})->name('kriteria.c8.index');
+
+Route::get('/kriteria/c9', function () {
+    return view('kriteria.c9.index');
+})->name('kriteria.c9.index');
+
 
 Route::resource('pendahuluan', PendahuluanController::class);
+
+Route::get('/profit_unit', function() {
+    return view('profit_unit.index');
+})->name('profit_unit.index');
