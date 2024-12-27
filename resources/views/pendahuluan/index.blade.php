@@ -48,9 +48,7 @@
         <form action="{{ route('jadwal_kegiatan.uploadTimPenyusun') }}" method="POST">
             @csrf
             <div class="mb-3 mt-4">
-                <label for="tim_penyusun" class="form-label" style="font-weight: bold; font-size:18pt;">Tim Penyusun &
-                    Tanggung
-                    Jawabnya</label>
+                <label for="tim_penyusun" class="form-label" style="font-weight: bold; font-size:18pt;">Tim Penyusun & Tanggung Jawabnya</label>
                 <textarea name="tim_penyusun" id="tim_penyusun" class="form-control"
                     placeholder="Masukkan tim penyusun dan tanggung jawabnya..." rows="5" required></textarea>
             </div>
