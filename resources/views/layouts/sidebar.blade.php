@@ -53,7 +53,10 @@
             <a href="#" class="nav-link text-light"><i class="fas fa-cogs"></i> Settings</a>
         </li>
         <li class="nav-item my-2">
-            <a href="#" class="nav-link text-light"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit"class="nav-link text-light"><i class="fas fa-sign-out-alt"></i>Logout</button>
+            </form>
         </li>
     </ul>
 </div>

@@ -1,15 +1,22 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\JadwalKegiatanController;
 use App\Http\Controllers\PembagianTugasController;
+use App\Http\Controllers\PendahuluanController;
 use App\Models\PembagianTugas;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PenetapanTimPenyusunController;
 
 Route::get('/', function () {
-
     return view('dashboard');
-})->name('dashboard');
+})->middleware('auth')->name('dashboard');
+
+Route::get('register', [AuthController::class, 'showRegisterForm'])->name('register');
+Route::post('register', [AuthController::class, 'register']);
+Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('login', [AuthController::class, 'login']);
+Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::prefix('kerangka')->group(function () {
     Route::get('/evaluas diri & pengembangan', function () {
@@ -26,12 +33,9 @@ Route::prefix('kerangka')->group(function () {
     })->name('kerangka.langkah_penyusunan');
 });
 
-// For displaying the edit form
-// Route::get('/penetapan_tim/{id}/edit', [PenetapanTimPenyusunController::class, 'edit'])->name('penetapan_tim.edit');
-
-// // For updating the data
-// Route::put('/penetapan_tim/{id}', [PenetapanTimPenyusunController::class, 'update'])->name('penetapan_tim.update');
-
+Route::get('/identitas_tim_penyusun', function(){
+    return view('identitas_tim_penyusun');
+})->name('idm');
 
 // ROUTE PENETAPAN TIM PENYUSUN
 // Route::resource('penetapan_tim_penyusun', PenetapanTimPenyusunController::class);
@@ -65,7 +69,5 @@ Route::get('/pendahuluan', function() {
     return view('pendahuluan.index');
 })->name('pendahuluan.index');
 
-Route::post('/jadwal-kegiatan/upload-dasar-penyusunan', [JadwalKegiatanController::class, 'uploadDasarPenyusunan'])->name('jadwal_kegiatan.uploadDasarPenyusunan');
-Route::post('/jadwal-kegiatan/upload-tim-penyusun', [JadwalKegiatanController::class, 'uploadTimPenyusun'])->name('jadwal_kegiatan.uploadTimPenyusun');
-Route::post('/jadwal-kegiatan/upload-mekanisme-kerja', [JadwalKegiatanController::class, 'uploadMekanismeKerja'])->name('jadwal_kegiatan.uploadMekanismeKerja');
 
+Route::resource('pendahuluan', PendahuluanController::class);
