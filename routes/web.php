@@ -124,3 +124,7 @@ Route::post('/jadwal-kegiatan/upload-dasar-penyusunan', [JadwalKegiatanControlle
 Route::post('/jadwal-kegiatan/upload-tim-penyusun', [JadwalKegiatanController::class, 'uploadTimPenyusun'])->name('jadwal_kegiatan.uploadTimPenyusun');
 Route::post('/jadwal-kegiatan/upload-mekanisme-kerja', [JadwalKegiatanController::class, 'uploadMekanismeKerja'])->name('jadwal_kegiatan.uploadMekanismeKerja');
 
+
+Route::get('/profit_unit', function() {
+    return view('profit_unit.index');
+})->name('profit_unit.index');
