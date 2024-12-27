@@ -142,3 +142,7 @@ Route::resource('pendahuluan', PendahuluanController::class);
 Route::get('/profil_unit', function() {
     return view('profil_unit.index');
 })->name('profil_unit.index');
+
+Route::get('/identitas_pengusul', function() {
+    return view('identitas_pengusul.index');
+})->name('identitas_pengusul.index');
