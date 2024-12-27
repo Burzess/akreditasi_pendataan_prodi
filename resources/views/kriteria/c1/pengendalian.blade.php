@@ -11,7 +11,7 @@
             <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
             <li class="breadcrumb-item"><a href="#">Laporan Evaluasi Diri</a></li>
             <li class="breadcrumb-item"><a href="#">Kriteria</a></li>
-            <li class="breadcrumb-item"><a href="#">C.1</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('kriteria.c1.index')}}">C.1</a></li>
             <li class="breadcrumb-item active" aria-current="page">Pengendalian</li>
         </ol>
     </nav>
@@ -31,25 +31,29 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($iku as $iku)
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td>{{ $iku->keterangan }}</td>
-                        <td>{{ $iku->target }}</td>
-                        <td>{{ $iku->capaian }}</td>
-                        <td>{{ $iku->created_by?->name ?? 'Tidak diketahui' }}</td>
-                        <td>
-                            <a href="#" class="btn btn-warning btn-sm">Edit</a>
+                {{-- @forelse ($ikus as $iku)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $iku->keterangan }}</td>
+                    <td>{{ $iku->target }}</td>
+                    <td>{{ $iku->capaian }}</td>
+                    <td>{{ $iku->created_by?->name ?? 'Tidak diketahui' }}</td>
+                    <td>
+                        <a href="#" class="btn btn-warning btn-sm">Edit</a>
 
-                            <form action="#" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm"
-                                    onclick="return confirm('Yakin?')">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
-                @endforeach
+                        <form action="#" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Yakin?')">Hapus</button>
+                        </form>
+                    </td>
+                </tr> --}}
+                {{-- @empty --}}
+                <tr>
+                    <td colspan="6" class="text-center">Data IKU tidak tersedia.</td>
+                </tr>
+                {{-- @endforelse --}}
             </tbody>
         </table>
 
@@ -66,7 +70,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($ikt as $ikt)
+                {{-- @foreach ($ikt as $ikt)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $ikt->keterangan }}</td>
@@ -84,7 +88,10 @@
                             </form>
                         </td>
                     </tr>
-                @endforeach
+                @endforeach --}}
+                <tr>
+                    <td colspan="6" class="text-center">Data IKU tidak tersedia.</td>
+                </tr>
             </tbody>
         </table>
 

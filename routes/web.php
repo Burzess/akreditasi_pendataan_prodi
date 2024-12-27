@@ -10,7 +10,7 @@ use App\Http\Controllers\PenetapanTimPenyusunController;
 
 Route::get('/', function () {
     return view('dashboard');
-})->middleware('auth')->name('dashboard');
+})->name('dashboard');
 
 Route::get('register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('register', [AuthController::class, 'register']);
@@ -90,6 +90,18 @@ Route::get('/kriteria/c1/pelaksanaan', function () {
     return view('kriteria.c1.pelaksanaan');
 })->name('kriteria.c1.pelaksanaan');
 
+Route::get('/kriteria/c1/evaluasi', function () {
+    return view('kriteria.c1.evaluasi');
+})->name('kriteria.c1.evaluasi');
+
+Route::get('/kriteria/c1/pengendalian', function () {
+    return view('kriteria.c1.pengendalian');
+})->name('kriteria.c1.pengendalian');
+
+Route::get('/kriteria/c1/peningkatan', function () {
+    return view('kriteria.c1.peningkatan');
+})->name('kriteria.c1.peningkatan');
+
 //-------- Kriteria C2 ---------------
 
 Route::get('/kriteria/c12', function () {
@@ -127,6 +139,6 @@ Route::get('/kriteria/c9', function () {
 
 Route::resource('pendahuluan', PendahuluanController::class);
 
-Route::get('/profit_unit', function() {
-    return view('profit_unit.index');
-})->name('profit_unit.index');
+Route::get('/profil_unit', function() {
+    return view('profil_unit.index');
+})->name('profil_unit.index');
