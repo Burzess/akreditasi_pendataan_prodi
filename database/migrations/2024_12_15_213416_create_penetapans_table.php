@@ -17,8 +17,6 @@ return new class extends Migration
             $table->string('RENOP');
             $table->string('SK');
             $table->string('standar_mutu');
-            $table->text('IKU');
-            $table->text('IKT');
             $table->timestamps();
         });
     }

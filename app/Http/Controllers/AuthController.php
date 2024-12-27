@@ -21,6 +21,8 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
+        ], [
+            'password.min' => 'kurang anjir harus 8 karakter'
         ]);
 
         User::create([

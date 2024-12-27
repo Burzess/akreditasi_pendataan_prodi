@@ -10,8 +10,7 @@
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
             <li class="breadcrumb-item"><a href="#">Laporan Evaluasi Diri</a></li>
-            <li class="breadcrumb-item"><a href="#">Kriteria</a></li>
-            <li class="breadcrumb-item"><a href="#">C.1</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('kriteria.c1.index')}}">Kriteria - C.1</a></li>
             <li class="breadcrumb-item active" aria-current="page">Evaluasi</li>
         </ol>
     </nav>
@@ -31,25 +30,29 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($iku as $iku)
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td>{{ $iku->keterangan }}</td>
-                        <td>{{ $iku->target }}</td>
-                        <td>{{ $iku->capaian }}</td>
-                        <td>{{ $iku->created_by?->name ?? 'Tidak diketahui' }}</td>
-                        <td>
-                            <a href="#" class="btn btn-warning btn-sm">Edit</a>
+                {{-- @forelse ($ikus as $iku)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $iku->keterangan }}</td>
+                    <td>{{ $iku->target }}</td>
+                    <td>{{ $iku->capaian }}</td>
+                    <td>{{ $iku->created_by?->name ?? 'Tidak diketahui' }}</td>
+                    <td>
+                        <a href="#" class="btn btn-warning btn-sm">Edit</a>
 
-                            <form action="#" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm"
-                                    onclick="return confirm('Yakin?')">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
-                @endforeach
+                        <form action="#" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Yakin?')">Hapus</button>
+                        </form>
+                    </td>
+                </tr> --}}
+                {{-- @empty --}}
+                <tr>
+                    <td colspan="6" class="text-center">Data IKU tidak tersedia.</td>
+                </tr>
+                {{-- @endforelse --}}
             </tbody>
         </table>
 
@@ -66,7 +69,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($ikt as $ikt)
+                {{-- @foreach ($ikt as $ikt)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $ikt->keterangan }}</td>
@@ -84,7 +87,10 @@
                             </form>
                         </td>
                     </tr>
-                @endforeach
+                @endforeach --}}
+                <tr>
+                    <td colspan="6" class="text-center">Data IKU tidak tersedia.</td>
+                </tr>
             </tbody>
         </table>
 
@@ -100,15 +106,19 @@
                         <!-- Upload AMI -->
                         <div class="mb-3">
                             <label for="ami" class="form-label fw-bold">Laporan AMI</label>
-                            <input type="file" class="form-control" id="ami" name="ami" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
-                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png, .xls</small>
+                            <input type="file" class="form-control" id="ami" name="ami"
+                                accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
+                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png,
+                                .xls</small>
                         </div>
 
                         <!-- Upload Survey -->
                         <div class="mb-3">
                             <label for="survey" class="form-label fw-bold">Laporan Survey</label>
-                            <input type="file" class="form-control" id="survey" name="lap_survey" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
-                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png, .xls</small>
+                            <input type="file" class="form-control" id="survey" name="lap_survey"
+                                accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
+                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png,
+                                .xls</small>
                         </div>
 
                         <div class="d-flex justify-content-end">

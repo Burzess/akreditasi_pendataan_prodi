@@ -32,7 +32,7 @@ class PendahuluanController extends Controller
             'mekanisme_kerja' => $request->mekanisme_kerja,
         ]);
 
-        return redirect()->back()->with('success', 'Data berhasil ditambahkan!');
+        return redirect('pendahuluan')->with('success', 'Data berhasil ditambahkan!');
     }
 
     public function edit($id)

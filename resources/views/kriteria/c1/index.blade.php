@@ -41,7 +41,7 @@
             </div>
             <!-- Card 3 -->
             <div class="col-md-4 mb-3">
-                <a href="#" class="text-decoration-none">
+                <a href="{{ route('kriteria.c1.evaluasi')}}" class="text-decoration-none">
                     <div class="card text-center shadow-sm bg-warning text-white d-flex flex-column" style="min-height: 150px;">
                         <div class="card-body">
                             <h5 class="card-title text-white">Evaluasi</h5>
@@ -52,7 +52,7 @@
             </div>
             <!-- Card 4 -->
             <div class="col-md-4 mb-3">
-                <a href="#" class="text-decoration-none">
+                <a href="{{ route('kriteria.c1.pengendalian')}}" class="text-decoration-none">
                     <div class="card text-center shadow-sm bg-primary text-white d-flex flex-column" style="min-height: 150px;">
                         <div class="card-body">
                             <h5 class="card-title text-white">Pengendalian</h5>
@@ -63,7 +63,7 @@
             </div>
             <!-- Card 5 -->
             <div class="col-md-4 mb-3">
-                <a href="#" class="text-decoration-none">
+                <a href="{{ route('kriteria.c1.peningkatan')}}" class="text-decoration-none">
                     <div class="card text-center shadow-sm bg-success text-white d-flex flex-column" style="min-height: 150px;">
                         <div class="card-body">
                             <h5 class="card-title text-white">Peningkatan</h5>
