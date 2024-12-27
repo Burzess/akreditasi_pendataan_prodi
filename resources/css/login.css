@@ -15,6 +15,15 @@ body {
     padding: 20px;
 }
 
+.container-fluid {
+    background-color: #024CAA;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
 .left-section {
     width: 40%;
     padding: 20px;

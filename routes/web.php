@@ -1,15 +1,22 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\JadwalKegiatanController;
 use App\Http\Controllers\PembagianTugasController;
+use App\Http\Controllers\PendahuluanController;
 use App\Models\PembagianTugas;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PenetapanTimPenyusunController;
 
 Route::get('/', function () {
-
     return view('dashboard');
-})->name('dashboard');
+})->middleware('auth')->name('dashboard');
+
+Route::get('register', [AuthController::class, 'showRegisterForm'])->name('register');
+Route::post('register', [AuthController::class, 'register']);
+Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('login', [AuthController::class, 'login']);
+Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::prefix('kerangka')->group(function () {
     Route::get('/evaluas diri & pengembangan', function () {
@@ -26,12 +33,9 @@ Route::prefix('kerangka')->group(function () {
     })->name('kerangka.langkah_penyusunan');
 });
 
-// For displaying the edit form
-// Route::get('/penetapan_tim/{id}/edit', [PenetapanTimPenyusunController::class, 'edit'])->name('penetapan_tim.edit');
-
-// // For updating the data
-// Route::put('/penetapan_tim/{id}', [PenetapanTimPenyusunController::class, 'update'])->name('penetapan_tim.update');
-
+Route::get('/identitas_tim_penyusun', function(){
+    return view('identitas_tim_penyusun');
+})->name('idm');
 
 // ROUTE PENETAPAN TIM PENYUSUN
 // Route::resource('penetapan_tim_penyusun', PenetapanTimPenyusunController::class);
@@ -60,16 +64,73 @@ Route::get('/pelaksanaan-penyusunan', function () {
 })->name('pelaksanaan-penyusunan');
 
 
-
 Route::get('/pendahuluan', function() {
     return view('pendahuluan.index');
 })->name('pendahuluan.index');
 
-Route::post('/jadwal-kegiatan/upload-dasar-penyusunan', [JadwalKegiatanController::class, 'uploadDasarPenyusunan'])->name('jadwal_kegiatan.uploadDasarPenyusunan');
-Route::post('/jadwal-kegiatan/upload-tim-penyusun', [JadwalKegiatanController::class, 'uploadTimPenyusun'])->name('jadwal_kegiatan.uploadTimPenyusun');
-Route::post('/jadwal-kegiatan/upload-mekanisme-kerja', [JadwalKegiatanController::class, 'uploadMekanismeKerja'])->name('jadwal_kegiatan.uploadMekanismeKerja');
+Route::get('/kondisi_external', function() {
+    return view('kondisi_external.index');
+})->name('kondisi_external.index');
 
+Route::get('/kriteria', function () {
+    return redirect('/kriteria/c1');
+})->name('kriteria.redirect');
+
+//------- Kriteria C1 ---------------
+
+Route::get('/kriteria/c1', function () {
+    return view('kriteria.c1.index');
+})->name('kriteria.c1.index');
+
+Route::get('/kriteria/c1/penetapan', function () {
+    return view('kriteria.c1.penetapan');
+})->name('kriteria.c1.penetapan');
+
+Route::get('/kriteria/c1/pelaksanaan', function () {
+    return view('kriteria.c1.pelaksanaan');
+})->name('kriteria.c1.pelaksanaan');
+
+//-------- Kriteria C2 ---------------
+
+Route::get('/kriteria/c12', function () {
+    return view('kriteria.c2.index');
+})->name('kriteria.c2.index');
+
+Route::get('/kriteria/c3', function () {
+    return view('kriteria.c3.index');
+})->name('kriteria.c3.index');
+
+Route::get('/kriteria/c4', function () {
+    return view('kriteria.c4.index');
+})->name('kriteria.c4.index');
+
+Route::get('/kriteria/c5', function () {
+    return view('kriteria.c5.index');
+})->name('kriteria.c5.index');
+
+Route::get('/kriteria/c6', function () {
+    return view('kriteria.c6.index');
+})->name('kriteria.c6.index');
+
+Route::get('/kriteria/c7', function () {
+    return view('kriteria.c7.index');
+})->name('kriteria.c7.index');
+
+Route::get('/kriteria/c8', function () {
+    return view('kriteria.c8.index');
+})->name('kriteria.c8.index');
+
+Route::get('/kriteria/c9', function () {
+    return view('kriteria.c9.index');
+})->name('kriteria.c9.index');
+
+
+Route::resource('pendahuluan', PendahuluanController::class);
 
 Route::get('/profit_unit', function() {
     return view('profit_unit.index');
 })->name('profit_unit.index');
+
+Route::get('/identitas_pengusul', function() {
+    return view('identitas_pengusul.index');
+})->name('identitas_pengusul.index');

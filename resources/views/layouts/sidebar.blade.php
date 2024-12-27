@@ -39,12 +39,12 @@
                 <li class="dropdown-submenu">
                     <a href="#" class="dropdown-item dropdown-toggle" id="laporanEvaluasiDropdown">Laporan Evaluasi Diri</a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Kondisi External</a></li>
-                        <li><a class="dropdown-item" href="{{ route('profit_unit.index')}}">Profit Unit Pengelola Program Studi</a></li>
-                        <li><a class="dropdown-item" href="#">Kriteria</a></li>
+                        <li><a class="dropdown-item" href="{{ route('kondisi_external.index')}}">Kondisi External</a></li>
+                        <li><a class="dropdown-item" href="#">Profit Unit Pengelola Program Studi</a></li>
+                        <li><a class="dropdown-item" href="{{ route('kriteria.c1.index')}}">Kriteria</a></li>
                         <li><a class="dropdown-item" href="#">Suplemen Program Studi</a></li>
                         <li><a class="dropdown-item" href="#">Analisis dan Penetapan Program Pengembangan Unit Pengelola</a></li>
-                        <li><a class="dropdown-item" href="#">Penutup</a></li>
+                        <li><a class="dropdown-item" href="{{ route('identitas_pengusul.index')}}">Identitas Pengusul</a></li>
                     </ul>
                 </li>
             </ul>
@@ -53,7 +53,10 @@
             <a href="#" class="nav-link text-light"><i class="fas fa-cogs"></i> Settings</a>
         </li>
         <li class="nav-item my-2">
-            <a href="#" class="nav-link text-light"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit"class="nav-link text-light"><i class="fas fa-sign-out-alt"></i>Logout</button>
+            </form>
         </li>
     </ul>
 </div>
