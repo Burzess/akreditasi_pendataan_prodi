@@ -1,4 +1,4 @@
-@extends('dashboard')
+@extends('layouts.app')
 
 @section('title', 'Daftar Pendahuluan')
 
@@ -31,6 +31,8 @@
                         <th>Dasar Penyusunan</th>
                         <th>Tim Penyusun & Tanggung Jawabnya</th>
                         <th>Mekanisme Kerja Penyusunan</th>
+                        <th>Di Buat Oleh</th>
+                        <th>Di Ubah Oleh</th>
                         <th>Action</th>
                     </tr>
                 </thead>
@@ -40,7 +42,7 @@
                             <td>{{ $loop->iteration }}</td>
                             <!-- Dasar Penyusunan -->
                             <td style="white-space: pre-wrap; word-wrap: break-word;">
-                                {{ Str::limit($pendahuluan->dasar_penyusunan, 100, '...') }}
+                                {!! nl2br(Str::limit($pendahuluan->dasar_penyusunan, 100, '...')) !!}
                                 @if (strlen($pendahuluan->dasar_penyusunan) > 100)
                                     <a href="#" data-bs-toggle="modal"
                                         data-bs-target="#detailModal-{{ $pendahuluan->id }}-dasar">Read More</a>
@@ -48,7 +50,7 @@
                             </td>
                             <!-- Tim Penyusun -->
                             <td style="white-space: pre-wrap; word-wrap: break-word;">
-                                {{ Str::limit($pendahuluan->tim_penyusun_dan_tanggung_jawabnya, 100) }}
+                                {!! nl2br(Str::limit($pendahuluan->tim_penyusun_dan_tanggung_jawabnya, 100)) !!}
                                 @if (strlen($pendahuluan->tim_penyusun_dan_tanggung_jawabnya) > 100)
                                     <a href="#" data-bs-toggle="modal"
                                         data-bs-target="#detailModal-{{ $pendahuluan->id }}-tim">Read More</a>
@@ -56,12 +58,16 @@
                             </td>
                             <!-- Mekanisme Kerja -->
                             <td style="white-space: pre-wrap; word-wrap: break-word;">
-                                {{ Str::limit($pendahuluan->mekanisme_kerja, 100, '...',) }}
+                                {!! nl2br(Str::limit($pendahuluan->mekanisme_kerja, 100, '...')) !!}
                                 @if (strlen($pendahuluan->mekanisme_kerja) > 100)
                                     <a href="#" data-bs-toggle="modal"
                                         data-bs-target="#detailModal-{{ $pendahuluan->id }}-mekanisme">Read More</a>
                                 @endif
                             </td>
+                            <!-- Di Buat Oleh -->
+                            <td>{{ $pendahuluan->createdBy->name ?? '-' }}</td>
+                            <!-- Di Ubah Oleh -->
+                            <td>{{ $pendahuluan->updatedBy->name ?? '-' }}</td>
                             <!-- Action -->
                             <td>
                                 <a href="{{ route('pendahuluan.edit', $pendahuluan->id) }}" class="btn btn-warning btn-sm">Edit</a>
@@ -77,14 +83,14 @@
                         <!-- Modal Dasar Penyusunan -->
                         <div class="modal fade" id="detailModal-{{ $pendahuluan->id }}-dasar" tabindex="-1"
                             aria-labelledby="detailModalLabel-{{ $pendahuluan->id }}" aria-hidden="true">
-                            <div class="modal-dialog">
+                            <div class="modal-dialog modal-lg">
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="detailModalLabel-{{ $pendahuluan->id }}">Detail Dasar Penyusunan</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body">
-                                        {{ $pendahuluan->dasar_penyusunan }}
+                                        {!! $pendahuluan->dasar_penyusunan !!}
                                     </div>
                                 </div>
                             </div>
@@ -93,14 +99,14 @@
                         <!-- Modal Tim Penyusun -->
                         <div class="modal fade" id="detailModal-{{ $pendahuluan->id }}-tim" tabindex="-1"
                             aria-labelledby="detailModalLabel-{{ $pendahuluan->id }}" aria-hidden="true">
-                            <div class="modal-dialog">
+                            <div class="modal-dialog modal-lg">
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="detailModalLabel-{{ $pendahuluan->id }}">Detail Tim Penyusun</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body">
-                                        {{ $pendahuluan->tim_penyusun_dan_tanggung_jawabnya }}
+                                        {!! $pendahuluan->tim_penyusun_dan_tanggung_jawabnya !!}
                                     </div>
                                 </div>
                             </div>
@@ -109,21 +115,21 @@
                         <!-- Modal Mekanisme Kerja -->
                         <div class="modal fade" id="detailModal-{{ $pendahuluan->id }}-mekanisme" tabindex="-1"
                             aria-labelledby="detailModalLabel-{{ $pendahuluan->id }}" aria-hidden="true">
-                            <div class="modal-dialog">
+                            <div class="modal-dialog modal-lg">
                                 <div class="modal-content">
                                     <div class="modal-header">
                                         <h5 class="modal-title" id="detailModalLabel-{{ $pendahuluan->id }}">Detail Mekanisme Kerja</h5>
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body">
-                                        {{ $pendahuluan->mekanisme_kerja }}
+                                        {!! $pendahuluan->mekanisme_kerja !!}
                                     </div>
                                 </div>
                             </div>
                         </div>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center">Belum ada data pendahuluan</td>
+                            <td colspan="7" class="text-center">Belum ada data pendahuluan</td>
                         </tr>
                     @endforelse
                 </tbody>

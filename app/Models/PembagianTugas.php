@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\TracksUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
 class PembagianTugas extends Model
 {
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, TracksUser;
     /**
      *
      * @var string
@@ -23,8 +24,8 @@ class PembagianTugas extends Model
         'nama_PIC',
         'nama_anggota',
         'kriteria_tugas',
-        // 'created_by',
-        // 'updated_by',
+        'created_by',
+        'updated_by',
     ];
 
     public function createdBy()

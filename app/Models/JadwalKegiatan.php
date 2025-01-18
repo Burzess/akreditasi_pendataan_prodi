@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\TracksUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class JadwalKegiatan extends Model
 {
-    use HasFactory;
+    use HasFactory, TracksUser;
 
     /**
      * Nama tabel di database
@@ -25,5 +26,17 @@ class JadwalKegiatan extends Model
         'judul',
         'periode',
         'file_jadwal',
+        'created_by', 
+        'updated_by',
     ];
+    
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function updatedBy()
+    {
+        return $this->belongsTo(User::class, 'updated_by');
+    }
 }

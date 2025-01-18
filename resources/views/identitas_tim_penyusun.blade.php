@@ -2,25 +2,25 @@
 
 @section('content')
     <div class="container">
-        @include('components.nav_pelaksanaan_penyusunan')
-
         <div class="container mt-2">
             <h1 class="h1">{{ isset($tim) ? 'Edit Tim' : 'Tambah Tim' }}</h1>
 
             <div class="d-flex justify-content-between align-items-center">
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#">Kerangka</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Penetapan Tim Penyusun</li>
                     </ol>
                 </nav>
-                <a href="{{ route('penetapan_tim_penyusun.index') }}" class="btn btn-secondary">Kembali</a>
+                <a href="{{ route('dashboard') }}" class="btn btn-secondary">Kembali</a>
             </div>
             <hr>
 
             <div class="card shadow-lg">
                 <div class="card-body">
-                    <form action="{{ isset($tim) ? route('penetapan_tim_penyusun.update', $tim->id) : route('penetapan_tim_penyusun.store') }}" method="POST" enctype="multipart/form-data">
+                    <form
+                        action="{{ isset($tim) ? route('penetapan_tim_penyusun.update', $tim->id) : route('penetapan_tim_penyusun.store') }}"
+                        method="POST" enctype="multipart/form-data">
                         @csrf
                         @if (isset($tim))
                             @method('PUT')
@@ -62,7 +62,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@section('scripts')
     <script>
         function toggleCustomKriteria() {
             const selectElement = document.getElementById('kriteria');

@@ -15,6 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('laporan_rapat_tindak_lanjut');
             $table->string('RENOP');
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
+            $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
             $table->timestamps();
         });
     }

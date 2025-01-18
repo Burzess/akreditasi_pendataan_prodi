@@ -9,7 +9,7 @@
         <!-- Breadcrumb -->
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Struktur Laporan</a></li>
+                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Identitas Pengusul</li>
             </ol>
         </nav>
@@ -24,7 +24,8 @@
                     <tbody>
                         <tr>
                             <th>Perguruan Tinggi</th>
-                            <td><input type="text" name="universitas" value="Institut Teknologi Adhi Tama Surabaya (ITATS)" class="form-control"></td>
+                            <td><input type="text" name="universitas"
+                                    value="Institut Teknologi Adhi Tama Surabaya (ITATS)" class="form-control"></td>
                         </tr>
                         <tr>
                             <th>Unit Pengelola Program Studi</th>
@@ -36,11 +37,14 @@
                         </tr>
                         <tr>
                             <th>Nama Program Studi</th>
-                            <td><input type="text" name="program_studi" value="Teknik Informatika" class="form-control"></td>
+                            <td><input type="text" name="program_studi" value="Teknik Informatika" class="form-control">
+                            </td>
                         </tr>
                         <tr>
                             <th>Alamat</th>
-                            <td><textarea name="alamat" class="form-control">Jl. Arief Rahman Hakim No.100, Klampis Ngasem, Kec. Sukolilo, Surabaya, Jawa Timur 60117</textarea></td>
+                            <td>
+                                <textarea name="alamat" class="form-control">Jl. Arief Rahman Hakim No.100, Klampis Ngasem, Kec. Sukolilo, Surabaya, Jawa Timur 60117</textarea>
+                            </td>
                         </tr>
                         <tr>
                             <th>Nomor Telepon</th>
@@ -50,32 +54,41 @@
                             <th>E-mail dan Website</th>
                             <td>
                                 <input type="email" name="email" value="itats@itats.ac.id" class="form-control">
-                                <input type="url" name="website" value="https://itats.ac.id/profil-itats/" class="form-control mt-2">
+                                <input type="url" name="website" value="https://itats.ac.id/profil-itats/"
+                                    class="form-control mt-2">
                             </td>
                         </tr>
                         <tr>
                             <th>Nomor SK Pendirian PT</th>
-                            <td><input type="text" name="nomor_sk_pendirian" value="81/D/O/2003" class="form-control"></td>
+                            <td><input type="text" name="nomor_sk_pendirian" value="81/D/O/2003" class="form-control">
+                            </td>
                         </tr>
                         <tr>
                             <th>Tanggal SK Pendirian PT</th>
-                            <td><input type="date" name="tanggal_sk_pendirian" value="2003-06-13" class="form-control"></td>
+                            <td><input type="date" name="tanggal_sk_pendirian" value="2003-06-13" class="form-control">
+                            </td>
                         </tr>
                         <tr>
                             <th>Pejabat Penandatangan</th>
-                            <td><input type="text" name="pejabat_penandatangan" value="a.n. Menteri Pendidikan Nasional, Direktur Jenderal Pendidikan Tinggi" class="form-control"></td>
+                            <td><input type="text" name="pejabat_penandatangan"
+                                    value="a.n. Menteri Pendidikan Nasional, Direktur Jenderal Pendidikan Tinggi"
+                                    class="form-control"></td>
                         </tr>
                         <tr>
                             <th>Nomor SK Pembukaan PS</th>
-                            <td><input type="text" name="nomor_sk_pembukaan" value="81/D/O/2003" class="form-control"></td>
+                            <td><input type="text" name="nomor_sk_pembukaan" value="81/D/O/2003" class="form-control">
+                            </td>
                         </tr>
                         <tr>
                             <th>Tanggal SK Pembukaan PS</th>
-                            <td><input type="date" name="tanggal_sk_pembukaan" value="2003-06-13" class="form-control"></td>
+                            <td><input type="date" name="tanggal_sk_pembukaan" value="2003-06-13" class="form-control">
+                            </td>
                         </tr>
                         <tr>
                             <th>Pejabat Penandatangan</th>
-                            <td><input type="text" name="pejabat_penandatangan_ps" value="a.n. Menteri Pendidikan Nasional, Direktur Jenderal Pendidikan Tinggi" class="form-control"></td>
+                            <td><input type="text" name="pejabat_penandatangan_ps"
+                                    value="a.n. Menteri Pendidikan Nasional, Direktur Jenderal Pendidikan Tinggi"
+                                    class="form-control"></td>
                         </tr>
                         <tr>
                             <th>Tahun Pertama Kali Menerima Mahasiswa</th>
@@ -91,7 +104,8 @@
                         </tr>
                         <tr>
                             <th>Nomor SK BAN-PT</th>
-                            <td><input type="text" name="nomor_sk_banpt" value="4586/SK/BAN-PT/Akred/S/XII/2017" class="form-control"></td>
+                            <td><input type="text" name="nomor_sk_banpt" value="4586/SK/BAN-PT/Akred/S/XII/2017"
+                                    class="form-control"></td>
                         </tr>
                     </tbody>
                 </table>
@@ -105,19 +119,22 @@
         <h3 class="mt-4" style="color: goldenrod;">Daftar Program Studi di Unit Pengelola Program Studi (UPPS)</h3>
 
         <!-- Tombol Tambah Program Studi -->
-        <a href="#" class="btn btn-success mb-3">Tambah Program Studi</a>
+        {{-- <a href="#" class="btn btn-success mb-3">Tambah Program Studi</a> --}}
         {{-- {{ route('tambah.program_studi') }} --}}
         <div class="table-responsive">
             <table class="table table-bordered">
                 <thead>
                     <tr>
-                        <th>No.</th>
-                        <th>Jenis Program</th>
-                        <th>Nama Program Studi</th>
+                        <th rowspan="2">No.</th>
+                        <th rowspan="2">Jenis Program</th>
+                        <th rowspan="2">Nama Program Studi</th>
+                        <th colspan="3" class="text-center">Akreditasi Program Studi</th>
+                        <th rowspan="2">Jumlah Mahasiswa saat TS</th>
+                    </tr>
+                    <tr>
                         <th>Status/Peringkat</th>
                         <th>No. dan Tgl. SK</th>
                         <th>Tgl. Kadaluwarsa</th>
-                        <th>Jumlah Mahasiswa saat TS</th>
                     </tr>
                 </thead>
                 <tbody>

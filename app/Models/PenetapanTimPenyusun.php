@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\TracksUser;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
 class PenetapanTimPenyusun extends Model
 {
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, TracksUser;
     /**
      *
      * @var string
@@ -23,6 +24,8 @@ class PenetapanTimPenyusun extends Model
         'nama_PIC',
         'surat_tugas',
         'kriteria',
+        'created_by', 
+        'updated_by',
     ];
 
     public function createdBy()
