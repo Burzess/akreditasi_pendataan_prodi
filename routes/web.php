@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\IdentitasPengusulController;
 use App\Http\Controllers\JadwalKegiatanController;
 use App\Http\Controllers\PembagianTugasController;
 use App\Http\Controllers\PendahuluanController;
@@ -146,9 +147,14 @@ Route::middleware(['auth'])->group(function () {
         return view('profil_unit.index');
     })->name('profil_unit.index');
 
-    Route::get('/identitas_pengusul', function () {
-        return view('identitas_pengusul.index');
-    })->name('identitas_pengusul.index');
+    Route::resource('identitas_pengusul', IdentitasPengusulController::class)->names([
+        'index' => 'identitas_pengusul.index',
+        'create' => 'identitas_pengusul.create',
+        'store' => 'identitas_pengusul.store',
+        'edit' => 'identitas_pengusul.edit',
+        'update' => 'identitas_pengusul.update',
+        'destroy' => 'identitas_pengusul.destroy',
+    ]);
 
     Route::get('/kata_pengantar', [KataPengantarController::class, 'index'])->name('kataPengantar.index');
     Route::post('/kata_pengantar', [KataPengantarController::class, 'store'])->name('kataPengantar.store');

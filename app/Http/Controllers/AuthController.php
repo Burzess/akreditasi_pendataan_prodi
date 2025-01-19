@@ -52,11 +52,18 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             return redirect()->intended('dashboard');
+        } else {
+            $user = User::where('email', $credentials['email'])->first();
+            if (!$user) {
+                return back()->withErrors([
+                    'email' => 'Email tidak terdaftar.',
+                ])->onlyInput('email');
+            } else {
+                return back()->withErrors([
+                    'password' => 'Password salah.',
+                ])->onlyInput('password');
+            }
         }
-
-        return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('email');
     }
 
     public function logout()
