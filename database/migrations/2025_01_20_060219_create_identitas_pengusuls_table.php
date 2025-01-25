@@ -29,7 +29,7 @@ return new class extends Migration
             $table->string('tahun_pertama_kali_menerima_mahasiswa');
             $table->string('peringkat_terbaru');
             $table->string('akreditasi_PS');
-            $table->string('nomor_SK_BAN-PT');
+            $table->string('nomor_SK_BAN_PT');
             $table->timestamps();
         });
     }
