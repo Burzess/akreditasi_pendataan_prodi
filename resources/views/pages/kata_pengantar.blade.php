@@ -15,7 +15,11 @@
     <hr>
     @if ($kataPengantar)
         <p>Di buat oleh: {{ $kataPengantar->createdBy->name ?? 'Tidak diketahui' }} pada
-            {{ \Carbon\Carbon::parse($kataPengantar->created_at)->translatedFormat('l, F j, Y') }}</p>
+            {{ \Carbon\Carbon::parse($kataPengantar->created_at)->translatedFormat('l, F j, Y') }}
+            @if($kataPengantar->created_at != $kataPengantar->updated_at)
+                <br>Di perbarui pada {{ \Carbon\Carbon::parse($kataPengantar->updated_at)->translatedFormat('l, F j, Y') }}
+            @endif
+        </p>
     @endif
     <h3 class="mb-3 text-center">Kata Pengantar</h3>
     <div id="preface-content">

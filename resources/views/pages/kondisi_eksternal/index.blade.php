@@ -15,6 +15,14 @@
         <a href="{{ route('laporan_evaluasi_diri') }}" class="btn btn-secondary">Kembali</a>
     </div>
     <hr>
+    @if ($kondisiEksternal)
+    <p>Di buat oleh: {{ $kondisiEksternal->createdBy->name ?? 'Tidak diketahui' }} pada
+        {{ \Carbon\Carbon::parse($kondisiEksternal->created_at)->translatedFormat('l, F j, Y') }}
+        @if($kondisiEksternal->created_at != $kondisiEksternal->updated_at)
+            <br>Di perbarui pada {{ \Carbon\Carbon::parse($kondisiEksternal->updated_at)->translatedFormat('l, F j, Y') }}
+        @endif
+    </p>
+    @endif
     <div id="kondisi-eksternal-content">
         {!! $kondisiEksternal->content ?? 'Belum ada kondisi eksternal yang tersedia.' !!}
     </div>

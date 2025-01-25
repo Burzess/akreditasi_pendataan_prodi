@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PenetapanTimPenyusunController;
 use App\Http\Controllers\KataPengantarController;
 use App\Http\Controllers\KondisiEksternalController;
+use App\Http\Controllers\ProfilUnitController;
 
 Route::get('register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('register', [AuthController::class, 'register']);
@@ -143,9 +144,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::resource('pendahuluan', PendahuluanController::class);
 
-    Route::get('/profil_unit', function () {
-        return view('profil_unit.index');
-    })->name('profil_unit.index');
+    Route::resource('profil_unit', ProfilUnitController::class);
 
     Route::resource('identitas_pengusul', IdentitasPengusulController::class)->names([
         'index' => 'identitas_pengusul.index',

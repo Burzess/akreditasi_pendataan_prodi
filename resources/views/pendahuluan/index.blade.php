@@ -65,9 +65,9 @@
                                 @endif
                             </td>
                             <!-- Di Buat Oleh -->
-                            <td>{{ $pendahuluan->createdBy->name ?? '-' }}</td>
+                            <td>{{ $pendahuluan->createdBy->name ?? '-' }}<br>{{ \Carbon\Carbon::parse($pendahuluan->created_at)->translatedFormat('l, F j, Y') }}</td>
                             <!-- Di Ubah Oleh -->
-                            <td>{{ $pendahuluan->updatedBy->name ?? '-' }}</td>
+                            <td>{{ $pendahuluan->updatedBy->name ?? '-' }}<br>{{ \Carbon\Carbon::parse($pendahuluan->updated_at)->translatedFormat('l, F j, Y') }}</td>
                             <!-- Action -->
                             <td>
                                 <a href="{{ route('pendahuluan.edit', $pendahuluan->id) }}" class="btn btn-warning btn-sm">Edit</a>
