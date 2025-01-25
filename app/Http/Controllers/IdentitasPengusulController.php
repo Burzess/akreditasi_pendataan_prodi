@@ -12,8 +12,8 @@ class IdentitasPengusulController extends Controller
      */
     public function index()
     {
-        $identitasPengusuls = IdentitasPengusul::all();
-        return view('identitas_pengusul.index', compact('identitasPengusuls'));
+        $identitasPengusul = IdentitasPengusul::first();
+        return view('identitas_pengusul.index', compact('identitasPengusul'));
     }
 
     /**
@@ -46,7 +46,7 @@ class IdentitasPengusulController extends Controller
             'tahun_pertama_kali_menerima_mahasiswa' => 'required',
             'peringkat_terbaru' => 'required',
             'akreditasi_PS' => 'required',
-            'nomor_SK_BAN-PT' => 'required',
+            'nomor_SK_BAN_PT' => 'required',
         ]);
 
         IdentitasPengusul::create($validatedData);

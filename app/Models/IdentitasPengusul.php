@@ -25,6 +25,6 @@ class IdentitasPengusul extends Model
         'tahun_pertama_kali_menerima_mahasiswa',
         'peringkat_terbaru',
         'akreditasi_PS',
-        'nomor_SK_BAN-PT',
+        'nomor_SK_BAN_PT',
     ];
 }
