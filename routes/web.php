@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IdentitasPengusulController;
 use App\Http\Controllers\JadwalKegiatanController;
+use App\Http\Controllers\KriteriaController;
 use App\Http\Controllers\PembagianTugasController;
 use App\Http\Controllers\PendahuluanController;
 use App\Http\Controllers\RingkasanEksekutifController;
@@ -13,6 +14,11 @@ use App\Http\Controllers\PenetapanTimPenyusunController;
 use App\Http\Controllers\KataPengantarController;
 use App\Http\Controllers\KondisiEksternalController;
 use App\Http\Controllers\ProfilUnitController;
+use App\Http\Controllers\PenetapanController;
+use App\Http\Controllers\PelaksanaanController;
+use App\Http\Controllers\EvaluasiController;
+use App\Http\Controllers\PengendalianController;
+use App\Http\Controllers\PeningkatanController;
 
 Route::get('register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('register', [AuthController::class, 'register']);
@@ -73,74 +79,9 @@ Route::middleware(['auth'])->group(function () {
         return view('pelaksanaan_penyusunan');
     })->name('pelaksanaan-penyusunan');
 
-    //------- Kriteria C1 ---------------
-    Route::get('/kriteria/c1', function () {
-        return view('kriteria.c1.index');
-    })->name('kriteria.c1.index');
-
-    Route::get('/kriteria/c1/penetapan', function () {
-        return view('kriteria.c1.penetapan');
-    })->name('kriteria.c1.penetapan');
-
-    Route::get('/kriteria/c1/pelaksanaan', function () {
-        return view('kriteria.c1.pelaksanaan');
-    })->name('kriteria.c1.pelaksanaan');
-
-    Route::get('/kriteria/c1/evaluasi', function () {
-        return view('kriteria.c1.evaluasi');
-    })->name('kriteria.c1.evaluasi');
-
-    Route::get('/kriteria/c1/pengendalian', function () {
-        return view('kriteria.c1.pengendalian');
-    })->name('kriteria.c1.pengendalian');
-
-    Route::get('/kriteria/c1/peningkatan', function () {
-        return view('kriteria.c1.peningkatan');
-    })->name('kriteria.c1.peningkatan');
-
-    //-------- Kriteria C2 ---------------
-
-    Route::get('/kriteria/c12', function () {
-        return view('kriteria.c2.index');
-    })->name('kriteria.c2.index');
-
-    Route::get('/kriteria/c3', function () {
-        return view('kriteria.c3.index');
-    })->name('kriteria.c3.index');
-
-    Route::get('/kriteria/c4', function () {
-        return view('kriteria.c4.index');
-    })->name('kriteria.c4.index');
-
-    Route::get('/kriteria/c5', function () {
-        return view('kriteria.c5.index');
-    })->name('kriteria.c5.index');
-
-    Route::get('/kriteria/c6', function () {
-        return view('kriteria.c6.index');
-    })->name('kriteria.c6.index');
-
-    Route::get('/kriteria/c7', function () {
-        return view('kriteria.c7.index');
-    })->name('kriteria.c7.index');
-
-    Route::get('/kriteria/c8', function () {
-        return view('kriteria.c8.index');
-    })->name('kriteria.c8.index');
-
-    Route::get('/kriteria/c9', function () {
-        return view('kriteria.c9.index');
-    })->name('kriteria.c9.index');
-
-
     Route::get('/pendahuluan', function () {
         return view('pendahuluan.index');
     })->name('pendahuluan.index');
-
-
-    Route::get('/kriteria', function () {
-        return redirect('/kriteria/c1');
-    })->name('kriteria.redirect');
 
     Route::resource('pendahuluan', PendahuluanController::class);
 
@@ -166,4 +107,20 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/kondisi_eksternal', [KondisiEksternalController::class, 'index'])->name('kondisiEksternal.index');
     Route::post('/kondisi_eksternal', [KondisiEksternalController::class, 'store'])->name('kondisiEksternal.store');
     Route::put('/kondisi_eksternal/{id}', [KondisiEksternalController::class, 'update'])->name('kondisiEksternal.update');
+
+    // Kriteria routes
+    Route::prefix('kriteria')->group(function () {
+        Route::get('/{kriteria_id?}', [KriteriaController::class, 'show'])->name('kriteria.show');
+        Route::get('/{kriteria_id}/penetapan', [PenetapanController::class, 'index'])->name('penetapan.index');
+        Route::get('/{kriteria_id}/penetapan/create', [PenetapanController::class, 'create'])->name('penetapan.create');
+        Route::post('/{kriteria_id}/penetapan', [PenetapanController::class, 'store'])->name('penetapan.store');
+        Route::get('/{kriteria_id}/penetapan/{penetapan}/edit', [PenetapanController::class, 'edit'])->name('penetapan.edit');
+        Route::put('/{kriteria_id}/penetapan/{penetapan}', [PenetapanController::class, 'update'])->name('penetapan.update');
+        Route::delete('/{kriteria_id}/penetapan/{penetapan}', [PenetapanController::class, 'destroy'])->name('penetapan.destroy');
+
+        Route::get('/{kriteria_id}/pelaksanaan', [PelaksanaanController::class, 'index'])->name('pelaksanaan.index');
+        Route::get('/{kriteria_id}/evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi.index');
+        Route::get('/{kriteria_id}/pengendalian', [PengendalianController::class, 'index'])->name('pengendalian.index');
+        Route::get('/{kriteria_id}/peningkatan', [PeningkatanController::class, 'index'])->name('peningkatan.index');
+    });
 });

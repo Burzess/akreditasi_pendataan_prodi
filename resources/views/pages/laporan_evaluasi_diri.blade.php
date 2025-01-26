@@ -34,7 +34,7 @@
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="{{ route('kriteria.c1.index')}}" class="text-decoration-none">
+                <a href="{{ route('kriteria.show')}}" class="text-decoration-none">
                     <div class="menu-item">
                         <i class="fas fa-pen"></i>
                         <h5>Kriteria</h5>

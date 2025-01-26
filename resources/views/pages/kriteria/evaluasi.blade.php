@@ -5,14 +5,13 @@
 @section('content')
     @include('components.nav_kriteria')
 
-    <h1 class="mb-3 mt-2">PENGENDALIAN</h1>
+    <h1 class="mb-3 mt-2">EVALUASI</h1>
     <nav aria-label="breadcrumb" class="mt-3">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
             <li class="breadcrumb-item"><a href="#">Laporan Evaluasi Diri</a></li>
-            <li class="breadcrumb-item"><a href="#">Kriteria</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('kriteria.c1.index')}}">C.1</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Pengendalian</li>
+            <li class="breadcrumb-item"><a href="#">Kriteria - C.1</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Evaluasi</li>
         </ol>
     </nav>
     <hr>
@@ -104,11 +103,22 @@
                 </div>
                 <div class="card-body">
                     <form action="#" method="POST" enctype="multipart/form-data">
-                        <!-- Upload Rapat Tinjauan -->
+                        <!-- Upload AMI -->
                         <div class="mb-3">
-                            <label for="rapat_tinjauan" class="form-label fw-bold">Laporan Rapat Tinjauan Manajemen</label>
-                            <input type="file" class="form-control" id="rapat_tinjauan" name="rapat_tinjauan" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
-                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png, .xls</small>
+                            <label for="ami" class="form-label fw-bold">Laporan AMI</label>
+                            <input type="file" class="form-control" id="ami" name="ami"
+                                accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
+                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png,
+                                .xls</small>
+                        </div>
+
+                        <!-- Upload Survey -->
+                        <div class="mb-3">
+                            <label for="survey" class="form-label fw-bold">Laporan Survey</label>
+                            <input type="file" class="form-control" id="survey" name="lap_survey"
+                                accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
+                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png,
+                                .xls</small>
                         </div>
 
                         <div class="d-flex justify-content-end">

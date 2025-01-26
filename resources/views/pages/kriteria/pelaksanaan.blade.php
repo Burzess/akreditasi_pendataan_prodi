@@ -11,7 +11,7 @@
             <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
             <li class="breadcrumb-item"><a href="#">Laporan Evaluasi Diri</a></li>
             <li class="breadcrumb-item"><a href="#">Kriteria</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('kriteria.c1.index')}}">C.1</a></li>
+            <li class="breadcrumb-item"><a href="#">C.1</a></li>
             <li class="breadcrumb-item active" aria-current="page">Penetapan</li    >
         </ol>
     </nav>

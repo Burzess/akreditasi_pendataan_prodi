@@ -17,7 +17,13 @@ class Peningkatan extends Model
         'RENOP',
         'created_by',
         'updated_by',
+        'kriteria_id',
     ];
+
+    public function kriteria()
+    {
+        return $this->belongsTo(Kriteria::class);
+    }
 
     public function createdBy()
     {

@@ -26,9 +26,15 @@ class Pelaksanaan extends Model
     protected $fillable = [
         'dokumen_SOP',
         'laporan_pelaksanaan',
-        'created_by', 
+        'created_by',
         'updated_by',
+        'kriteria_id',
     ];
+
+    public function kriteria()
+    {
+        return $this->belongsTo(Kriteria::class);
+    }
 
     public function createdBy()
     {
@@ -39,5 +45,5 @@ class Pelaksanaan extends Model
     {
         return $this->belongsTo(User::class, 'updated_by');
     }
-    
+
 }

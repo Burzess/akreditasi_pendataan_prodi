@@ -15,13 +15,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-        PenetapanTimPenyusun::factory()->count(10)->create();
-        PembagianTugas::factory()->count(10)->create();
-
-        User::factory()->create([
-            'name' => 'Halim',
-            'email' => 'halim@gmail.com',
+        $this->call([
+            KriteriaTableSeeder::class,
         ]);
     }
 }

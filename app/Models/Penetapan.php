@@ -20,7 +20,13 @@ class Penetapan extends Model
         'standar_mutu',
         'created_by',
         'updated_by',
+        'kriteria_id',
     ];
+
+    public function kriteria()
+{
+    return $this->belongsTo(Kriteria::class);
+}
 
     public function createdBy()
     {

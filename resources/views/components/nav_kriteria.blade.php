@@ -5,8 +5,23 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="nav nav-tabs">
-                <li class="nav-item">
+                <ul class="nav nav-tabs">
+                    @if (!empty($allKriterias) && $allKriterias->count())
+                        @foreach ($allKriterias as $index => $kriteria)
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->is('kriteria/'.$kriteria->id) ? 'active' : '' }}"
+                                    href="{{ route('kriteria.show', $kriteria->id) }}">
+                                    C.{{ $index + 1 }}
+                                </a>
+                            </li>
+                        @endforeach
+                    @else
+                        <li class="nav-item">
+                            <span class="nav-link disabled">No Data Available</span>
+                        </li>
+                    @endif
+                </ul>                
+                {{-- <li class="nav-item">
                     <a class="nav-link {{ request()->is('kriteria/c1') ? 'active' : '' }}"
                         href="{{ route('kriteria.c1.index') }}">
                         C.1
@@ -59,8 +74,8 @@
                         href="{{ route('kriteria.c9.index') }}">
                         C.9
                     </a>
-                </li>
-            </ul>
+                </li> --}}
+            {{-- </ul> --}}
         </div>
     </div>
 </nav>
