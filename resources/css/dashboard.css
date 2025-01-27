@@ -32,20 +32,20 @@ h2 {
 
 body {
     font-family: Arial, sans-serif;
-    flex-direction: row; 
+    flex-direction: row;
     margin: 0;
     padding: 0;
-    display: flex; 
+    display: flex;
 }
 
 .sidebar {
-    width: 230px; 
-    height: 100vh; 
+    width: 230px;
+    height: 100vh;
     background-color: #024CAA;
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 1000; 
+    z-index: 1000;
     overflow-y: auto;
     overflow: visible;
 }
@@ -54,7 +54,7 @@ body {
     margin-left: 200px;
     padding-left: 30px;
     height: 100%;
-    flex: 1; 
+    flex: 1;
     overflow-y: auto;
     background-color: #f8f9fa !important;
     min-height: 100vh;
@@ -73,7 +73,7 @@ body {
 .sidebar ul li {
     padding: 0px 0px;
     -webkit-transition: 1s ease;
-    transition: 1s ease;        
+    transition: 1s ease;
 }
 
 .sidebar ul li a {
@@ -91,13 +91,13 @@ body {
 
 .sidebar .dropdown-menu {
     position: absolute;
-    left: 100%; 
+    left: 100%;
     top: 0;
     min-width: 250px;
-    z-index: 1050; 
-    background-color: whitesmoke; 
+    z-index: 1050;
+    background-color: whitesmoke;
     border: none;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); 
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .sidebar .dropdown-item {
@@ -128,7 +128,7 @@ body {
 
 .row {
     display: flex;
-    flex-wrap: nowrap; 
+    flex-wrap: nowrap;
     align-items: flex-start;
 }
 
@@ -141,10 +141,10 @@ body {
     /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); */
 }
 
-/* .card:hover{
+.card:hover{
     -webkit-transform: scale(1.05);
     transform: scale(1.05);
-} */
+}
 
 .table-responsive {
     overflow-x: auto;

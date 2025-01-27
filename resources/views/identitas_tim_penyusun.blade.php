@@ -2,19 +2,17 @@
 
 @section('content')
     <div class="container">
-        @include('components.nav_pelaksanaan_penyusunan')
-
         <div class="container mt-2">
-            <h1 class="h1">{{ isset($tim) ? 'Edit Tim' : 'Tambah Tim' }}</h1>
+            <h1 class="h1">{{ isset($tim) ? 'Edit Tim Identitas Tim Penyusun' : 'Tambah Identitas Tim Penyusun' }}</h1>
 
             <div class="d-flex justify-content-between align-items-center">
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#">Kerangka</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Penetapan Tim Penyusun</li>
+                        <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
+                        <li class="breadcrumb-item"><a href="#">Laporan Evaluasi Diri</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Identitas Tim Penyusun</li>
                     </ol>
                 </nav>
-                <a href="{{ route('penetapan_tim_penyusun.index') }}" class="btn btn-secondary">Kembali</a>
             </div>
             <hr>
 

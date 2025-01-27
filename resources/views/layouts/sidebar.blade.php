@@ -44,6 +44,7 @@
                         <li><a class="dropdown-item" href="#">Suplemen Program Studi</a></li>
                         <li><a class="dropdown-item" href="#">Analisis dan Penetapan Program Pengembangan Unit Pengelola</a></li>
                         <li><a class="dropdown-item" href="{{ route('identitas_pengusul.index')}}">Identitas Pengusul</a></li>
+                        <li><a class="dropdown-item" href="{{ route('identitas_tim_penyusun')}}">Identitas Tim Penyusun</a></li>
                     </ul>
                 </li>
             </ul>
