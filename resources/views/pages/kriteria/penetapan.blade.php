@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'kriteria')
+@section('title', 'Kriteria')
 
 @section('content')
     @include('components.nav_kriteria')
@@ -16,130 +16,147 @@
         </ol>
     </nav>
     <hr>
+
+    <style>
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+    </style>
+    
     <div class="container mt-4">
-        {{-- IKU --}}
-        <div class="container mt-4">
-            <div class="card">
-                <div class="card-header" style="background-color: #4CAF50; color: white;">
-                    <h2>IKU</h2>
-                </div>
-                <div class="card-body">
-                    <form action="#" method="POST">
-                        <!-- Keterangan (Textarea) -->
+        <form id="multiStepForm" action="#" method="POST" enctype="multipart/form-data">
+            @csrf
+
+            <!-- Step 1: IKU -->
+            <div class="step active">
+                <div class="card">
+                    <div class="card-header" style="background-color: #4CAF50; color: white;">
+                        <h2>IKU</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Keterangan -->
                         <div class="mb-3">
-                            <label for="keterangan" class="form-label fw-bold">Keterangan</label>
-                            <textarea class="form-control" id="keterangan" name="keterangan" rows="3" placeholder="Masukkan keterangan..."></textarea>
+                            <label for="keterangan_iku" class="form-label fw-bold">Keterangan</label>
+                            <textarea class="form-control" id="keterangan_iku" name="keterangan_iku" rows="3" placeholder="Masukkan keterangan..."></textarea>
                         </div>
 
-                        <!-- Target (Text) -->
+                        <!-- Target -->
                         <div class="mb-3">
-                            <label for="target" class="form-label fw-bold">Target</label>
-                            <input type="text" class="form-control" id="target" name="target" placeholder="Masukkan target...">
+                            <label for="target_iku" class="form-label fw-bold">Target</label>
+                            <input type="text" class="form-control" id="target_iku" name="target_iku" placeholder="Masukkan target...">
                         </div>
 
-                        <!-- Capaian (Persentase) -->
+                        <!-- Capaian -->
                         <div class="mb-3">
-                            <label for="capaian" class="form-label fw-bold">Capaian (%)</label>
-                            <input type="number" class="form-control" id="capaian" name="capaian" placeholder="Masukkan capaian dalam persen" min="0" max="100">
+                            <label for="capaian_iku" class="form-label fw-bold">Capaian (%)</label>
+                            <input type="number" class="form-control" id="capaian_iku" name="capaian_iku" placeholder="Masukkan capaian dalam persen" min="0" max="100">
                         </div>
-
-                        <!-- Submit Button -->
-                        <div class="d-flex justify-content-end">
-                            <button type="submit" class="btn btn-primary">Kirim</button>
-                        </div>
-                    </form>
+                        <button type="button" class="btn btn-primary float-end" id="nextStep">Next</button>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        {{-- IKT --}}
-        <div class="container mt-4">
-            <!-- Card Container -->
-            <div class="card">
-                <div class="card-header" style="background-color: #4c6baf; color: white;">
-                    <h2>IKT</h2>
-                </div>
-                <div class="card-body">
-                    <form action="#" method="POST">
-                        <!-- Keterangan (Textarea) -->
+            <!-- Step 2: IKT -->
+            <div class="step">
+                <div class="card">
+                    <div class="card-header" style="background-color: #4c6baf; color: white;">
+                        <h2>IKT</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Keterangan -->
                         <div class="mb-3">
-                            <label for="keterangan" class="form-label fw-bold">Keterangan</label>
-                            <textarea class="form-control" id="keterangan" name="keterangan" rows="3" placeholder="Masukkan keterangan..."></textarea>
+                            <label for="keterangan_ikt" class="form-label fw-bold">Keterangan</label>
+                            <textarea class="form-control" id="keterangan_ikt" name="keterangan_ikt" rows="3" placeholder="Masukkan keterangan..."></textarea>
                         </div>
 
-                        <!-- Target (Text) -->
+                        <!-- Target -->
                         <div class="mb-3">
-                            <label for="target" class="form-label fw-bold">Target</label>
-                            <input type="text" class="form-control" id="target" name="target" placeholder="Masukkan target...">
+                            <label for="target_ikt" class="form-label fw-bold">Target</label>
+                            <input type="text" class="form-control" id="target_ikt" name="target_ikt" placeholder="Masukkan target...">
                         </div>
 
-                        <!-- Capaian (Persentase) -->
+                        <!-- Capaian -->
                         <div class="mb-3">
-                            <label for="capaian" class="form-label fw-bold">Capaian (%)</label>
-                            <input type="number" class="form-control" id="capaian" name="capaian" placeholder="Masukkan capaian dalam persen" min="0" max="100">
+                            <label for="capaian_ikt" class="form-label fw-bold">Capaian (%)</label>
+                            <input type="number" class="form-control" id="capaian_ikt" name="capaian_ikt" placeholder="Masukkan capaian dalam persen" min="0" max="100">
                         </div>
-
-                        <!-- Submit Button -->
-                        <div class="d-flex justify-content-end">
-                            <button type="submit" class="btn btn-primary">Kirim</button>
-                        </div>
-                    </form>
+                        <button type="button" class="btn btn-secondary" id="prevStep">Previous</button>
+                        <button type="button" class="btn btn-primary float-end" id="nextStep">Next</button>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        {{-- file lainnya --}}
-        <div class="container mt-4">
-            <!-- Card Container -->
-            <div class="card">
-                <!-- Card Header -->
-                <div class="card-header" style="background-color: #af4c4c; color: white;">
-                    <h2>Upload Dokumen</h2>
-                </div>
-                <div class="card-body">
-                    <form action="#" method="POST" enctype="multipart/form-data">
-                        <!-- Upload RENTRA -->
+            <!-- Step 3: Upload Dokumen -->
+            <div class="step">
+                <div class="card">
+                    <div class="card-header" style="background-color: #af4c4c; color: white;">
+                        <h2>Upload Dokumen</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Upload Fields -->
                         <div class="mb-3">
                             <label for="rentra" class="form-label fw-bold">RENTRA</label>
-                            <input type="file" class="form-control" id="rentra" name="rentra" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
-                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png, .xls</small>
+                            <input type="file" class="form-control" id="rentra" name="rentra" required>
                         </div>
 
-                        <!-- Upload RENOP -->
                         <div class="mb-3">
                             <label for="renop" class="form-label fw-bold">RENOP</label>
-                            <input type="file" class="form-control" id="renop" name="renop" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
-                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png, .xls</small>
+                            <input type="file" class="form-control" id="renop" name="renop" required>
                         </div>
 
-                        <!-- Upload SK Rektor/SK Dekan -->
                         <div class="mb-3">
                             <label for="sk_rektor_dekan" class="form-label fw-bold">SK Rektor/SK Dekan</label>
-                            <input type="file" class="form-control" id="sk_rektor_dekan" name="sk_rektor_dekan" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
-                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png, .xls</small>
+                            <input type="file" class="form-control" id="sk_rektor_dekan" name="sk_rektor_dekan" required>
                         </div>
 
-                        <!-- Upload Standar Mutu -->
                         <div class="mb-3">
                             <label for="standar_mutu" class="form-label fw-bold">Standar Mutu</label>
-                            <input type="file" class="form-control" id="standar_mutu" name="standar_mutu" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
-                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png, .xls</small>
+                            <input type="file" class="form-control" id="standar_mutu" name="standar_mutu" required>
                         </div>
 
-                        <!-- Button Kirim (ditempatkan di sebelah kanan) -->
-                        <div class="d-flex justify-content-end">
-                            <button type="submit" class="btn btn-primary">Kirim</button>
-                        </div>
-                    </form>
+                        <button type="button" class="btn btn-secondary" id="prevStep">Previous</button>
+                        <button type="submit" class="btn btn-success float-end">Submit</button>
+                    </div>
                 </div>
             </div>
-        </div>
+        </form>
     </div>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const steps = document.querySelectorAll('.step');
+            let currentStep = 0;
 
-    {{-- <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
-        <a href="{{ route('penetapan_tim_penyusun.create') }}" class="btn btn-success mb-3">Tambah Data</a>
-        <input type="text" id="searchInput" class="form-control w-25" placeholder="Cari tim..." onkeyup="searchTasks()">
-    </div> --}}
+            // Tampilkan langkah pertama
+            function showStep(index) {
+                steps.forEach((step, i) => step.classList.toggle('active', i === index));
+            }
 
+            // Tombol Next
+            document.querySelectorAll('#nextStep').forEach(button => {
+                button.addEventListener('click', () => {
+                    if (currentStep < steps.length - 1) {
+                        currentStep++;
+                        showStep(currentStep);
+                    }
+                });
+            });
+
+            // Tombol Previous
+            document.querySelectorAll('#prevStep').forEach(button => {
+                button.addEventListener('click', () => {
+                    if (currentStep > 0) {
+                        currentStep--;
+                        showStep(currentStep);
+                    }
+                });
+            });
+
+            showStep(currentStep); // Tampilkan langkah awal
+        });
+    </script>
 @endsection
