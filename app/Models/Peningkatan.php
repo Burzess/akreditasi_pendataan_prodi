@@ -18,7 +18,23 @@ class Peningkatan extends Model
         'created_by',
         'updated_by',
         'kriteria_id',
+        'penetapan_id',
     ];
+
+    public function penetapan()
+    {
+        return $this->belongsTo(Penetapan::class, 'penetapan_id');
+    }
+
+    public function iku()
+    {
+        return $this->penetapan()->with('iku');
+    }
+
+    public function ikt()
+    {
+        return $this->penetapan()->with('ikt');
+    }
 
     public function kriteria()
     {

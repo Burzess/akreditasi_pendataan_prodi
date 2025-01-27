@@ -28,7 +28,12 @@
     </style>
     
     <div class="container mt-4">
-        <form id="multiStepForm" action="#" method="POST" enctype="multipart/form-data">
+        @if(session()->has('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
+        <form id="multiStepForm" action="{{ route('penetapan.store', $kriteriaId) }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <!-- Step 1: IKU -->
@@ -99,18 +104,18 @@
                     <div class="card-body">
                         <!-- Upload Fields -->
                         <div class="mb-3">
-                            <label for="rentra" class="form-label fw-bold">RENTRA</label>
-                            <input type="file" class="form-control" id="rentra" name="rentra" required>
+                            <label for="RENTRA" class="form-label fw-bold">RENTRA</label>
+                            <input type="file" class="form-control" id="RENTRA" name="RENTRA" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="renop" class="form-label fw-bold">RENOP</label>
-                            <input type="file" class="form-control" id="renop" name="renop" required>
+                            <label for="RENOP" class="form-label fw-bold">RENOP</label>
+                            <input type="file" class="form-control" id="RENOP" name="RENOP" required>
                         </div>
 
                         <div class="mb-3">
-                            <label for="sk_rektor_dekan" class="form-label fw-bold">SK Rektor/SK Dekan</label>
-                            <input type="file" class="form-control" id="sk_rektor_dekan" name="sk_rektor_dekan" required>
+                            <label for="SK" class="form-label fw-bold">SK Rektor/SK Dekan</label>
+                            <input type="file" class="form-control" id="SK" name="SK" required>
                         </div>
 
                         <div class="mb-3">

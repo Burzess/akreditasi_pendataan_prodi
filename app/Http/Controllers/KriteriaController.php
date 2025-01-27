@@ -18,7 +18,7 @@ class KriteriaController extends Controller
         if (!$kriteria_id) {
             return redirect()->route('kriteria.show', 1);
         }
-    
+
         $kriteria = Kriteria::where('id', $kriteria_id)->first();
 
         if (!$kriteria) {

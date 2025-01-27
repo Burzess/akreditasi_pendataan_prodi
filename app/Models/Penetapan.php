@@ -14,19 +14,21 @@ class Penetapan extends Model
     protected $table = 'penetapans';
 
     protected $fillable = [
+        'kriteria_id',
+        'IKU_id',
+        'IKT_id',
         'RENTRA',
         'RENOP',
         'SK',
         'standar_mutu',
         'created_by',
         'updated_by',
-        'kriteria_id',
     ];
 
     public function kriteria()
-{
-    return $this->belongsTo(Kriteria::class);
-}
+    {
+        return $this->belongsTo(Kriteria::class);
+    }
 
     public function createdBy()
     {
@@ -36,5 +38,15 @@ class Penetapan extends Model
     public function updatedBy()
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function iku()
+    {
+        return $this->belongsTo(IKU::class, 'IKU_id');
+    }
+
+    public function ikt()
+    {
+        return $this->belongsTo(IKT::class, 'IKT_id');
     }
 }
