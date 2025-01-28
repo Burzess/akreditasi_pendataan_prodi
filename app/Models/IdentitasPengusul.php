@@ -9,6 +9,7 @@ class IdentitasPengusul extends Model
     protected $table = 'identitas_pengusuls';
 
     protected $fillable = [
+        'periode_id',
         'perguruan_tinggi',
         'unit_pengelola_program_studi',
         'jenis_program',
@@ -27,4 +28,9 @@ class IdentitasPengusul extends Model
         'akreditasi_PS',
         'nomor_SK_BAN_PT',
     ];
+
+    public function periode()
+    {
+        return $this->belongsTo(Periode::class);
+    }
 }

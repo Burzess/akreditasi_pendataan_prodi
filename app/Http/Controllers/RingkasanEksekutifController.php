@@ -12,16 +12,8 @@ class RingkasanEksekutifController extends Controller
      */
     public function index()
     {
-        $ringkasanEksekutif = RingkasanEksekutif::first();
+        $ringkasanEksekutif = RingkasanEksekutif::where('periode_id', session()->get('periode_id'))->first();
         return view('pages.ringkasan_eksekutif', compact('ringkasanEksekutif'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
     }
 
     /**
@@ -31,27 +23,13 @@ class RingkasanEksekutifController extends Controller
     {
         $content = $request->input('content');
         $ringkasanEksekutif = new RingkasanEksekutif();
+        $ringkasanEksekutif->periode_id = session()->get('periode_id');
         $ringkasanEksekutif->content = $content;
         $ringkasanEksekutif->save();
 
         return redirect()->route('ringkasanEksekutif.index');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
 
     /**
      * Update the specified resource in storage.
@@ -66,11 +44,4 @@ class RingkasanEksekutifController extends Controller
         return redirect()->route('ringkasanEksekutif.index');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
 }

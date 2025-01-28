@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('pendahuluans', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('periode_id');
             $table->text('dasar_penyusunan');
             $table->text('tim_penyusun_dan_tanggung_jawabnya');
             $table->text('mekanisme_kerja');
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
+            $table->foreign('periode_id')->references('id')->on('periodes');
             $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
             $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
             $table->timestamps();

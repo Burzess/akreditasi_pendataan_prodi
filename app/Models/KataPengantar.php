@@ -21,10 +21,16 @@ class KataPengantar extends Model
      * @var array
      */
     protected $fillable = [
+        'periode_id',
         'content',
         'created_by', 
         'updated_by',
     ];
+
+    public function periode()
+    {
+        return $this->belongsTo(Periode::class);
+    }
 
     public function createdBy()
     {

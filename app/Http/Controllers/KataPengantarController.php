@@ -12,16 +12,8 @@ class KataPengantarController extends Controller
      */
     public function index()
     {
-        $kataPengantar = KataPengantar::first();
+        $kataPengantar = KataPengantar::where('periode_id', session()->get('periode_id'))->first();
         return view('pages.kata_pengantar', compact('kataPengantar'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
     }
 
     /**
@@ -31,26 +23,11 @@ class KataPengantarController extends Controller
     {
         $content = $request->input('content');
         $newKataPengantar = new KataPengantar();
+        $newKataPengantar->periode_id = session()->get('periode_id');
         $newKataPengantar->content = $content;
         $newKataPengantar->save();
 
         return redirect()->route('kataPengantar.index');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
     }
 
     /**
@@ -64,13 +41,5 @@ class KataPengantarController extends Controller
         $kataPengantar->save();
 
         return redirect()->route('kataPengantar.index');
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
     }
 }
