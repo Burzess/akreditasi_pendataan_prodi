@@ -12,7 +12,8 @@ class IdentitasPengusulController extends Controller
      */
     public function index()
     {
-        $identitasPengusul = IdentitasPengusul::first();
+        $periode = session()->get('periode_id');
+        $identitasPengusul = IdentitasPengusul::where('periode_id', $periode)->first();
         return view('identitas_pengusul.index', compact('identitasPengusul'));
     }
 
@@ -48,6 +49,7 @@ class IdentitasPengusulController extends Controller
             'akreditasi_PS' => 'required',
             'nomor_SK_BAN_PT' => 'required',
         ]);
+        $validatedData['periode_id'] = $request->session()->get('periode_id');
 
         IdentitasPengusul::create($validatedData);
 
