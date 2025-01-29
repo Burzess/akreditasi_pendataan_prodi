@@ -4,8 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      */
@@ -18,7 +17,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        // Update other tables to add kriteria_id as foreign key
         $relatedTables = ['penetapans', 'pelaksanaans', 'evaluasis', 'pengendalians', 'peningkatans'];
 
         foreach ($relatedTables as $table) {
@@ -26,9 +24,9 @@ return new class extends Migration
                 $table->unsignedBigInteger('kriteria_id')->nullable()->after('id');
 
                 $table->foreign('kriteria_id')
-                      ->references('id')
-                      ->on('kriterias')
-                      ->onDelete('cascade');
+                    ->references('id')
+                    ->on('kriterias')
+                    ->onDelete('cascade');
             });
         }
     }
@@ -42,7 +40,7 @@ return new class extends Migration
 
         foreach ($relatedTables as $table) {
             Schema::table($table, function (Blueprint $table) {
-                $table->dropForeign([$table->getTable().'_kriteria_id_foreign']);
+                $table->dropForeign([$table->getTable() . '_kriteria_id_foreign']);
                 $table->dropColumn('kriteria_id');
             });
         }

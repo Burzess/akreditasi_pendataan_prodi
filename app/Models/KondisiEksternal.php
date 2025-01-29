@@ -21,10 +21,16 @@ class KondisiEksternal extends Model
      * @var array
      */
     protected $fillable = [
+        'periode_id',
         'content',
-        'created_by', 
+        'created_by',
         'updated_by',
     ];
+
+    public function periode()
+    {
+        return $this->belongsTo(Periode::class);
+    }
 
     public function createdBy()
     {
@@ -35,5 +41,5 @@ class KondisiEksternal extends Model
     {
         return $this->belongsTo(User::class, 'updated_by');
     }
-    
+
 }

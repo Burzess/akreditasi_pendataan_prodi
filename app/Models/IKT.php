@@ -11,6 +11,7 @@ class IKT extends Model
     protected $table = 'IKT';
 
     protected $fillable = [
+        'periode_id',
         'keterangan',
         'target',
         'capaian',

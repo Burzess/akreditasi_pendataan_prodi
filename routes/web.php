@@ -2,12 +2,15 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IdentitasPengusulController;
+use App\Http\Controllers\IdentitasTimPenyusunController;
 use App\Http\Controllers\JadwalKegiatanController;
 use App\Http\Controllers\KriteriaController;
 use App\Http\Controllers\PembagianTugasController;
 use App\Http\Controllers\PendahuluanController;
+use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\RingkasanEksekutifController;
 use App\Models\PembagianTugas;
+use App\Models\Periode;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PenetapanTimPenyusunController;
@@ -29,8 +32,11 @@ Route::post('logout', [AuthController::class, 'logout'])->name('logout');
 Route::middleware(['auth'])->group(function () {
     Route::get('/', function () {
         $totalPengguna = User::count();
-        return view('dashboard', compact('totalPengguna'));
+        $periodes = Periode::all();
+        return view('dashboard', compact('totalPengguna', 'periodes'));
     })->name('dashboard');
+
+    Route::post('/save-periode', [PeriodeController::class, 'savePeriode']);
 
     Route::prefix('kerangka')->group(function () {
         Route::get('/evaluas diri & pengembangan', function () {
@@ -47,9 +53,16 @@ Route::middleware(['auth'])->group(function () {
         })->name('kerangka.langkah_penyusunan');
     });
 
-    Route::get('/identitas_tim_penyusun', function () {
-        return view('identitas_tim_penyusun');
-    })->name('idm');
+    // Route::get('/identitas_tim_penyusun', function () {
+    //     return view('identitas_tim_penyusun');
+    // })->name('idm');
+
+    Route::get('/identitas_tim_penyusun', [IdentitasTimPenyusunController::class, 'index'])->name('identitas_tim_penyusun.index');
+    Route::get('/identitas_tim_penyusun/create', [IdentitasTimPenyusunController::class, 'create'])->name('identitas_tim_penyusun.create');
+    Route::post('/identitas_tim_penyusun', [IdentitasTimPenyusunController::class, 'store'])->name('identitas_tim_penyusun.store');
+    Route::post('/identitas_tim_penyusun/edit/{id}', [IdentitasTimPenyusunController::class, 'edit'])->name('identitas_tim_penyusun.edit');
+    Route::put('/identitas_tim_penyusun', [IdentitasTimPenyusunController::class, 'update'])->name('identitas_tim_penyusun.update');
+    Route::delete('/identitas_tim_penyusun/{id}', [IdentitasTimPenyusunController::class, 'destroy'])->name('identitas_tim_penyusun.destroy');
 
     // ROUTE PENETAPAN TIM PENYUSUN
     Route::put('penetapan_tim_penyusun/{id}', [PenetapanTimPenyusunController::class, 'update'])->name('penetapan_tim.update');
@@ -119,8 +132,37 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/{kriteria_id}/penetapan/{penetapan}', [PenetapanController::class, 'destroy'])->name('penetapan.destroy');
 
         Route::get('/{kriteria_id}/pelaksanaan', [PelaksanaanController::class, 'index'])->name('pelaksanaan.index');
-        Route::get('/{kriteria_id}/evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi.index');
-        Route::get('/{kriteria_id}/pengendalian', [PengendalianController::class, 'index'])->name('pengendalian.index');
-        Route::get('/{kriteria_id}/peningkatan', [PeningkatanController::class, 'index'])->name('peningkatan.index');
+        Route::get('/{kriteria_id}/pelaksanaan/create', [PelaksanaanController::class, 'create'])->name('pelaksanaan.create');
+        Route::post('/{kriteria_id}/pelaksanaan', [PelaksanaanController::class, 'store'])->name('pelaksanaan.store');
+        Route::get('/{kriteria_id}/pelaksanaan/{pelaksanaan}/edit', [PelaksanaanController::class, 'edit'])->name('pelaksanaan.edit');
+        Route::put('/{kriteria_id}/pelaksanaan/{pelaksanaan}', [PelaksanaanController::class, 'update'])->name('pelaksanaan.update');
+        Route::delete('/{kriteria_id}/pelaksanaan/{pelaksanaan}', [PelaksanaanController::class, 'destroy'])->name('pelaksanaan.destroy');
+
+        Route::resource('/{kriteria_id}/evaluasi', EvaluasiController::class)->names([
+            'index' => 'evaluasi.index',
+            'create' => 'evaluasi.create',
+            'store' => 'evaluasi.store',
+            'edit' => 'evaluasi.edit',
+            'update' => 'evaluasi.update',
+            'destroy' => 'evaluasi.destroy',
+        ]);
+
+        Route::resource('/{kriteria_id}/pengendalian', PengendalianController::class)->names([
+            'index' => 'pengendalian.index',
+            'create' => 'pengendalian.create',
+            'store' => 'pengendalian.store',
+            'edit' => 'pengendalian.edit',
+            'update' => 'pengendalian.update',
+            'destroy' => 'pengendalian.destroy',
+        ]);
+
+        Route::resource('/{kriteria_id}/peningkatan', PeningkatanController::class)->names([
+            'index' => 'peningkatan.index',
+            'create' => 'peningkatan.create',
+            'store' => 'peningkatan.store',
+            'edit' => 'peningkatan.edit',
+            'update' => 'peningkatan.update',
+            'destroy' => 'peningkatan.destroy',
+        ]);
     });
 });

@@ -24,12 +24,18 @@ class Pendahuluan extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'periode_id',
         'dasar_penyusunan',
         'tim_penyusun_dan_tanggung_jawabnya',
         'mekanisme_kerja',
         'created_by', 
         'updated_by',
     ];
+
+    public function periode()
+    {
+        return $this->belongsTo(Periode::class);
+    }
 
     public function createdBy()
     {

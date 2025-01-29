@@ -1,68 +1,178 @@
-* {
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #3b5998;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
-}
-
-body, html {
-    height: 100%;
 }
 
 .container {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #024CAA;
     height: 100vh;
-    width: 100%;
+    padding: 20px;
+}
+
+.container-fluid {
+    background-color: #ffffff;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .left-section {
-    flex: 1;
-    background-color: #212529;
+    width: 50%;
+    height: 95%;
+    padding: 20px;
+    margin-left: 0px;
+    background-color: #024CAA;
+    border-radius: 10px;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+    text-align: center;
+    margin-top: 70px;
+}
+
+.logo-container img {
+    width: 300px;
+    height: auto;
+}
+
+h3 {
+    font-size: 2.5rem;
     color: #fff;
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    font-weight: bold;
+}
+
+h3 span {
+    color: #fff;
+}
+
+p {
+    font-size: 1.2rem;
+    color: #f59e42;
+    margin-top: 10px;
+}
+
+.error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: -10px;
+}
+
+label {
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .left-section, .right-section {
+        width: 100%;
+    }
+
+    .login-box, .register-box {
+        width: 100%;
+    }
 }
 
 .right-section {
-    flex: 1;
-    background-color: #f8f9fa;
-    padding: 40px;
-    display: flex;
-    justify-content: center;
+    background-color: #ffffff;
     align-items: center;
+    width: 55%;
+    height: 95%;
+    padding: 20px;
 }
 
-.register-box {
-    width: 100%;
-    max-width: 400px; 
+/* .register-box {
+    background-color: #3b5998;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 500px;
 }
-
-
 
 .register-box input {
     width: 100%;
     margin-bottom: 15px;
     padding: 12px;
     border: 1px solid #ddd;
+    color: antiquewhite !important;
     border-radius: 5px;
 }
 
 .register-box button {
     width: 100%;
     padding: 12px;
-    background-color: #ffc107;
+    background-color: #024CAA;
     border: none;
     border-radius: 5px;
     font-weight: bold;
     cursor: pointer;
 }
 
-/* Mengatur Social Login agar berdampingan */
+.register-box button:hover {
+    background-color: #e68729 !important;
+} */
+
+
+
+
+.register-box {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.register-box h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: bold;
+    text-align: center;
+}
+
+.register-box input[type="email"],
+.register-box input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 0px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.register-box button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #024CAA !important;
+    border: none;
+    color: #D4EBF8;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.register-box button[type="submit"]:hover {
+    background-color: #e68729 !important;
+}
+
+
+
 .social-login {
-    display: flex; /* Memastikan ikon tampil dalam satu baris */
-    justify-content: center; /* Menyusun ikon di tengah */
-    gap: 10px; /* Memberi jarak antar ikon */
+    display: flex;
+    justify-content: center;
+    gap: 10px;
     margin: 20px 0;
 }
 
@@ -70,7 +180,7 @@ body, html {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48%; /* Menentukan lebar masing-masing tombol */
+    width: 48%;
     padding: 10px;
     height: 45px;
     border-radius: 5px;
@@ -81,7 +191,7 @@ body, html {
 }
 
 .social-login a i {
-    margin-right: 10px; /* Memberikan jarak antara ikon dan teks */
+    margin-right: 10px;
     font-size: 20px;
 }
 

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('identitas_pengusuls', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('periode_id');
             $table->string('perguruan_tinggi');
             $table->string('unit_pengelola_program_studi');
             $table->string('jenis_program');
@@ -30,6 +31,11 @@ return new class extends Migration
             $table->string('peringkat_terbaru');
             $table->string('akreditasi_PS');
             $table->string('nomor_SK_BAN_PT');
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->foreign('periode_id')->references('id')->on('periodes');
+            $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
+            $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
             $table->timestamps();
         });
     }

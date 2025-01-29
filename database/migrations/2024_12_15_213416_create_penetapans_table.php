@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('penetapans', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('periode_id');
             $table->string('RENTRA');
             $table->string('RENOP');
             $table->string('SK');
@@ -21,6 +22,7 @@ return new class extends Migration
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->unsignedBigInteger('IKU_id')->nullable();
             $table->unsignedBigInteger('IKT_id')->nullable();
+            $table->foreign('periode_id')->references('id')->on('periodes');
             $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
             $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
             $table->foreign('IKU_id')->references('id')->on('IKU')->onDelete('set null');

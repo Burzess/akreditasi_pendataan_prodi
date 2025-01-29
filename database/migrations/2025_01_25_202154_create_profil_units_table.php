@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('profil_units', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('periode_id');
             $table->text('sejarah')->nullable();
             $table->text('visi_misi')->nullable();
             $table->text('organisasi_tata_kerja')->nullable();
@@ -22,6 +23,7 @@ return new class extends Migration
             $table->text('sistem_mutu')->nullable();
             $table->text('kinerja_unit')->nullable();
             $table->json('metadata')->nullable();
+            $table->foreign('periode_id')->references('id')->on('periodes');
             $table->timestamps();
         });
     }

@@ -21,6 +21,7 @@ class PenetapanTimPenyusun extends Model
      * @var array
      */
     protected $fillable = [
+        'periode_id',
         'nama_PIC',
         'surat_tugas',
         'kriteria',

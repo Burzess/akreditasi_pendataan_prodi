@@ -22,8 +22,8 @@
         {!! $ringkasanEksekutif->content ?? 'Belum ada Ringkasan Eksekutif yang tersedia.' !!}
     </div>
     @if ($ringkasanEksekutif)
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#prefaceModal">Perbarui Kata
-            Pengantar</button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#prefaceModal">Perbarui Ringkasan
+            Eksekutif</button>
     @else
         <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#prefaceModal">Buat Ringkasan
             Eksekutif</button>

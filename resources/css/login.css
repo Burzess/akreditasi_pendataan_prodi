@@ -92,7 +92,9 @@ body {
 
 .right-section {
     width: 55%;
+    height: 80%;
     padding: 20px;
+    margin-right: 50px;
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -166,8 +168,9 @@ body {
 
 /* Login Form */
 .login-box {
-    max-width: 400px;
+    max-width: 500px;
     margin: 0 auto;
+    margin-top: 30px;
 }
 
 .login-box h2 {
@@ -178,11 +181,11 @@ body {
     text-align: center;
 }
 
-.login-box input[type="text"],
+.login-box input[type="email"],
 .login-box input[type="password"] {
     width: 100%;
     padding: 12px;
-    margin: 10px 0;
+    margin: 0px 0;
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 1rem;
@@ -201,7 +204,7 @@ body {
 }
 
 .login-box button[type="submit"]:hover {
-    background-color: #e68729;
+    background-color: #e68729 !important;
 }
 
 .login-box .social-login a {
@@ -263,7 +266,11 @@ p {
     margin-top: -10px;
 }
 
-    
+label {
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight: bold;
+}
+
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
     .container {

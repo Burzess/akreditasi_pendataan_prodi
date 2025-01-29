@@ -39,8 +39,7 @@
                     <td>{{ $tim->nama_PIC }}</td>
                     <td>{{ $tim->kriteria }}</td>
                     <td>
-                        <a href="#" class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#fileModal"
-                            data-file="{{ asset('storage/' . $tim->surat_tugas) }}">
+                        <a href="{{ asset('storage/' . $tim->surat_tugas) }}" class="btn btn-info btn-sm" target="_blank">
                             Lihat Surat Tugas
                         </a>
                     </td>
@@ -73,8 +72,8 @@
                 var button = event.relatedTarget;
                 var filePath = button.getAttribute('data-file');
 
-        //         var fileExtension = filePath.split('.').pop().toLowerCase();
-        //         var contentHtml = '';
+                var fileExtension = filePath.split('.').pop().toLowerCase();
+                var contentHtml = '';
 
                 if (fileExtension === 'pdf') {
                     contentHtml = '<iframe src="' + filePath + '" width="100%" height="500px"></iframe>';
@@ -90,9 +89,9 @@
                     contentHtml = '<p>File tidak dapat ditampilkan.</p>';
                 }
 
-        //         document.getElementById('fileContent').innerHTML = contentHtml;
+                document.getElementById('fileContent').innerHTML = contentHtml;
         //     });
-        //
+        
 
         function searchTasks() {
             const query = document.getElementById('searchInput').value;

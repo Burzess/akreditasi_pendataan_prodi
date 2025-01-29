@@ -14,7 +14,7 @@
             <div class="logo-container">
                 <img class="logo_itats" style="width: 250px; height: auto;" src="Asset/Img/logo_itats.png"
                     alt="ITATS Logo" />
-                <h3>ITATS<br><span> Teknik Informatika</span></h3>
+                <h3 style="color: white; font-weight: bold;">ITATS<br><span> Teknik Informatika</span></h3>
                 <p style="font-weight:bold;">Repository Laporan Evaluasi Diri
                     <br> Program Studi Teknik Informatika
                 </p>
@@ -28,7 +28,7 @@
                     @csrf
                     <div class="mb-3">
                         <label for="exampleInputEmail1" class="form-label">Alamat Email</label>
-                        <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" id="exampleInputEmail1" aria-describedby="emailHelp" value="{{ old('email') }}">
+                        <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" id="exampleInputEmail1" aria-describedby="emailHelp" value="{{ old('email') }}" placeholder="Masukkan Email">
                         @error('email')
                             <div class="text-danger" role="alert">
                                 {{ $message }}
@@ -37,7 +37,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="exampleInputPassword1" class="form-label">Kata Sandi</label>
-                        <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" id="exampleInputPassword1">
+                        <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" id="exampleInputPassword1" placeholder="Masukkan password">
                         @error('password')
                             <div class="text-danger" role="alert">
                                 {{ $message }}
@@ -45,7 +45,8 @@
                         @enderror
                     </div>
                     <button type="submit" class="btn btn-primary">Masuk</button>
-                    <p class="register">Belum punya akun? <a href="{{ route('register') }}">Daftar Sekarang</a></p>
+                    <p></p>
+                    <p class="register" style="font-size: medium; color:gray;">Belum punya akun? <a style="font-weight: bold;" href="{{ route('register') }}">Daftar Sekarang</a></p>
                 </form>
             </div>
         </div>

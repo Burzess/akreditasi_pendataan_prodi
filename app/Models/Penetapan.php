@@ -14,6 +14,7 @@ class Penetapan extends Model
     protected $table = 'penetapans';
 
     protected $fillable = [
+        'periode_id',
         'kriteria_id',
         'IKU_id',
         'IKT_id',
