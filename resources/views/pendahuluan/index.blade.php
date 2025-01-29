@@ -18,14 +18,16 @@
         </div>
         <hr>
 
-        @foreach ($pendahuluans as $pendahuluan)
-            <div class="card mb-3">
+        <div class="card mb-3">
+            @if ($pendahuluan)
                 <div class="card-header d-flex justify-content-between">
                     <div>
-                        <small>Dibuat pada: {{ \Carbon\Carbon::parse($pendahuluan->created_at)->translatedFormat('l, F j, Y') }}</small>
+                        <small>Dibuat pada:
+                            {{ \Carbon\Carbon::parse($pendahuluan->created_at)->translatedFormat('l, F j, Y') }}</small>
                         @if ($pendahuluan->updated_at != $pendahuluan->created_at)
                             <br>
-                            <small>Terakhir diperbarui pada: {{ \Carbon\Carbon::parse($pendahuluan->updated_at)->translatedFormat('l, F j, Y') }}</small>
+                            <small>Terakhir diperbarui pada:
+                                {{ \Carbon\Carbon::parse($pendahuluan->updated_at)->translatedFormat('l, F j, Y') }}</small>
                         @endif
                     </div>
                 </div>
@@ -44,31 +46,61 @@
                     </div>
 
                     <!-- Form untuk mengedit data (disembunyikan secara default) -->
-                    <form id="form-{{ $pendahuluan->id }}" class="d-none" action="{{ route('pendahuluan.update', $pendahuluan->id) }}" method="POST">
+                    <form id="form-{{ $pendahuluan->id }}" class="d-none"
+                        action="{{ route('pendahuluan.update', $pendahuluan->id) }}" method="POST">
                         @csrf
                         @method('PUT')
 
                         <div class="mb-3">
-                            <label for="dasar_penyusunan-{{ $pendahuluan->id }}" class="form-label fw-bold">Dasar Penyusunan</label>
-                            <textarea id="dasar_penyusunan-{{ $pendahuluan->id }}" name="dasar_penyusunan" class="form-control" rows="3">{{ $pendahuluan->dasar_penyusunan }}</textarea>
+                            <label for="dasar_penyusunan" class="form-label fw-bold">Dasar
+                                Penyusunan</label>
+                            <textarea id="dasar_penyusunan" name="dasar_penyusunan" class="form-control" rows="3">{{ $pendahuluan->dasar_penyusunan }}</textarea>
                         </div>
 
                         <div class="mb-3">
-                            <label for="tim_penyusun_dan_tanggung_jawabnya-{{ $pendahuluan->id }}" class="form-label fw-bold">Tim Penyusun dan Tanggung Jawabnya</label>
-                            <textarea id="tim_penyusun_dan_tanggung_jawabnya-{{ $pendahuluan->id }}" name="tim_penyusun_dan_tanggung_jawabnya" class="form-control" rows="5">{{ $pendahuluan->tim_penyusun_dan_tanggung_jawabnya }}</textarea>
+                            <label for="tim_penyusun_dan_tanggung_jawabnya"
+                                class="form-label fw-bold">Tim Penyusun dan Tanggung Jawabnya</label>
+                            <textarea id="tim_penyusun_dan_tanggung_jawabnya" name="tim_penyusun_dan_tanggung_jawabnya"
+                                class="form-control" rows="5">{{ $pendahuluan->tim_penyusun_dan_tanggung_jawabnya }}</textarea>
                         </div>
 
                         <div class="mb-3">
-                            <label for="mekanisme_kerja-{{ $pendahuluan->id }}" class="form-label fw-bold">Mekanisme Kerja</label>
-                            <textarea id="mekanisme_kerja-{{ $pendahuluan->id }}" name="mekanisme_kerja" class="form-control" rows="5">{{ $pendahuluan->mekanisme_kerja }}</textarea>
+                            <label for="mekanisme_kerja" class="form-label fw-bold">Mekanisme
+                                Kerja</label>
+                            <textarea id="mekanisme_kerja" name="mekanisme_kerja" class="form-control" rows="5">{{ $pendahuluan->mekanisme_kerja }}</textarea>
                         </div>
 
                         <button type="submit" class="btn btn-success">Simpan</button>
-                        <button type="button" class="btn btn-secondary" onclick="toggleForm({{ $pendahuluan->id }}, true)">Batal</button>
+                        <button type="button" class="btn btn-secondary"
+                            onclick="toggleForm({{ $pendahuluan->id }}, true)">Batal</button>
                     </form>
                 </div>
-            </div>
-        @endforeach
+            @else
+                <div class="card-body">
+                    <h4>Tambah Pendahuluan Baru:</h4>
+                    <form action="{{ route('pendahuluan.store') }}" method="POST">
+                        @csrf
+
+                        <div class="mb-3">
+                            <label for="dasar_penyusunan" class="form-label fw-bold">Dasar Penyusunan</label>
+                            <textarea id="dasar_penyusunan" name="dasar_penyusunan" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tim_penyusun_dan_tanggung_jawabnya" class="form-label fw-bold">Tim Penyusun dan Tanggung Jawabnya</label>
+                            <textarea id="tim_penyusun_dan_tanggung_jawabnya" name="tim_penyusun_dan_tanggung_jawabnya" class="form-control" rows="5"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="mekanisme_kerja" class="form-label fw-bold">Mekanisme Kerja</label>
+                            <textarea id="mekanisme_kerja" name="mekanisme_kerja" class="form-control" rows="5"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-success">Simpan</button>
+                    </form>
+                </div>
+            @endif
+        </div>
     </div>
 @endsection
 
@@ -89,19 +121,17 @@
         }
 
         document.addEventListener("DOMContentLoaded", function() {
-            @foreach ($pendahuluans as $pendahuluan)
-                ClassicEditor
-                    .create(document.querySelector('#dasar_penyusunan-{{ $pendahuluan->id }}'))
-                    .catch(error => console.error(error));
+            ClassicEditor
+                .create(document.querySelector('#dasar_penyusunan'))
+                .catch(error => console.error(error));
 
-                ClassicEditor
-                    .create(document.querySelector('#tim_penyusun_dan_tanggung_jawabnya-{{ $pendahuluan->id }}'))
-                    .catch(error => console.error(error));
+            ClassicEditor
+                .create(document.querySelector('#tim_penyusun_dan_tanggung_jawabnya'))
+                .catch(error => console.error(error));
 
-                ClassicEditor
-                    .create(document.querySelector('#mekanisme_kerja-{{ $pendahuluan->id }}'))
-                    .catch(error => console.error(error));
-            @endforeach
+            ClassicEditor
+                .create(document.querySelector('#mekanisme_kerja'))
+                .catch(error => console.error(error));
         });
     </script>
 @endsection

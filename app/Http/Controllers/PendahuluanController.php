@@ -9,14 +9,8 @@ class PendahuluanController extends Controller
 {
     public function index()
     {
-        // $pendahuluans = Pendahuluan::where('periode_id', session()->get('periode_id'))->first();
-        $pendahuluans = Pendahuluan::all();
-        return view('pendahuluan.index', compact('pendahuluans'));
-    }
-
-    public function create()
-    {
-        return view('pendahuluan.form');
+        $pendahuluan = Pendahuluan::where('periode_id', session()->get('periode_id'))->first();
+        return view('pendahuluan.index', compact('pendahuluan'));
     }
 
     public function store(Request $request)
@@ -37,12 +31,6 @@ class PendahuluanController extends Controller
         return redirect('pendahuluan')->with('success', 'Data berhasil ditambahkan!');
     }
 
-    public function edit($id)
-    {
-        $pendahuluan = Pendahuluan::findOrFail($id);
-        return view('pendahuluan.form', compact('pendahuluan'));
-    }
-
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -59,13 +47,5 @@ class PendahuluanController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Data berhasil diperbarui!');
-    }
-
-    public function destroy($id)
-    {
-        $pendahuluan = Pendahuluan::findOrFail($id);
-        $pendahuluan->delete();
-
-        return redirect()->back()->with('success', 'Data berhasil dihapus!');
     }
 }
