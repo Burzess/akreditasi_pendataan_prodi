@@ -22,14 +22,14 @@
 
         @php
             $fields = [
-                'sejarah' => 'Sejarah',
-                'visi_misi' => 'Visi dan Misi',
-                'organisasi' => 'Organisasi',
+                'sejarah' => ' Sejarah Unit Pengelola Program Studi',
+                'visi_misi' => 'Visi, Misi, Tujuan, Strategi, dan Tata Nilai',
+                'organisasi' => 'Organisasi dan Tata Kerja',
                 'mahasiswa_lulusan' => 'Mahasiswa dan Lulusan',
                 'dosen_tenaga' => 'Dosen dan Tenaga Kependidikan',
                 'keuangan_sarana' => 'Keuangan dan Sarana',
                 'sistem_mutu' => 'Sistem Penjaminan Mutu',
-                'kinerja_unit' => 'Kinerja Unit',
+                'kinerja_unit' => 'Kinerja Unit Pengelola Program Studi dan Program Studi yang Diakreditasi',
             ];
         @endphp
 
@@ -55,7 +55,7 @@
                     <div id="preview-{{ $field }}">
                         <p>{!! $profilUnit->$field ?? 'Data belum tersedia.' !!}</p>
                         <button onclick="editField('{{ $field }}')"
-                            class="btn btn-primary">{{ $profilUnit ? 'Edit' : 'Create' }}</button>
+                        class="btn btn-primary">{{ $profilUnit->$field != null ? 'Edit' : 'Create' }}</button>
                     </div>
                     <div id="form-{{ $field }}" style="display: none;">
                         <form
@@ -65,8 +65,9 @@
                             @if ($profilUnit)
                                 @method('PUT')
                             @endif
-                            <textarea id="textarea-{{ $field }}" name="{{ $field }}" class="form-control">{{ $profilUnit->$field ?? '' }}</textarea>
-                            <button type="submit" class="btn btn-success mt-2">Save</button>
+                            <textarea id="textarea-{{ $field }}" name="{{ $field }}" class="form-control" >{{ $profilUnit->$field ?? '' }}</textarea>
+                            <button type="submit" class="btn btn-success mt-2">Simpan</button>
+                            <button type="button" onclick="cancelEdit('{{ $field }}')" class="btn btn-secondary mt-2">Batal</button>
                         </form>
                     </div>
                 </div>
@@ -81,7 +82,9 @@
         document.addEventListener("DOMContentLoaded", function() {
             @foreach ($fields as $field => $label)
                 ClassicEditor
-                    .create(document.querySelector('#textarea-{{ $field }}'))
+                    .create(document.querySelector('#textarea-{{ $field }}'), {
+                        toolbar: ['undo', 'redo', 'heading', 'bold', 'italic', 'bulletedList', 'numberedList', 'outdent', 'indent']
+                    })
                     .catch(error => {
                         console.error(error);
                     });
@@ -91,6 +94,11 @@
         function editField(field) {
             document.getElementById('preview-' + field).style.display = 'none';
             document.getElementById('form-' + field).style.display = 'block';
+        }
+
+        function cancelEdit(field) {
+            document.getElementById('form-' + field).style.display = 'none';
+            document.getElementById('preview-' + field).style.display = 'block';
         }
     </script>
 @endsection

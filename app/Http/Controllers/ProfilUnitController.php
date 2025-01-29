@@ -42,8 +42,17 @@ class ProfilUnitController extends Controller
             $profilUnit->$field = $value;
 
             $metadata = $profilUnit->metadata ?? [];
-            $metadata[$field]['updated_by'] = auth()->user()->name;
-            $metadata[$field]['updated_at'] = now()->toDateTimeString();
+            if (isset($metadata[$field])) {
+                $metadata[$field]['updated_by'] = auth()->user()->name;
+                $metadata[$field]['updated_at'] = now()->toDateTimeString();
+            } else {
+                $metadata[$field] = [
+                    'created_by' => auth()->user()->name,
+                    'created_at' => now()->toDateTimeString(),
+                    'updated_by' => auth()->user()->name,
+                    'updated_at' => now()->toDateTimeString()
+                ];
+            }
 
             $profilUnit->metadata = $metadata;
         }

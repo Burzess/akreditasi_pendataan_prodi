@@ -23,7 +23,7 @@
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="{{ route('kondisiEksternal.index')}}">Kondisi External</a></li>
                         <li><a class="dropdown-item" href="{{ route('profil_unit.index')}}">Profil Unit Pengelola Program Studi</a></li>
-                        <li><a class="dropdown-item" href="{{ route('kriteria.c1.index')}}">Kriteria</a></li>
+                        <li><a class="dropdown-item" href="{{ route('kriteria.show')}}">Kriteria</a></li>
                         <li><a class="dropdown-item" href="#">Suplemen Program Studi</a></li>
                         <li><a class="dropdown-item" href="#">Analisis dan Penetapan Program Pengembangan Unit Pengelola</a></li>
                         <li><a class="dropdown-item" href="{{ route('identitas_pengusul.index')}}">Identitas Pengusul</a></li>

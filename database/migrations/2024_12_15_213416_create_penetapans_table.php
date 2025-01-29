@@ -19,8 +19,12 @@ return new class extends Migration
             $table->string('standar_mutu');
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
+            $table->unsignedBigInteger('IKU_id')->nullable();
+            $table->unsignedBigInteger('IKT_id')->nullable();
             $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
             $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
+            $table->foreign('IKU_id')->references('id')->on('IKU')->onDelete('set null');
+            $table->foreign('IKT_id')->references('id')->on('IKT')->onDelete('set null');
             $table->timestamps();
         });
     }
