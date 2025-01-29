@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kriteria;
 use App\Models\Penetapan;
 use App\Models\IKU;
 use App\Models\IKT;
@@ -13,17 +14,19 @@ class PenetapanController extends Controller
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
+        $allKriterias = Kriteria::all();
         $penetapan = Penetapan::where('kriteria_id', $kriteriaId)
             ->where('periode_id', session()->get('periode_id'))
             ->with(['iku', 'ikt'])
             ->first();
         \Log::info($penetapan);
-        return view('pages.kriteria.penetapan', compact('penetapan', 'kriteriaId'));
+        return view('pages.kriteria.penetapan', compact('penetapan', 'kriteriaId', 'allKriterias'));
     }
 
     public function create($kriteria_id)
     {
-        return view('pages.kriteria.form_penetapan', compact('kriteria_id'));
+        $allKriterias = Kriteria::all();
+        return view('pages.kriteria.form_penetapan', compact('kriteria_id', 'allKriterias'));
     }
 
     /**

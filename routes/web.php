@@ -9,7 +9,6 @@ use App\Http\Controllers\PembagianTugasController;
 use App\Http\Controllers\PendahuluanController;
 use App\Http\Controllers\PeriodeController;
 use App\Http\Controllers\RingkasanEksekutifController;
-use App\Models\PembagianTugas;
 use App\Models\Periode;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -96,7 +95,10 @@ Route::middleware(['auth'])->group(function () {
         return view('pendahuluan.index');
     })->name('pendahuluan.index');
 
-    Route::resource('pendahuluan', PendahuluanController::class);
+    Route::get('/pendahuluan', [PendahuluanController::class, 'index'])->name('pendahuluan.index');
+    Route::post('/pendahuluan', [PendahuluanController::class, 'store'])->name('pendahuluan.store');
+    Route::put('/pendahuluan/{id}', [PendahuluanController::class, 'update'])->name('pendahuluan.update');
+
 
     Route::resource('profil_unit', ProfilUnitController::class);
 
@@ -138,31 +140,23 @@ Route::middleware(['auth'])->group(function () {
         Route::put('/{kriteria_id}/pelaksanaan/{pelaksanaan}', [PelaksanaanController::class, 'update'])->name('pelaksanaan.update');
         Route::delete('/{kriteria_id}/pelaksanaan/{pelaksanaan}', [PelaksanaanController::class, 'destroy'])->name('pelaksanaan.destroy');
 
-        Route::resource('/{kriteria_id}/evaluasi', EvaluasiController::class)->names([
-            'index' => 'evaluasi.index',
-            'create' => 'evaluasi.create',
-            'store' => 'evaluasi.store',
-            'edit' => 'evaluasi.edit',
-            'update' => 'evaluasi.update',
-            'destroy' => 'evaluasi.destroy',
-        ]);
+        Route::get('/{kriteria_id}/evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi.index');
+        Route::get('/{kriteria_id}/evaluasi/create', [EvaluasiController::class, 'create'])->name('evaluasi.create');
+        Route::post('/{kriteria_id}/evaluasi', [EvaluasiController::class, 'store'])->name('evaluasi.store');
+        Route::get('/{kriteria_id}/evaluasi/{evaluasi}/edit', [EvaluasiController::class, 'edit'])->name('evaluasi.edit');
+        Route::put('/{kriteria_id}/evaluasi/{evaluasi}', [EvaluasiController::class, 'update'])->name('evaluasi.update');
+        Route::delete('/{kriteria_id}/evaluasi/{evaluasi}', [EvaluasiController::class, 'destroy'])->name('evaluasi.destroy');
 
         Route::resource('/{kriteria_id}/pengendalian', PengendalianController::class)->names([
             'index' => 'pengendalian.index',
             'create' => 'pengendalian.create',
             'store' => 'pengendalian.store',
-            'edit' => 'pengendalian.edit',
-            'update' => 'pengendalian.update',
-            'destroy' => 'pengendalian.destroy',
         ]);
 
         Route::resource('/{kriteria_id}/peningkatan', PeningkatanController::class)->names([
             'index' => 'peningkatan.index',
             'create' => 'peningkatan.create',
             'store' => 'peningkatan.store',
-            'edit' => 'peningkatan.edit',
-            'update' => 'peningkatan.update',
-            'destroy' => 'peningkatan.destroy',
         ]);
     });
 });

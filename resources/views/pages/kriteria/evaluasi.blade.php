@@ -9,131 +9,120 @@
     <nav aria-label="breadcrumb" class="mt-3">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
-            <li class="breadcrumb-item"><a href="#">Laporan Evaluasi Diri</a></li>
-            <li class="breadcrumb-item"><a href="#">Kriteria - C.1</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('laporan_evaluasi_diri') }}">Laporan Evaluasi Diri</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('kriteria.show', $kriteriaId) }}">
+                Kriteria C.{{ $kriteriaId }}</a>
+            </li>
             <li class="breadcrumb-item active" aria-current="page">Evaluasi</li>
         </ol>
     </nav>
     <hr>
-    <div class="container mt-4">
-
-        {{-- IKU --}}
-        <table class="table table-bordered" id="tasksTable">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Keterangan</th>
-                    <th>Target</th>
-                    <th>Capaian</th>
-                    <th>Dirubah oleh</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                {{-- @forelse ($ikus as $iku)
-                <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>{{ $iku->keterangan }}</td>
-                    <td>{{ $iku->target }}</td>
-                    <td>{{ $iku->capaian }}</td>
-                    <td>{{ $iku->created_by?->name ?? 'Tidak diketahui' }}</td>
-                    <td>
-                        <a href="#" class="btn btn-warning btn-sm">Edit</a>
-
-                        <form action="#" method="POST" class="d-inline">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm"
-                                onclick="return confirm('Yakin?')">Hapus</button>
-                        </form>
-                    </td>
-                </tr> --}}
-                {{-- @empty --}}
-                <tr>
-                    <td colspan="6" class="text-center">Data IKU tidak tersedia.</td>
-                </tr>
-                {{-- @endforelse --}}
-            </tbody>
-        </table>
-
-        {{-- IKT --}}
-        <table class="table table-bordered" id="tasksTable">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Keterangan</th>
-                    <th>Target</th>
-                    <th>Capaian</th>
-                    <th>Dirubah oleh</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                {{-- @foreach ($ikt as $ikt)
-                    <tr>
-                        <td>{{ $loop->iteration }}</td>
-                        <td>{{ $ikt->keterangan }}</td>
-                        <td>{{ $ikt->target }}</td>
-                        <td>{{ $ikt->capaian }}</td>
-                        <td>{{ $ikt->created_by?->name ?? 'Tidak diketahui' }}</td>
-                        <td>
-                            <a href="#" class="btn btn-warning btn-sm">Edit</a>
-
-                            <form action="#" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm"
-                                    onclick="return confirm('Yakin?')">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
-                @endforeach --}}
-                <tr>
-                    <td colspan="6" class="text-center">Data IKU tidak tersedia.</td>
-                </tr>
-            </tbody>
-        </table>
-
-        {{-- upload dok --}}
+    @if ($evaluasi)
         <div class="container mt-4">
-            <div class="card">
-                <!-- Card Header -->
-                <div class="card-header" style="background-color: #1795a5; color: white;">
-                    <h2>Upload Dokumen</h2>
+            {{-- IKU --}}
+            <div class="col-md-12 mb-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h2>Data IKU</h2>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <thead class="bg-dark text-white">
+                                <tr>
+                                    <th>Keterangan</th>
+                                    <th>Target</th>
+                                    <th>Capaian</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if ($iku)
+                                    <tr>
+                                        <td>{{ $iku->iku->keterangan }}</td>
+                                        <td>{{ $iku->iku->target }}</td>
+                                        <td>{{ $iku->iku->capaian }}%</td>
+                                    </tr>
+                                @else
+                                    <tr>
+                                        <td colspan="3" class="text-center">Data IKU belum tersedia</td>
+                                    </tr>
+                                @endif
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                <div class="card-body">
-                    <form action="#" method="POST" enctype="multipart/form-data">
-                        <!-- Upload AMI -->
-                        <div class="mb-3">
-                            <label for="ami" class="form-label fw-bold">Laporan AMI</label>
-                            <input type="file" class="form-control" id="ami" name="ami"
-                                accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
-                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png,
-                                .xls</small>
-                        </div>
+            </div>
 
-                        <!-- Upload Survey -->
-                        <div class="mb-3">
-                            <label for="survey" class="form-label fw-bold">Laporan Survey</label>
-                            <input type="file" class="form-control" id="survey" name="lap_survey"
-                                accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.xls" required>
-                            <small class="form-text text-danger">.pdf, .doc, .docx, .ppt, .pptx, .jpg, .jpeg, .png,
-                                .xls</small>
-                        </div>
+            <!-- Tabel IKT -->
+            <div class="col-md-12 mb-4">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h2>Data IKT</h2>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <thead class="bg-dark text-white">
+                                <tr>
+                                    <th>Keterangan</th>
+                                    <th>Target</th>
+                                    <th>Capaian</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if ($ikt)
+                                    <tr>
+                                        <td>{{ $ikt->ikt->keterangan }}</td>
+                                        <td>{{ $ikt->ikt->target }}</td>
+                                        <td>{{ $ikt->ikt->capaian }}%</td>
+                                    </tr>
+                                @else
+                                    <tr>
+                                        <td colspan="3" class="text-center">Data IKT belum tersedia</td>
+                                    </tr>
+                                @endif
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
 
-                        <div class="d-flex justify-content-end">
-                            <button type="submit" class="btn btn-primary">Kirim</button>
-                        </div>
-                    </form>
+            <div class="col-md-12 mb-4">
+                <div class="card">
+                    <div class="card-header bg-danger text-white">
+                        <h2>Dokumen Pelaksanaan</h2>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <thead class="bg-dark text-white">
+                                <tr>
+                                    <th>Nama Dokumen</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Laporan AMI</td>
+                                    <td>
+                                        <a href="{{ asset('storage/' . $evaluasi->dokumen_AMI) }}" target="_blank"
+                                            class="btn btn-primary btn-sm">Preview</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Laporan Survei</td>
+                                    <td>
+                                        <a href="{{ asset('storage/' . $evaluasi->dokumen_survey) }}" target="_blank"
+                                            class="btn btn-primary btn-sm">Preview</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-
-
-    {{-- <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
-        <a href="{{ route('penetapan_tim_penyusun.create') }}" class="btn btn-success mb-3">Tambah Data</a>
-        <input type="text" id="searchInput" class="form-control w-25" placeholder="Cari tim..." onkeyup="searchTasks()">
-    </div> --}}
+    @else
+        <script>
+            window.location.href = '{{ route("evaluasi.create", ['kriteria_id' => $kriteriaId]) }}';
+        </script>
+    @endif
 
 @endsection
