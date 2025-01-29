@@ -66,7 +66,7 @@
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="#" class="text-decoration-none" onclick="checkPeriode(event, '{{ route('identitas_tim_penyusun.create') }}')">
+                <a href="#" class="text-decoration-none" onclick="checkPeriode(event, '{{ route('identitas_tim_penyusun.index') }}')">
                     <div class="menu-item">
                         <i class="fas fa-file-alt"></i>
                         <h5>Identitas Tim Penyusun LED</h5>

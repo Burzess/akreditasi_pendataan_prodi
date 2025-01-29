@@ -11,6 +11,7 @@ class IKU extends Model
     protected $table = 'IKU';
 
     protected $fillable = [
+        'periode_id',
         'keterangan',
         'target',
         'capaian',

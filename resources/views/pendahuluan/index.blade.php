@@ -4,136 +4,104 @@
 
 @section('content')
     <div class="container mt-3">
-        <h1 class="mb-3" style="color:goldenrod">Daftar Pendahuluan</h1>
+        <h1 class="mb-3" style="color: goldenrod;">Daftar Pendahuluan</h1>
+
         <!-- Breadcrumb -->
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Pendahuluan</li>
-            </ol>
-        </nav>
+        <div class="d-flex justify-content-between align-items-center">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Pendahuluan</li>
+                </ol>
+            </nav>
+            <a href="{{ route('dashboard') }}" class="btn btn-secondary">Kembali</a>
+        </div>
         <hr>
 
-        <a href="{{ route('pendahuluan.create') }}" class="btn btn-success mb-3">Add</a>
+        @foreach ($pendahuluans as $pendahuluan)
+            <div class="card mb-3">
+                <div class="card-header d-flex justify-content-between">
+                    <div>
+                        <small>Dibuat pada: {{ \Carbon\Carbon::parse($pendahuluan->created_at)->translatedFormat('l, F j, Y') }}</small>
+                        @if ($pendahuluan->updated_at != $pendahuluan->created_at)
+                            <br>
+                            <small>Terakhir diperbarui pada: {{ \Carbon\Carbon::parse($pendahuluan->updated_at)->translatedFormat('l, F j, Y') }}</small>
+                        @endif
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Tampilkan data sebagai teks biasa -->
+                    <div id="preview-{{ $pendahuluan->id }}">
+                        <h4>Dasar Penyusunan:</h4>
+                        <p>{!! $pendahuluan->dasar_penyusunan !!}</p>
+                        <hr>
+                        <h4>Tim Penyusun dan Tanggung Jawabnya:</h4>
+                        <p>{!! $pendahuluan->tim_penyusun_dan_tanggung_jawabnya !!}</p>
+                        <hr>
+                        <h4>Mekanisme Kerja:</h4>
+                        <p>{!! $pendahuluan->mekanisme_kerja !!}</p>
+                        <button class="btn btn-primary" onclick="toggleForm({{ $pendahuluan->id }})">Ubah</button>
+                    </div>
 
-        @if (session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
+                    <!-- Form untuk mengedit data (disembunyikan secara default) -->
+                    <form id="form-{{ $pendahuluan->id }}" class="d-none" action="{{ route('pendahuluan.update', $pendahuluan->id) }}" method="POST">
+                        @csrf
+                        @method('PUT')
+
+                        <div class="mb-3">
+                            <label for="dasar_penyusunan-{{ $pendahuluan->id }}" class="form-label fw-bold">Dasar Penyusunan</label>
+                            <textarea id="dasar_penyusunan-{{ $pendahuluan->id }}" name="dasar_penyusunan" class="form-control" rows="3">{{ $pendahuluan->dasar_penyusunan }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="tim_penyusun_dan_tanggung_jawabnya-{{ $pendahuluan->id }}" class="form-label fw-bold">Tim Penyusun dan Tanggung Jawabnya</label>
+                            <textarea id="tim_penyusun_dan_tanggung_jawabnya-{{ $pendahuluan->id }}" name="tim_penyusun_dan_tanggung_jawabnya" class="form-control" rows="5">{{ $pendahuluan->tim_penyusun_dan_tanggung_jawabnya }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="mekanisme_kerja-{{ $pendahuluan->id }}" class="form-label fw-bold">Mekanisme Kerja</label>
+                            <textarea id="mekanisme_kerja-{{ $pendahuluan->id }}" name="mekanisme_kerja" class="form-control" rows="5">{{ $pendahuluan->mekanisme_kerja }}</textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-success">Simpan</button>
+                        <button type="button" class="btn btn-secondary" onclick="toggleForm({{ $pendahuluan->id }}, true)">Batal</button>
+                    </form>
+                </div>
             </div>
-        @endif
-
-        <!-- Table -->
-        <div class="table-responsive">
-            <table class="table table-bordered table-hover">
-                <thead class="table-light">
-                    <tr>
-                        <th>#</th>
-                        <th>Dasar Penyusunan</th>
-                        <th>Tim Penyusun & Tanggung Jawabnya</th>
-                        <th>Mekanisme Kerja Penyusunan</th>
-                        <th>Di Buat Oleh</th>
-                        <th>Di Ubah Oleh</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($pendahuluans as $pendahuluan)
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <!-- Dasar Penyusunan -->
-                            <td style="white-space: pre-wrap; word-wrap: break-word;">
-                                {!! nl2br(Str::limit($pendahuluan->dasar_penyusunan, 100, '...')) !!}
-                                @if (strlen($pendahuluan->dasar_penyusunan) > 100)
-                                    <a href="#" data-bs-toggle="modal"
-                                        data-bs-target="#detailModal-{{ $pendahuluan->id }}-dasar">Read More</a>
-                                @endif
-                            </td>
-                            <!-- Tim Penyusun -->
-                            <td style="white-space: pre-wrap; word-wrap: break-word;">
-                                {!! nl2br(Str::limit($pendahuluan->tim_penyusun_dan_tanggung_jawabnya, 100)) !!}
-                                @if (strlen($pendahuluan->tim_penyusun_dan_tanggung_jawabnya) > 100)
-                                    <a href="#" data-bs-toggle="modal"
-                                        data-bs-target="#detailModal-{{ $pendahuluan->id }}-tim">Read More</a>
-                                @endif
-                            </td>
-                            <!-- Mekanisme Kerja -->
-                            <td style="white-space: pre-wrap; word-wrap: break-word;">
-                                {!! nl2br(Str::limit($pendahuluan->mekanisme_kerja, 100, '...')) !!}
-                                @if (strlen($pendahuluan->mekanisme_kerja) > 100)
-                                    <a href="#" data-bs-toggle="modal"
-                                        data-bs-target="#detailModal-{{ $pendahuluan->id }}-mekanisme">Read More</a>
-                                @endif
-                            </td>
-                            <!-- Di Buat Oleh -->
-                            <td>{{ $pendahuluan->createdBy->name ?? '-' }}<br>{{ \Carbon\Carbon::parse($pendahuluan->created_at)->translatedFormat('l, F j, Y') }}</td>
-                            <!-- Di Ubah Oleh -->
-                            <td>{{ $pendahuluan->updatedBy->name ?? '-' }}<br>{{ \Carbon\Carbon::parse($pendahuluan->updated_at)->translatedFormat('l, F j, Y') }}</td>
-                            <!-- Action -->
-                            <td>
-                                <a href="{{ route('pendahuluan.edit', $pendahuluan->id) }}" class="btn btn-warning btn-sm">Edit</a>
-                                <form action="{{ route('pendahuluan.destroy', $pendahuluan->id) }}" method="POST" class="d-inline"
-                                    onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
-                                </form>
-                            </td>
-                        </tr>
-
-                        <!-- Modal Dasar Penyusunan -->
-                        <div class="modal fade" id="detailModal-{{ $pendahuluan->id }}-dasar" tabindex="-1"
-                            aria-labelledby="detailModalLabel-{{ $pendahuluan->id }}" aria-hidden="true">
-                            <div class="modal-dialog modal-lg">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="detailModalLabel-{{ $pendahuluan->id }}">Detail Dasar Penyusunan</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        {!! $pendahuluan->dasar_penyusunan !!}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Modal Tim Penyusun -->
-                        <div class="modal fade" id="detailModal-{{ $pendahuluan->id }}-tim" tabindex="-1"
-                            aria-labelledby="detailModalLabel-{{ $pendahuluan->id }}" aria-hidden="true">
-                            <div class="modal-dialog modal-lg">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="detailModalLabel-{{ $pendahuluan->id }}">Detail Tim Penyusun</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        {!! $pendahuluan->tim_penyusun_dan_tanggung_jawabnya !!}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Modal Mekanisme Kerja -->
-                        <div class="modal fade" id="detailModal-{{ $pendahuluan->id }}-mekanisme" tabindex="-1"
-                            aria-labelledby="detailModalLabel-{{ $pendahuluan->id }}" aria-hidden="true">
-                            <div class="modal-dialog modal-lg">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="detailModalLabel-{{ $pendahuluan->id }}">Detail Mekanisme Kerja</h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
-                                    <div class="modal-body">
-                                        {!! $pendahuluan->mekanisme_kerja !!}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @empty
-                        <tr>
-                            <td colspan="7" class="text-center">Belum ada data pendahuluan</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
+        @endforeach
     </div>
+@endsection
+
+@section('scripts')
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+    <script>
+        function toggleForm(id, cancel = false) {
+            const preview = document.getElementById(`preview-${id}`);
+            const form = document.getElementById(`form-${id}`);
+
+            if (cancel) {
+                form.classList.add('d-none');
+                preview.classList.remove('d-none');
+            } else {
+                form.classList.remove('d-none');
+                preview.classList.add('d-none');
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            @foreach ($pendahuluans as $pendahuluan)
+                ClassicEditor
+                    .create(document.querySelector('#dasar_penyusunan-{{ $pendahuluan->id }}'))
+                    .catch(error => console.error(error));
+
+                ClassicEditor
+                    .create(document.querySelector('#tim_penyusun_dan_tanggung_jawabnya-{{ $pendahuluan->id }}'))
+                    .catch(error => console.error(error));
+
+                ClassicEditor
+                    .create(document.querySelector('#mekanisme_kerja-{{ $pendahuluan->id }}'))
+                    .catch(error => console.error(error));
+            @endforeach
+        });
+    </script>
 @endsection

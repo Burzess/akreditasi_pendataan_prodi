@@ -48,7 +48,7 @@ class PenetapanTimPenyusunController extends Controller
         $validatedData = $request->validate([
             'nama_PIC' => 'required|string|max:255',
             'kriteria' => 'required|string|max:255',
-            'surat_tugas' => 'required|file',
+            'surat_tugas' => 'required|file|mimes:pdf,doc,docx|max:2048',
         ]);
 
         if (!Storage::disk('public')->exists('surat_tugas')) {
@@ -61,6 +61,7 @@ class PenetapanTimPenyusunController extends Controller
             'nama_PIC' => $validatedData['nama_PIC'],
             'kriteria' => $validatedData['kriteria'],
             'surat_tugas' => $path,
+            'periode_id' => session()->get('periode_id'),
         ]);
 
         return redirect()->route('penetapan_tim_penyusun.index')->with('success', 'Data berhasil ditambahkan.');

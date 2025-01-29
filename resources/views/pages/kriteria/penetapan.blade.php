@@ -26,113 +26,136 @@
             display: block;
         }
     </style>
-    
+
     <div class="container mt-4">
-        @if(session()->has('error'))
-            <div class="alert alert-danger">
-                {{ session('error') }}
+        @if ($penetapan)
+            <div class="row">
+                <!-- Tabel IKU -->
+                <div class="col-md-12 mb-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h2>Data IKU</h2>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-bordered">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th>Keterangan</th>
+                                        <th>Target</th>
+                                        <th>Capaian</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if ($penetapan->iku)
+                                        <tr>
+                                            <td>{{ $penetapan->iku->keterangan }}</td>
+                                            <td>{{ $penetapan->iku->target }}</td>
+                                            <td>{{ $penetapan->iku->capaian }}%</td>
+                                        </tr>
+                                    @else
+                                        <tr>
+                                            <td colspan="3" class="text-center">Data IKU belum tersedia</td>
+                                        </tr>
+                                    @endif
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabel IKT -->
+                <div class="col-md-12 mb-4">
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h2>Data IKT</h2>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-bordered">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th>Keterangan</th>
+                                        <th>Target</th>
+                                        <th>Capaian</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if ($penetapan->IKT)
+                                        <tr>
+                                            <td>{{ $penetapan->IKT->keterangan }}</td>
+                                            <td>{{ $penetapan->IKT->target }}</td>
+                                            <td>{{ $penetapan->IKT->capaian }}%</td>
+                                        </tr>
+                                    @else
+                                        <tr>
+                                            <td colspan="3" class="text-center">Data IKT belum tersedia</td>
+                                        </tr>
+                                    @endif
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dokumen Penetapan -->
+                <div class="col-md-12 mb-4">
+                    <div class="card">
+                        <div class="card-header bg-danger text-white">
+                            <h2>Dokumen Penetapan</h2>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-bordered">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th>Nama Dokumen</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RENTRA</td>
+                                        <td>
+                                            <a href="{{ asset('storage/'. $penetapan->RENTRA) }}"
+                                                target="_blank" class="btn btn-primary btn-sm">Preview</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>RENOP</td>
+                                        <td>
+                                            <a href="{{ asset('storage/'. $penetapan->RENOP) }}"
+                                                target="_blank" class="btn btn-primary btn-sm">Preview</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>SK Rektor/SK Dekan</td>
+                                        <td>
+                                            <a href="{{ asset('storage/'. $penetapan->SK) }}"
+                                                target="_blank" class="btn btn-primary btn-sm">Preview</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Standar Mutu</td>
+                                        <td>
+                                            <a href="{{ asset('storage/'. $penetapan->standar_mutu) }}"
+                                                target="_blank" class="btn btn-primary btn-sm">Preview</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div>
+        @else
+            <script>
+                window.location.href = '{{ route("penetapan.create", ['kriteria_id' => $kriteriaId]) }}';
+            </script>
         @endif
-        <form id="multiStepForm" action="{{ route('penetapan.store', $kriteriaId) }}" method="POST" enctype="multipart/form-data">
-            @csrf
-
-            <!-- Step 1: IKU -->
-            <div class="step active">
-                <div class="card">
-                    <div class="card-header" style="background-color: #4CAF50; color: white;">
-                        <h2>IKU</h2>
-                    </div>
-                    <div class="card-body">
-                        <!-- Keterangan -->
-                        <div class="mb-3">
-                            <label for="keterangan_iku" class="form-label fw-bold">Keterangan</label>
-                            <textarea class="form-control" id="keterangan_iku" name="keterangan_iku" rows="3" placeholder="Masukkan keterangan..."></textarea>
-                        </div>
-
-                        <!-- Target -->
-                        <div class="mb-3">
-                            <label for="target_iku" class="form-label fw-bold">Target</label>
-                            <input type="text" class="form-control" id="target_iku" name="target_iku" placeholder="Masukkan target...">
-                        </div>
-
-                        <!-- Capaian -->
-                        <div class="mb-3">
-                            <label for="capaian_iku" class="form-label fw-bold">Capaian (%)</label>
-                            <input type="number" class="form-control" id="capaian_iku" name="capaian_iku" placeholder="Masukkan capaian dalam persen" min="0" max="100">
-                        </div>
-                        <button type="button" class="btn btn-primary float-end" id="nextStep">Next</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step 2: IKT -->
-            <div class="step">
-                <div class="card">
-                    <div class="card-header" style="background-color: #4c6baf; color: white;">
-                        <h2>IKT</h2>
-                    </div>
-                    <div class="card-body">
-                        <!-- Keterangan -->
-                        <div class="mb-3">
-                            <label for="keterangan_ikt" class="form-label fw-bold">Keterangan</label>
-                            <textarea class="form-control" id="keterangan_ikt" name="keterangan_ikt" rows="3" placeholder="Masukkan keterangan..."></textarea>
-                        </div>
-
-                        <!-- Target -->
-                        <div class="mb-3">
-                            <label for="target_ikt" class="form-label fw-bold">Target</label>
-                            <input type="text" class="form-control" id="target_ikt" name="target_ikt" placeholder="Masukkan target...">
-                        </div>
-
-                        <!-- Capaian -->
-                        <div class="mb-3">
-                            <label for="capaian_ikt" class="form-label fw-bold">Capaian (%)</label>
-                            <input type="number" class="form-control" id="capaian_ikt" name="capaian_ikt" placeholder="Masukkan capaian dalam persen" min="0" max="100">
-                        </div>
-                        <button type="button" class="btn btn-secondary" id="prevStep">Previous</button>
-                        <button type="button" class="btn btn-primary float-end" id="nextStep">Next</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step 3: Upload Dokumen -->
-            <div class="step">
-                <div class="card">
-                    <div class="card-header" style="background-color: #af4c4c; color: white;">
-                        <h2>Upload Dokumen</h2>
-                    </div>
-                    <div class="card-body">
-                        <!-- Upload Fields -->
-                        <div class="mb-3">
-                            <label for="RENTRA" class="form-label fw-bold">RENTRA</label>
-                            <input type="file" class="form-control" id="RENTRA" name="RENTRA" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="RENOP" class="form-label fw-bold">RENOP</label>
-                            <input type="file" class="form-control" id="RENOP" name="RENOP" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="SK" class="form-label fw-bold">SK Rektor/SK Dekan</label>
-                            <input type="file" class="form-control" id="SK" name="SK" required>
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="standar_mutu" class="form-label fw-bold">Standar Mutu</label>
-                            <input type="file" class="form-control" id="standar_mutu" name="standar_mutu" required>
-                        </div>
-
-                        <button type="button" class="btn btn-secondary" id="prevStep">Previous</button>
-                        <button type="submit" class="btn btn-success float-end">Submit</button>
-                    </div>
-                </div>
-            </div>
-        </form>
     </div>
 
+
+
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('DOMContentLoaded', function() {
             const steps = document.querySelectorAll('.step');
             let currentStep = 0;
 

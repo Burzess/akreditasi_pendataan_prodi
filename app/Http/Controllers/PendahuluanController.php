@@ -9,6 +9,7 @@ class PendahuluanController extends Controller
 {
     public function index()
     {
+        // $pendahuluans = Pendahuluan::where('periode_id', session()->get('periode_id'))->first();
         $pendahuluans = Pendahuluan::all();
         return view('pendahuluan.index', compact('pendahuluans'));
     }
@@ -27,6 +28,7 @@ class PendahuluanController extends Controller
         ]);
 
         Pendahuluan::create([
+            'periode_id' => session()->get('periode_id'),
             'dasar_penyusunan' => $request->dasar_penyusunan,
             'tim_penyusun_dan_tanggung_jawabnya' => $request->tim_penyusun_dan_tanggung_jawabnya,
             'mekanisme_kerja' => $request->mekanisme_kerja,

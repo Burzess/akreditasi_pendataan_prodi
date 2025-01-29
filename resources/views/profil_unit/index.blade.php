@@ -22,7 +22,7 @@
 
         @php
             $fields = [
-                'sejarah' => ' Sejarah Unit Pengelola Program Studi',
+                'sejarah' => 'Sejarah Unit Pengelola Program Studi',
                 'visi_misi' => 'Visi, Misi, Tujuan, Strategi, dan Tata Nilai',
                 'organisasi' => 'Organisasi dan Tata Kerja',
                 'mahasiswa_lulusan' => 'Mahasiswa dan Lulusan',
@@ -38,7 +38,7 @@
                 <div class="card-header d-flex justify-content-between">
                     {{ $label }}
                     <div>
-                        @if (isset($profilUnit->metadata[$field]))
+                        @if ($profilUnit && isset($profilUnit->metadata[$field]))
                             <small>Dibuat oleh: {{ $profilUnit->metadata[$field]['created_by'] }} pada
                                 {{ \Carbon\Carbon::parse($profilUnit->metadata[$field]['created_at'])->translatedFormat('l, F j, Y') }}</small>
                             @if (isset($profilUnit->metadata[$field]['updated_at']) &&
@@ -53,9 +53,10 @@
                 </div>
                 <div class="card-body">
                     <div id="preview-{{ $field }}">
-                        <p>{!! $profilUnit->$field ?? 'Data belum tersedia.' !!}</p>
-                        <button onclick="editField('{{ $field }}')"
-                        class="btn btn-primary">{{ $profilUnit->$field != null ? 'Edit' : 'Create' }}</button>
+                        <p>{!! $profilUnit?->$field ?? 'Data belum tersedia.' !!}</p>
+                        <button onclick="editField('{{ $field }}')" class="btn btn-primary">
+                            {{ $profilUnit?->$field != null ? 'Edit' : 'Create' }}
+                        </button>
                     </div>
                     <div id="form-{{ $field }}" style="display: none;">
                         <form
@@ -65,9 +66,10 @@
                             @if ($profilUnit)
                                 @method('PUT')
                             @endif
-                            <textarea id="textarea-{{ $field }}" name="{{ $field }}" class="form-control" >{{ $profilUnit->$field ?? '' }}</textarea>
+                            <textarea id="textarea-{{ $field }}" name="{{ $field }}" class="form-control">{{ $profilUnit?->$field ?? '' }}</textarea>
                             <button type="submit" class="btn btn-success mt-2">Simpan</button>
-                            <button type="button" onclick="cancelEdit('{{ $field }}')" class="btn btn-secondary mt-2">Batal</button>
+                            <button type="button" onclick="cancelEdit('{{ $field }}')"
+                                class="btn btn-secondary mt-2">Batal</button>
                         </form>
                     </div>
                 </div>
@@ -83,7 +85,9 @@
             @foreach ($fields as $field => $label)
                 ClassicEditor
                     .create(document.querySelector('#textarea-{{ $field }}'), {
-                        toolbar: ['undo', 'redo', 'heading', 'bold', 'italic', 'bulletedList', 'numberedList', 'outdent', 'indent']
+                        toolbar: ['undo', 'redo', 'heading', 'bold', 'italic', 'bulletedList', 'numberedList',
+                            'outdent', 'indent'
+                        ]
                     })
                     .catch(error => {
                         console.error(error);

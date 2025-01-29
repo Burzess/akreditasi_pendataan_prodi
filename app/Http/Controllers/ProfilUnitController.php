@@ -9,7 +9,7 @@ class ProfilUnitController extends Controller
 {
     public function index()
     {
-        $profilUnit = ProfilUnit::first();
+        $profilUnit = ProfilUnit::where('periode_id', session()->get('periode_id'))->first();
         return view('profil_unit.index', compact('profilUnit'));
     }
 
@@ -29,6 +29,7 @@ class ProfilUnitController extends Controller
             }
         }
 
+        $profilUnit->periode_id = session()->get('periode_id');
         $profilUnit->metadata = $metadata;
         $profilUnit->save();
 

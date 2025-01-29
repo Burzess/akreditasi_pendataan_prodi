@@ -12,16 +12,8 @@ class KondisiEksternalController extends Controller
      */
     public function index()
     {
-        $kondisiEksternal = KondisiEksternal::first();
+        $kondisiEksternal = KondisiEksternal::where('periode_id', session()->get('periode_id'))->first();
         return view('pages.kondisi_eksternal.index', compact('kondisiEksternal'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
     }
 
     /**
@@ -31,26 +23,11 @@ class KondisiEksternalController extends Controller
     {
         $content = $request->input('content');
         $newKondisiEksternal = new KondisiEksternal();
+        $newKondisiEksternal->periode_id = session()->get('periode_id');
         $newKondisiEksternal->content = $content;
         $newKondisiEksternal->save();
 
         return redirect()->route('kondisiEksternal.index');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
     }
 
     /**
@@ -65,12 +42,5 @@ class KondisiEksternalController extends Controller
 
         return redirect()->route('kondisiEksternal.index');
     }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
+    
 }
