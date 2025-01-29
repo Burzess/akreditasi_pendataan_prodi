@@ -37,14 +37,14 @@
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $tim->nama_PIC }}</td>
-                    <td>{{ $tim->kriteria }}</td>
+                    <td>{{ $tim->kriteria->nama_kriteria }}</td>
                     <td>
                         <a href="{{ asset('storage/' . $tim->surat_tugas) }}" class="btn btn-info btn-sm" target="_blank">
                             Lihat Surat Tugas
                         </a>
                     </td>
-                    <td>{{ $tim->created_by?->name ?? 'Tidak diketahui' }}</td>
-                    <td>{{ $tim->created_by?->name ?? 'Tidak diketahui' }}</td>
+                    <td>{{ $tim->createdBy?->name ?? 'Tidak diketahui' }}</td>
+                    <td>{{ $tim->createdBy?->name ?? 'Tidak diketahui' }}</td>
                     <td>
                         <a href="{{ route('penetapan_tim_penyusun.edit', $tim->id) }}" class="btn btn-warning btn-sm">Edit</a>
 

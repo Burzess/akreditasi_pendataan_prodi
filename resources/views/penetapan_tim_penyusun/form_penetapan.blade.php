@@ -36,19 +36,19 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="kriteria" class="form-label fw-bold">Kriteria Tugas</label>
-                            <select name="kriteria" id="kriteria" class="form-select" onchange="toggleCustomKriteria()">
+                            <label for="kriteria_id" class="form-label fw-bold">Kriteria Tugas</label>
+                            <select name="kriteria_id" id="kriteria_id" class="form-select" onchange="toggleCustomKriteria()">
                                 <option value="" disabled selected>Pilih Kriteria</option>
-                                <option value="C.1" {{ old('kriteria', $tim->kriteria_tugas ?? '') == 'C.1' ? 'selected' : '' }}>C.1</option>
-                                <option value="C.2" {{ old('kriteria', $tim->kriteria_tugas ?? '') == 'C.2' ? 'selected' : '' }}>C.2</option>
-                                <option value="C.3" {{ old('kriteria', $tim->kriteria_tugas ?? '') == 'C.3' ? 'selected' : '' }}>C.3</option>
-                                <option value="lainnya">Lainnya</option>
+                                @foreach($allKriterias as $kriteria)
+                                    <option value="{{ $kriteria->id }}" {{ old('kriteria', $tim->kriteria_id ?? '') == $kriteria->id ? 'selected' : '' }}>C.{{ $kriteria->id ." ". $kriteria->nama_kriteria }}</option>
+                                @endforeach
+                                {{-- <option value="lainnya">Lainnya</option> --}}
                             </select>
-                            <input type="text" name="custom_kriteria" id="custom_kriteria" class="form-control mt-2 d-none"
+                            {{-- <input type="text" name="custom_kriteria" id="custom_kriteria" class="form-control mt-2 d-none"
                                 placeholder="Masukkan kriteria lainnya">
                             @error('kriteria')
                                 <div class="text-danger">{{ $message }}</div>
-                            @enderror
+                            @enderror --}}
                         </div>
 
                         <div class="mb-3">
@@ -72,7 +72,7 @@
         </div>
     </div>
 
-    <script>
+    {{-- <script>
         function toggleCustomKriteria() {
             const selectElement = document.getElementById('kriteria');
             const customInput = document.getElementById('custom_kriteria');
@@ -85,5 +85,5 @@
                 customInput.value = '';
             }
         }
-    </script>
+    </script> --}}
 @endsection

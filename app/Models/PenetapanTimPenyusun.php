@@ -24,10 +24,15 @@ class PenetapanTimPenyusun extends Model
         'periode_id',
         'nama_PIC',
         'surat_tugas',
-        'kriteria',
+        'kriteria_id',
         'created_by', 
         'updated_by',
     ];
+    
+    public function kriteria()
+    {
+        return $this->belongsTo(Kriteria::class);
+    }
 
     public function createdBy()
     {
