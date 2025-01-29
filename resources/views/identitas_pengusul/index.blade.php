@@ -7,12 +7,15 @@
         <h1 class="mb-3" style="color: goldenrod;">Identitas Pengusul</h1>
 
         <!-- Breadcrumb -->
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Identitas Pengusul</li>
-            </ol>
-        </nav>
+        <div class="d-flex justify-content-between align-items-center">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Identitas Pengusul</li>
+                </ol>
+            </nav>
+            <a href="{{ route('dashboard') }}" class="btn btn-secondary">Kembali</a>
+        </div>
         <hr>
 
         <!-- Form Identitas Pengusul -->
@@ -23,7 +26,7 @@
                 <table class="table table-bordered">
                     <tbody>
                         <tr>
-                            <th>Perguruan Tinggi</th>
+                            <th style="width: 40%">Perguruan Tinggi</th>
                             <td><input type="text" name="perguruan_tinggi"
                                     value="{{ $identitasPengusul->perguruan_tinggi ?? '' }}" class="form-control"></td>
                         </tr>
@@ -112,7 +115,9 @@
             </div>
 
             <!-- Tombol Simpan -->
-            <button type="submit" class="btn btn-primary">Simpan</button>
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
         </form>
 
     </div>

@@ -3,14 +3,18 @@
 @section('title', 'Tim Penyusun')
 
 @section('content')
+<div class="container mt-3">
 
-    <h1 class="mt-2">Tim Penyusun</h1>
-    <nav aria-label="breadcrumb" class="mt-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboar</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Tim Penyusun</li>
-        </ol>
-    </nav>
+    <h1 class="mb-3" style="color: goldenrod;">Tim Penyusun</h1>
+    <div class="d-flex justify-content-between align-items-center">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboar</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Tim Penyusun</li>
+            </ol>
+        </nav>
+        <a href="{{ route('dashboard') }}" class="btn btn-secondary">Kembali</a>
+    </div>
     <hr>
     <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
         <a href="{{ route('identitas_tim_penyusun.create') }}" class="btn btn-success">Tambah Anggota</a>
@@ -52,4 +56,5 @@
     <div class="d-flex justify-content-center">
         {{ $identitasTimPenyusuns->onEachSide(1)->links('pagination::bootstrap-4') }}
     </div>
+</div>
 @endsection
