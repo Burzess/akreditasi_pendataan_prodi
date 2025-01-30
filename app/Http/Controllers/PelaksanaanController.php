@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kriteria;
 use App\Models\Pelaksanaan;
 use App\Models\Penetapan;
 use Illuminate\Http\Request;
@@ -12,22 +13,46 @@ class PelaksanaanController extends Controller
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
+        $periodeId = session()->get('periode_id');
+        $allKriterias = Kriteria::all();
         $pelaksanaan = Pelaksanaan::where('kriteria_id', $kriteriaId)
+            ->whereHas('penetapan', function ($query) use ($periodeId) {
+                $query->where('periode_id', $periodeId);
+            })
             ->with(['iku', 'ikt'])
             ->first();
-        if ($pelaksanaan) {
-            $penetapan = Penetapan::where('kriteria_id', $kriteriaId)
-                ->with(['iku', 'ikt'])
-                ->first();
-            \Log::info($penetapan);
-            return view('pages.kriteria.pelaksanaan', compact('penetapan', 'kriteriaId'));
-        } else {
-            return view('pages.kriteria.pelaksanaan', compact('pelaksanaan', 'kriteriaId'));
-        }
+        return view('pages.kriteria.pelaksanaan', compact('pelaksanaan', 'kriteriaId', 'allKriterias'));
     }
 
-    public function create(){
-        return view('pages.kriteria.pelaksanaan');
+    public function create($kriteria_id)
+    {
+        $allKriterias = Kriteria::all();
+        $periodeId = session()->get('periode_id');
+        $penetapan = Penetapan::where('kriteria_id', $kriteria_id)
+                ->where('periode_id', $periodeId)
+                ->with(['iku', 'ikt'])
+                ->first();
+
+        return view('pages.kriteria.form_pelaksanaan', compact('penetapan', 'kriteria_id', 'allKriterias'));
+    }
+
+    /**
+     * Simpan file ke folder yang ditentukan.
+     *
+     * @param \Illuminate\Http\UploadedFile $file
+     * @param string $folder
+     * @param string $prefix
+     * @return string
+     */
+    private function simpanFile($file, $folder, $prefix)
+    {
+        if (!Storage::disk('public')->exists($folder)) {
+            Storage::disk('public')->makeDirectory($folder);
+        }
+
+        $filename = $prefix . '_' . time() . '.' . $file->extension();
+
+        return $file->storeAs($folder, $filename, 'public');
     }
 
     public function store(Request $request)
@@ -35,12 +60,19 @@ class PelaksanaanController extends Controller
         try {
             $kriteriaId = $request->kriteria_id;
             $request->validate([
-                'dokumen_SOP' => 'required|file',
-                'laporan_pelaksanaan' => 'required|file',
+                'dokumen_SOP' => 'required|file|mimes:pdf,doc,docx|max:2048',
+                'laporan_pelaksanaan' => 'required|file|mimes:pdf,doc,docx|max:2048',
             ]);
 
-            $penetapan = Penetapan::where('kriteria_id', $request->kriteria_id)->select('id')->first();
-
+            $periodeId = session()->get('periode_id');
+            $penetapan = Penetapan::where('kriteria_id', $request->kriteria_id)
+                ->where('periode_id', $periodeId)
+                ->select('id')
+                ->first();
+            if (!$penetapan) {
+                return redirect()->route('pelaksanaan.create', ['kriteria_id' => $kriteriaId])->with('error', 'Silahkan isi data Iku dan Ikt di penetapan terlebih dahulu.');
+            }
+            
             $pelaksanaan = new Pelaksanaan();
             $pelaksanaan->dokumen_SOP = $this->simpanFile($request->file('dokumen_SOP'), 'dokumen_sop', 'sop');
             $pelaksanaan->laporan_pelaksanaan = $this->simpanFile($request->file('laporan_pelaksanaan'), 'laporan_pelaksanaan', 'laporan');
@@ -48,10 +80,10 @@ class PelaksanaanController extends Controller
             $pelaksanaan->penetapan_id = $penetapan->id;
             $pelaksanaan->created_by = auth()->id();
             $pelaksanaan->save();
-
+            
             return redirect()->route('pelaksanaan.index', ['kriteria_id' => $kriteriaId])->with('success', 'Pelaksanaan berhasil disimpan.');
         } catch (\Exception $e) {
-            return redirect()->route('pelaksanaan.index', ['kriteria_id' => $kriteriaId])->with('error', 'Gagal menyimpan pelaksanaan.');
+            return redirect()->route('pelaksanaan.create', ['kriteria_id' => $kriteriaId])->with('error', 'Gagal menyimpan pelaksanaan.');
         }
     }
 
@@ -88,31 +120,4 @@ class PelaksanaanController extends Controller
 
         return redirect()->route('pelaksanaan.index')->with('success', 'Pelaksanaan berhasil diperbarui.');
     }
-
-    public function destroy($id)
-    {
-        $pelaksanaan = Pelaksanaan::findOrFail($id);
-        $pelaksanaan->delete();
-
-        return redirect()->route('pelaksanaan.index')->with('success', 'Pelaksanaan berhasil dihapus.');
-    }
-
-    /**
-     * Simpan file ke folder yang ditentukan.
-     *
-     * @param \Illuminate\Http\UploadedFile $file
-     * @param string $folder
-     * @param string $prefix
-     * @return string
-     */
-    private function simpanFile($file, $folder, $prefix)
-    {
-        if (!Storage::exists('public/' . $folder)) {
-            Storage::makeDirectory('public/' . $folder);
-        }
-
-        $filename = $prefix . '_' . time() . '.' . $file->extension();
-
-        return $file->storeAs('public/' . $folder, $filename);
-    }
-} 
+}

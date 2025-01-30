@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kriteria;
 use App\Models\PenetapanTimPenyusun;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -14,7 +15,9 @@ class PenetapanTimPenyusunController extends Controller
      */
     public function index()
     {
-        $timPenyusuns = PenetapanTimPenyusun::paginate(5);
+        $timPenyusuns = PenetapanTimPenyusun::where('periode_id', session()->get('periode_id'))
+            ->with('kriteria', 'createdBy', 'updatedBy')
+            ->paginate(5);
         return view('penetapan_tim_penyusun.index', compact('timPenyusuns'));
     }
 
@@ -23,10 +26,12 @@ class PenetapanTimPenyusunController extends Controller
         $searchTerm = $request->input('query');
 
         // Menggunakan paginasi dengan pencarian
-        $timPenyusuns = PenetapanTimPenyusun::where('nama_PIC', 'like', "%$searchTerm%")
+        $timPenyusuns = PenetapanTimPenyusun::where('periode_id', session()->get('periode_id'))
+            ->orWhere('nama_PIC', 'like', "%$searchTerm%")
             ->orWhere('createdBy', 'like', "%$searchTerm%")
             ->orWhere('updatedBy', 'like', "%$searchTerm%")
             ->orWhere('kriteria', 'like', "%$searchTerm%")
+            ->with('kriteria')
             ->paginate(5);  // Tentukan jumlah item per halaman
 
         // Return hanya body tabel
@@ -37,7 +42,8 @@ class PenetapanTimPenyusunController extends Controller
      */
     public function create()
     {
-        return view('penetapan_tim_penyusun.form_penetapan');
+        $allKriterias = Kriteria::all();
+        return view('penetapan_tim_penyusun.form_penetapan', compact('allKriterias'));
     }
 
     /**
@@ -47,7 +53,7 @@ class PenetapanTimPenyusunController extends Controller
     {
         $validatedData = $request->validate([
             'nama_PIC' => 'required|string|max:255',
-            'kriteria' => 'required|string|max:255',
+            'kriteria_id' => 'required|exists:kriterias,id',
             'surat_tugas' => 'required|file|mimes:pdf,doc,docx|max:2048',
         ]);
 
@@ -59,7 +65,7 @@ class PenetapanTimPenyusunController extends Controller
 
         PenetapanTimPenyusun::create([
             'nama_PIC' => $validatedData['nama_PIC'],
-            'kriteria' => $validatedData['kriteria'],
+            'kriteria_id' => $validatedData['kriteria_id'],
             'surat_tugas' => $path,
             'periode_id' => session()->get('periode_id'),
         ]);

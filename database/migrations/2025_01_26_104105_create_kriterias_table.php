@@ -17,7 +17,7 @@ return new class extends Migration {
             $table->timestamps();
         });
 
-        $relatedTables = ['penetapans', 'pelaksanaans', 'evaluasis', 'pengendalians', 'peningkatans'];
+        $relatedTables = ['penetapans', 'pelaksanaans', 'evaluasis', 'pengendalians', 'peningkatans', 'penetapan_tim_penyusuns'];
 
         foreach ($relatedTables as $table) {
             Schema::table($table, function (Blueprint $table) {

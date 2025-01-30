@@ -9,9 +9,8 @@
     <nav aria-label="breadcrumb" class="mt-3">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
-            <li class="breadcrumb-item"><a href="#">Laporan Evaluasi Diri</a></li>
-            <li class="breadcrumb-item"><a href="#">Kriteria</a></li>
-            <li class="breadcrumb-item active" aria-current="page">C.{{ $kriteria->id }}</li>
+            <li class="breadcrumb-item"><a href="{{ route('laporan_evaluasi_diri')}}">Laporan Evaluasi Diri</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Kriteria C.{{ $kriteria->id }}</li>
         </ol>
     </nav>
     <hr>
@@ -74,11 +73,4 @@
             </div>
         </div>
     </div>
-
-
-    {{-- <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
-        <a href="{{ route('penetapan_tim_penyusun.create') }}" class="btn btn-success mb-3">Tambah Data</a>
-        <input type="text" id="searchInput" class="form-control w-25" placeholder="Cari tim..." onkeyup="searchTasks()">
-    </div> --}}
-
 @endsection
