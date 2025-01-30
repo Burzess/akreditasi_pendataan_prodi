@@ -130,6 +130,9 @@ class PenetapanTimPenyusunController extends Controller
                 'surat_tugas' => $validatedData['surat_tugas'],
             ]);
 
+            \Log::info($request);
+            \Log::info($penetapanTimPenyusun->nama);
+
             return redirect()->route('penetapan_tim_penyusun.index')->with('success', 'Data berhasil diperbarui.');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
