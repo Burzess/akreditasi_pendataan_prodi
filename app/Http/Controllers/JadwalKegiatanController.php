@@ -4,84 +4,89 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\JadwalKegiatan;
+use Illuminate\Support\Facades\Storage;
 
 class JadwalKegiatanController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index() {
-        return view('jadwal_kegiatan.index');
+    // Menampilkan daftar jadwal kegiatan
+    public function index()
+    {
+        $jadwalKegiatan = JadwalKegiatan::where('periode_id', session()->get('periode_id'))->paginate(10);
+        return view('jadwal_kegiatan.index', compact('jadwalKegiatan'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // Menampilkan form tambah jadwal kegiatan
     public function create()
     {
-        //
+        return view('jadwal_kegiatan.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
-
-    // Method untuk menangani proses upload
+    // Menangani proses upload
     public function upload(Request $request)
     {
-        $request->validate([
+        $validatedData = $request->validate([
             'judul' => 'required|string|max:255',
             'periode' => 'required|string|max:255',
-            'file_jadwal' => 'required|mimes:pdf,doc,docx,xls,xlsx|max:10240', // Ukuran file maksimal 10MB
+            'file_jadwal' => 'required|mimes:pdf,doc,docx,xls,xlsx|max:10240',
         ]);
 
-        // Menyimpan file ke folder storage
+        $periode_id = $request->session()->get('periode_id');
+
+        // Simpan file ke storage
         $filePath = $request->file('file_jadwal')->store('jadwal_kegiatan', 'public');
 
-        // Menyimpan data ke database
+        // Simpan data ke database
         JadwalKegiatan::create([
-            'judul' => $request->judul,
-            'periode' => $request->periode,
+            'periode_id' => $periode_id,
+            'judul' => $validatedData['judul'],
+            'periode' => $validatedData['periode'],
             'file_jadwal' => $filePath,
         ]);
 
-        // return back()->with('success', 'Jadwal kegiatan berhasil diupload');
         return redirect()->route('jadwal_kegiatan.index')->with('success', 'Jadwal kegiatan berhasil ditambahkan.');
+    }
+
+    // Menampilkan form edit
+    public function edit($id)
+    {
+        $jadwal = JadwalKegiatan::findOrFail($id);
+        return view('jadwal_kegiatan.edit', compact('jadwal'));
+    }
+
+    // Menyimpan perubahan data
+    public function update(Request $request, $id)
+    {
+        $validatedData = $request->validate([
+            'judul' => 'required|string|max:255',
+            'periode' => 'required|string|max:255',
+            'file_jadwal' => 'nullable|mimes:pdf,doc,docx,xls,xlsx|max:10240',
+        ]);
+
+        $jadwal = JadwalKegiatan::findOrFail($id);
+
+        // Update file jika ada
+        if ($request->hasFile('file_jadwal')) {
+            $filePath = $request->file('file_jadwal')->store('jadwal_kegiatan', 'public');
+            $validatedData['file_jadwal'] = $filePath;
+        }
+
+        $jadwal->update($validatedData);
+
+        return redirect()->route('jadwal_kegiatan.index')->with('success', 'Jadwal kegiatan berhasil diperbarui.');
+    }
+
+    // Menghapus jadwal kegiatan
+    public function destroy($id)
+    {
+        $jadwal = JadwalKegiatan::findOrFail($id);
+
+        // Hapus file dari storage
+        if ($jadwal->file_jadwal && Storage::exists($jadwal->file_jadwal)) {
+            Storage::delete($jadwal->file_jadwal);
+        }
+
+        $jadwal->delete();
+
+        return redirect()->route('jadwal_kegiatan.index')->with('success', 'Jadwal kegiatan berhasil dihapus.');
     }
 }

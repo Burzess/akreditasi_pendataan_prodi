@@ -80,8 +80,28 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/jadwal_kegiatan', function () {
         return view('jadwal_kegiatan.index');
     })->name('jadwal_kegiatan.index');
+    // Menampilkan daftar jadwal kegiatan
+    Route::get('/jadwal_kegiatan', [JadwalKegiatanController::class, 'index'])->name('jadwal_kegiatan.index');
+
+    // Menampilkan form tambah jadwal kegiatan
+    Route::get('/jadwal_kegiatan/create', [JadwalKegiatanController::class, 'create'])->name('jadwal_kegiatan.create');
+
+    // Proses upload jadwal kegiatan (Hanya POST yang diperbolehkan)
     Route::post('/jadwal_kegiatan/upload', [JadwalKegiatanController::class, 'upload'])->name('jadwal_kegiatan.upload');
 
+    // Menampilkan halaman edit
+    Route::get('/jadwal_kegiatan/{id}/edit', [JadwalKegiatanController::class, 'edit'])->name('jadwal_kegiatan.edit');
+
+    // Menyimpan perubahan data
+    Route::put('/jadwal_kegiatan/{id}', [JadwalKegiatanController::class, 'update'])->name('jadwal_kegiatan.update');
+
+    // Menghapus jadwal kegiatan
+    Route::delete('/jadwal_kegiatan/{id}', [JadwalKegiatanController::class, 'destroy'])->name('jadwal_kegiatan.destroy');
+    // Route::post('/jadwal_kegiatan/upload', [JadwalKegiatanController::class, 'upload'])->name('jadwal_kegiatan.create');
+
+
+
+    
     // PAGE LAPORAN EVALUASI DIRI
     Route::get('/laporan_evaluasi_diri', function () {
         return view('pages.laporan_evaluasi_diri');
