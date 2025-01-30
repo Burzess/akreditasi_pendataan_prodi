@@ -36,7 +36,7 @@
         @foreach ($fields as $field => $label)
             <div class="card mb-3">
                 <div class="card-header d-flex justify-content-between">
-                    {{ $label }}
+                    <p style="font-weight: bold">{{ $label }}</p>
                     <div>
                         @if ($profilUnit && isset($profilUnit->metadata[$field]))
                             <small>Dibuat oleh: {{ $profilUnit->metadata[$field]['created_by'] }} pada
@@ -53,10 +53,12 @@
                 </div>
                 <div class="card-body">
                     <div id="preview-{{ $field }}">
-                        <p>{!! $profilUnit?->$field ?? 'Data belum tersedia.' !!}</p>
-                        <button onclick="editField('{{ $field }}')" class="btn btn-primary">
-                            {{ $profilUnit?->$field != null ? 'Edit' : 'Create' }}
-                        </button>
+                        <p class="text-center">{!! $profilUnit?->$field ?? 'Data belum tersedia.' !!}</p>
+                        <div class="d-flex justify-content-end">
+                            <button onclick="editField('{{ $field }}')" class="btn btn-primary">
+                                {{ $profilUnit?->$field != null ? 'Edit' : 'Create' }}
+                            </button>
+                        </div>
                     </div>
                     <div id="form-{{ $field }}" style="display: none;">
                         <form
@@ -67,9 +69,11 @@
                                 @method('PUT')
                             @endif
                             <textarea id="textarea-{{ $field }}" name="{{ $field }}" class="form-control">{{ $profilUnit?->$field ?? '' }}</textarea>
-                            <button type="submit" class="btn btn-success mt-2">Simpan</button>
-                            <button type="button" onclick="cancelEdit('{{ $field }}')"
-                                class="btn btn-secondary mt-2">Batal</button>
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="submit" class="btn btn-success mt-2">Simpan</button>
+                                <button type="button" onclick="cancelEdit('{{ $field }}')"
+                                    class="btn btn-secondary mt-2">Batal</button>
+                            </div>
                         </form>
                     </div>
                 </div>

@@ -23,6 +23,7 @@ class JadwalKegiatan extends Model
      * @var array<int, string>
      */
     protected $fillable = [
+        'periode_id',
         'judul',
         'periode',
         'file_jadwal',
@@ -38,5 +39,10 @@ class JadwalKegiatan extends Model
     public function updatedBy()
     {
         return $this->belongsTo(User::class, 'updated_by');
+    }
+
+    public function periode()
+    {
+        return $this->belongsTo(Periode::class);
     }
 }

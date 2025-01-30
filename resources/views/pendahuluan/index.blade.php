@@ -42,7 +42,9 @@
                         <hr>
                         <h4>Mekanisme Kerja:</h4>
                         <p>{!! $pendahuluan->mekanisme_kerja !!}</p>
+                        <div class="d-flex justify-content-end gap-2">
                         <button class="btn btn-primary" onclick="toggleForm({{ $pendahuluan->id }})">Ubah</button>
+                        </div>
                     </div>
 
                     <!-- Form untuk mengedit data (disembunyikan secara default) -->
@@ -70,14 +72,16 @@
                             <textarea id="mekanisme_kerja" name="mekanisme_kerja" class="form-control" rows="5">{{ $pendahuluan->mekanisme_kerja }}</textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-success">Simpan</button>
-                        <button type="button" class="btn btn-secondary"
-                            onclick="toggleForm({{ $pendahuluan->id }}, true)">Batal</button>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="submit" class="btn btn-success">Simpan</button>
+                            <button type="button" class="btn btn-secondary"
+                                onclick="toggleForm({{ $pendahuluan->id }}, true)">Batal</button>
+                        </div>
                     </form>
                 </div>
             @else
                 <div class="card-body">
-                    <h4>Tambah Pendahuluan Baru:</h4>
+                    <h4 class="text-center mb-3 mt2">Tambah Pendahuluan Baru:</h4>
                     <form action="{{ route('pendahuluan.store') }}" method="POST">
                         @csrf
 
@@ -96,7 +100,9 @@
                             <textarea id="mekanisme_kerja" name="mekanisme_kerja" class="form-control" rows="5"></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-success">Simpan</button>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="submit" class="btn btn-success">Simpan</button>
+                        </div>
                     </form>
                 </div>
             @endif
