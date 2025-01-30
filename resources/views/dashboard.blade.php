@@ -17,6 +17,11 @@
         </div>
     </div>
     <hr>
+
+    <div id="alert-container" class="alert alert-warning d-none" role="alert">
+        Silakan memilih periode terlebih dahulu.
+    </div>
+
     <div class="row">
         <div class="col-md-3" style="margin-left:10px;">
             <div class="form-group">
@@ -33,7 +38,7 @@
             </div>
         </div>
         <!-- Card 1 -->
-        <div class="col-md-3"  style="margin-left:225px;">
+        <div class="col-md-3"  style="margin-left:455px;">
             <div class="card text-white bg-primary mb-3">
                 <div class="card-body">
                     <h4 class="card-title">Total Pengguna</h4>
@@ -42,14 +47,14 @@
             </div>
         </div>
         <!-- Card 2 -->
-        <div class="col-md-3">
+        {{-- <div class="col-md-3">
             <div class="card text-white bg-success mb-3">
                 <div class="card-body">
                     <h4 class="card-title">Total File</h4>
                     <p class="card-text">File Terbaca</p>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 
     <div class="container mt-3 mb-3">
@@ -110,7 +115,7 @@
             var periode = document.getElementById('periode').value;
             if (periode === '') {
                 event.preventDefault();
-                alert('Silakan memilih periode terlebih dahulu.');
+                document.getElementById('alert-container').classList.remove('d-none');
                 return false;
             } else {
                 window.location.href = route;
@@ -126,6 +131,7 @@
             } else {
                 savePeriode();
                 input.style.display = 'none';
+                document.getElementById('alert-container').classList.add('d-none');
             }
         }
 

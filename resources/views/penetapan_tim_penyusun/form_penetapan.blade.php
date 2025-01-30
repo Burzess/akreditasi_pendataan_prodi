@@ -55,8 +55,7 @@
                             <label for="surat_tugas" class="form-label" style="font-weight: bold">Upload Surat Tugas</label>
                             <input type="file" name="surat_tugas" id="surat_tugas" class="form-control"
                                 accept=".pdf,.doc,.docx,.xls,.xlsx" {{ isset($tim) ? '' : 'required' }}>
-                            <small class="form-text text-muted" style="color: red;">Format yang diizinkan: PDF, DOC, DOCX, XLS,
-                                XLSX.</small>
+                            <small class="form-text text-muted" style="color: red;">Format yang diizinkan: PDF, DOC, DOCX</small>
                             @error('surat_tugas')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
