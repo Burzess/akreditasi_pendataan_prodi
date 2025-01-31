@@ -7,6 +7,7 @@ use App\Traits\FileStorageTrait;
 use Illuminate\Http\Request;
 use App\Models\SuplemenProgramStudi;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use Storage;
 
 class SuplemenProgramStudiController extends Controller
 {
@@ -67,7 +68,7 @@ class SuplemenProgramStudiController extends Controller
                 ]);
             }
 
-            return redirect()->back()->with('success', 'Data berhasil diimpor!');
+            return redirect()->route('suplemen_program_studi.index')->with('success', 'Data berhasil di tambahkan!');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
         }
@@ -83,46 +84,19 @@ class SuplemenProgramStudiController extends Controller
     {
         $suplemenProgramStudi = SuplemenProgramStudi::find($id);
         $request->validate([
-            'matakuliah' => 'nullable|mimes:xlsx,xls',
             'dokumen_MBKM' => 'nullable|mimes:pdf,doc,docx'
         ]);
 
-        if ($request->hasFile('matakuliah')) {
-            $file = $request->file('matakuliah');
-            $suplemenProgramStudi->update([
-                'dokumen_MBKM' => $this->simpanFile($request->file('dokumen_MBKM'), 'suplement_progrram_studi/MBKM', 'MBKM'),
-            ]);
-
-            $spreadsheet = IOFactory::load($file->getPathname());
-            $sheet = $spreadsheet->getActiveSheet();
-            $rows = $sheet->toArray(null, true, true, true);
-
-            // Hapus semua matakuliah yang terkait dengan suplemen program studi ini
-            Matakuliah::where('suplemen_program_studi_id', $suplemenProgramStudi->id)->delete();
-
-            // Mulai dari baris ke-2 (mengabaikan header)
-            foreach ($rows as $index => $row) {
-                if ($index == 1)
-                    continue;
-
-                Matakuliah::create([
-                    'semester' => $row['A'],
-                    'nama_mata_kuliah' => $row['B'],
-                    'teori' => $row['C'],
-                    'praktikum' => $row['D'],
-                    'sks' => $row['E'],
-                    'keterangan' => $row['F'],
-                    'suplemen_program_studi_id' => $suplemenProgramStudi->id,
-                ]);
-            }
-        }
-
         if ($request->hasFile('dokumen_MBKM')) {
+            if ($suplemenProgramStudi->dokumen_MBKM) {
+                Storage::disk('public')->delete($suplemenProgramStudi->dokumen_MBKM);
+            }
+
             $suplemenProgramStudi->update([
                 'dokumen_MBKM' => $this->simpanFile($request->file('dokumen_MBKM'), 'suplement_progrram_studi/MBKM', 'MBKM'),
             ]);
         }
 
-        return redirect()->back()->with('success', 'Data berhasil diperbarui!');
+        return redirect()->route('suplemen_program_studi.index')->with('success', 'Data berhasil diperbarui!');
     }
 }

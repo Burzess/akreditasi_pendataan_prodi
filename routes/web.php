@@ -5,6 +5,7 @@ use App\Http\Controllers\IdentitasPengusulController;
 use App\Http\Controllers\IdentitasTimPenyusunController;
 use App\Http\Controllers\JadwalKegiatanController;
 use App\Http\Controllers\KriteriaController;
+use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\PembagianTugasController;
 use App\Http\Controllers\PendahuluanController;
 use App\Http\Controllers\PeriodeController;
@@ -143,8 +144,12 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/suplemen_program_studi', [SuplemenProgramStudiController::class, 'index'])->name('suplemen_program_studi.index');
         Route::get('/suplemen_program_studi/create', [SuplemenProgramStudiController::class, 'create'])->name('suplemen_program_studi.create');
         Route::post('/suplemen_program_studi', [SuplemenProgramStudiController::class, 'store'])->name('suplemen_program_studi.store');
-        Route::get('/suplemen_program_studi/{id}', [SuplemenProgramStudiController::class, 'edit'])->name('suplemen_program_studi.edit');
+        Route::get('/suplemen_program_studi/{id}/edit', [SuplemenProgramStudiController::class, 'edit'])->name('suplemen_program_studi.edit');
         Route::put('/suplemen_program_studi/{id}', [SuplemenProgramStudiController::class, 'update'])->name('suplemen_program_studi.update');
+
+        Route::get('/matakuliah/{id}/edit', [MatakuliahController::class, 'edit'])->name('matakuliah.edit');
+        Route::put('/matakuliah/{id}', [MatakuliahController::class, 'update'])->name('matakuliah.update');
+
 
         // Kriteria routes
         Route::prefix('kriteria')->group(function () {
