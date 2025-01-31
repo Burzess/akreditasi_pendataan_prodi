@@ -7,13 +7,18 @@ use App\Models\IdentitasPengusul;
 
 class IdentitasPengusulController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $periode = session()->get('periode_id');
-        $identitasPengusul = IdentitasPengusul::where('periode_id', $periode)->first();
+        $identitasPengusul = IdentitasPengusul::where('periode_id', $this->periodeId)->first();
         return view('identitas_pengusul.index', compact('identitasPengusul'));
     }
 
@@ -49,7 +54,7 @@ class IdentitasPengusulController extends Controller
             'akreditasi_PS' => 'required',
             'nomor_SK_BAN_PT' => 'required',
         ]);
-        $validatedData['periode_id'] = $request->session()->get('periode_id');
+        $validatedData['periode_id'] = $this->periodeId;
 
         IdentitasPengusul::create($validatedData);
 

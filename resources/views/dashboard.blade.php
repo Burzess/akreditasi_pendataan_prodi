@@ -18,9 +18,13 @@
     </div>
     <hr>
 
-    <div id="alert-container" class="alert alert-warning d-none" role="alert">
-        Silakan memilih periode terlebih dahulu.
-    </div>
+    @if (session('warning'))
+        <div class="alert-container">
+            <div id="warning-message" class="alert alert-warning" role="alert">
+                {{ session('warning') }}
+            </div>
+        </div>
+    @endif
 
     <div class="row">
         <div class="col-md-3" style="margin-left:10px;">
@@ -29,7 +33,9 @@
                 <select name="periode" id="periode" class="form-control" onchange="toggleInput()" class="bg-success">
                     <option value="" disabled {{ session('periode') ? '' : 'selected' }}>Pilih Periode</option>
                     @foreach ($periodes as $periode)
-                        <option value="{{ $periode->periode }}" {{ session('periode') === $periode->periode ? 'selected' : '' }}>{{ $periode->periode }}</option>
+                        <option value="{{ $periode->periode }}"
+                            {{ session('periode') === $periode->periode ? 'selected' : '' }}>{{ $periode->periode }}
+                        </option>
                     @endforeach
                     <option value="other">Lainnya</option>
                 </select>
@@ -38,7 +44,7 @@
             </div>
         </div>
         <!-- Card 1 -->
-        <div class="col-md-3"  style="margin-left:455px;">
+        <div class="col-md-3" style="margin-left:455px;">
             <div class="card text-white bg-primary mb-3">
                 <div class="card-body">
                     <h4 class="card-title">Total Pengguna</h4>
@@ -48,19 +54,19 @@
         </div>
         <!-- Card 2 -->
         {{-- <div class="col-md-3">
-            <div class="card text-white bg-success mb-3">
-                <div class="card-body">
-                    <h4 class="card-title">Total File</h4>
-                    <p class="card-text">File Terbaca</p>
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-body">
+                        <h4 class="card-title">Total File</h4>
+                        <p class="card-text">File Terbaca</p>
+                    </div>
                 </div>
-            </div>
-        </div> --}}
+            </div> --}}
     </div>
 
     <div class="container mt-3 mb-3">
         <div class="row g-3">
             <div class="col-md-4">
-                <a href="#" class="text-decoration-none" onclick="checkPeriode(event, '{{ route('identitas_pengusul.index') }}')">
+                <a href="{{ route('identitas_pengusul.index') }}" class="text-decoration-none">
                     <div class="menu-item">
                         <i class="fas fa-users"></i>
                         <h5 style="color: black !important;">Identitas Pengusul</h5>
@@ -68,7 +74,7 @@
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="#" class="text-decoration-none" onclick="checkPeriode(event, '{{ route('identitas_tim_penyusun.index') }}')">
+                <a href="{{ route('identitas_tim_penyusun.index') }}" class="text-decoration-none">
                     <div class="menu-item">
                         <i class="fas fa-file-alt"></i>
                         <h5 style="color: black !important;">Identitas Tim Penyusun LED</h5>
@@ -76,7 +82,7 @@
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="#" class="text-decoration-none" onclick="checkPeriode(event, '{{ route('kataPengantar.index') }}')">
+                <a href="{{ route('kataPengantar.index') }}" class="text-decoration-none">
                     <div class="menu-item">
                         <i class="fas fa-pen"></i>
                         <h5 style="color: black !important;">Kata Pengantar</h5>
@@ -84,7 +90,7 @@
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="#" class="text-decoration-none" onclick="checkPeriode(event, '{{ route('ringkasanEksekutif.index') }}')">
+                <a href="{{ route('ringkasanEksekutif.index') }}" class="text-decoration-none">
                     <div class="menu-item">
                         <i class="fas fa-clipboard"></i>
                         <h5 style="color: black !important;">Ringkasan Eksekutif</h5>
@@ -92,7 +98,7 @@
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="#" class="text-decoration-none" onclick="checkPeriode(event, '{{ route('pendahuluan.index') }}')">
+                <a href="{{ route('pendahuluan.index') }}" class="text-decoration-none">
                     <div class="menu-item">
                         <i class="fas fa-lightbulb"></i>
                         <h5 style="color: black !important;">Pendahuluan</h5>
@@ -100,8 +106,8 @@
                 </a>
             </div>
             <div class="col-md-4">
-                <a href="#" class="text-decoration-none" onclick="checkPeriode(event, '{{ route('laporan_evaluasi_diri') }}')">
-                    <div class="menu-item">
+                <a href="{{ route('laporan_evaluasi_diri') }}" class="text-decoration-none">
+                    <div cs="menu-item">
                         <i class="fas fa-book"></i>
                         <h5 style="color: black !important;">Laporan Evaluasi Diri</h5>
                     </div>
@@ -109,32 +115,9 @@
             </div>
         </div>
     </div>
-
+@endsection
+@section('scripts')
     <script>
-        function checkPeriode(event, route) {
-            var periode = document.getElementById('periode').value;
-            if (periode === '') {
-                event.preventDefault();
-                document.getElementById('alert-container').classList.remove('d-none');
-                return false;
-            } else {
-                window.location.href = route;
-            }
-        }
-
-        function toggleInput() {
-            var select = document.getElementById('periode');
-            var input = document.getElementById('new_periode');
-            if (select.value === 'other') {
-                input.style.display = 'block';
-                input.focus();
-            } else {
-                savePeriode();
-                input.style.display = 'none';
-                document.getElementById('alert-container').classList.add('d-none');
-            }
-        }
-
         function savePeriode() {
             var select = document.getElementById('periode');
             var periode = select.value === 'other' ? document.getElementById('new_periode').value : select.value;
@@ -147,15 +130,24 @@
 
             console.log("periode" + periode);
             fetch('/save-periode', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    body: JSON.stringify({
-                        periode: periode
-                    })
-                });
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    periode: periode
+                })
+            });
         }
+
+        window.onload = function() {
+            const warningMessage = document.getElementById('warning-message');
+            if (warningMessage) {
+                setTimeout(() => {
+                    warningMessage.style.display = 'none';
+                }, 3000);
+            }
+        };
     </script>
 @endsection

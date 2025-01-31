@@ -11,15 +11,23 @@ use Storage;
 
 class PenetapanController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
+
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
+
         $allKriterias = Kriteria::all();
         $penetapan = Penetapan::where('kriteria_id', $kriteriaId)
-            ->where('periode_id', session()->get('periode_id'))
+            ->where('periode_id', $this->periodeId)
             ->with(['iku', 'ikt'])
             ->first();
-        \Log::info($penetapan);
+
         return view('pages.kriteria.penetapan', compact('penetapan', 'kriteriaId', 'allKriterias'));
     }
 
@@ -99,33 +107,29 @@ class PenetapanController extends Controller
             }
 
             $iku = IKU::create([
-                'periode_id' => session()->get('periode_id'),
+                'periode_id' => $this->periodeId,
                 'keterangan' => $request->keterangan_iku,
                 'target' => $request->target_iku,
                 'capaian' => $request->capaian_iku,
             ]);
 
+
             $ikt = IKT::create([
-                'periode_id' => session()->get('periode_id'),
+                'periode_id' => $this->periodeId,
                 'keterangan' => $request->keterangan_ikt,
                 'target' => $request->target_ikt,
                 'capaian' => $request->capaian_ikt,
             ]);
 
-            $RENTRA = $this->simpanFile($request->file('RENTRA'), 'penetapan/RENTRA', 'RENTRA');
-            $RENOP = $this->simpanFile($request->RENOP, 'penetapan/RENOP', 'RENOP');
-            $SK = $this->simpanFile($request->SK, 'penetapan/SK', 'SK');
-            $standarMutu = $this->simpanFile($request->standar_mutu, 'penetapan/standar_mutu', 'standar_mutu');
-
             $penetapan = Penetapan::create([
                 'kriteria_id' => $request->kriteria_id,
-                'periode_id' => session()->get('periode_id'),
+                'periode_id' => $this->periodeId,
                 'IKU_id' => $iku->id,
                 'IKT_id' => $ikt->id,
-                'RENTRA' => $RENTRA,
-                'RENOP' => $RENOP,
-                'SK' => $SK,
-                'standar_mutu' => $standarMutu,
+                'RENTRA' =>  $this->simpanFile($request->file('RENTRA'), 'penetapan/RENTRA', 'RENTRA'),
+                'RENOP' => $this->simpanFile($request->file('RENOP'), 'penetapan/RENOP', 'RENOP')   ,
+                'SK' => $this->simpanFile($request->file('SK'), 'penetapan/SK', 'SK'),
+                'standar_mutu' => $this->simpanFile($request->file('standar_mutu'), 'penetapan/standar_mutu', 'standar_mutu'),
             ]);
 
             return redirect()->route('penetapan.index', $request->kriteria_id)->with('success', 'Penetapan berhasil ditambahkan.');

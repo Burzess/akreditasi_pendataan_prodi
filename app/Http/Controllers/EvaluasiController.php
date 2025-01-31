@@ -10,15 +10,22 @@ use Illuminate\Support\Facades\Storage;
 
 class EvaluasiController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
+
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
         $allKriterias = Kriteria::all();
-        $periodeId = session()->get('periode_id');
         $evaluasi = Evaluasi::where('kriteria_id', $kriteriaId)
-            ->whereHas('penetapan', function ($query) use ($periodeId) {
-                $query->where('periode_id', $periodeId);
+            ->whereHas('penetapan', function ($query) {
+                $query->where('periode_id', $this->periodeId);
             })
+
             ->with(['iku', 'ikt'])
             ->first();;
         $iku = $evaluasi->iku ?? null;
@@ -29,10 +36,10 @@ class EvaluasiController extends Controller
     public function create($kriteria_id)
     {
         $allKriterias = Kriteria::all();
-        $periodeId = session()->get('periode_id');
         $penetapan = Penetapan::where('kriteria_id', $kriteria_id)
-            ->where('periode_id', $periodeId)
+            ->where('periode_id', $this->periodeId)
             ->with(['iku', 'ikt'])
+
             ->first();
 
         return view('pages.kriteria.form_evaluasi', compact('penetapan', 'kriteria_id', 'allKriterias'));
@@ -47,10 +54,10 @@ class EvaluasiController extends Controller
             ]);
             
             $kriteriaId = $request->kriteria_id;
-            $periodeId = session()->get('periode_id');
             $penetapan = Penetapan::where('kriteria_id', $request->kriteria_id)
-                ->where('periode_id', $periodeId)
+                ->where('periode_id', $this->periodeId)
                 ->select('id')
+
                 ->first();
             if (!$penetapan) {
                 return redirect()->route('evaluasi.create', ['kriteria_id' => $kriteriaId])->with('error', 'Silahkan isi data Iku dan Ikt di penetapan terlebih dahulu.');

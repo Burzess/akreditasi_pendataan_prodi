@@ -10,27 +10,35 @@ use Storage;
 
 class PelaksanaanController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
+
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
-        $periodeId = session()->get('periode_id');
         $allKriterias = Kriteria::all();
         $pelaksanaan = Pelaksanaan::where('kriteria_id', $kriteriaId)
-            ->whereHas('penetapan', function ($query) use ($periodeId) {
-                $query->where('periode_id', $periodeId);
+
+            ->whereHas('penetapan', function ($query) {
+                $query->where('periode_id', $this->periodeId);
             })
             ->with(['iku', 'ikt'])
             ->first();
+
         return view('pages.kriteria.pelaksanaan', compact('pelaksanaan', 'kriteriaId', 'allKriterias'));
     }
 
     public function create($kriteria_id)
     {
         $allKriterias = Kriteria::all();
-        $periodeId = session()->get('periode_id');
         $penetapan = Penetapan::where('kriteria_id', $kriteria_id)
-                ->where('periode_id', $periodeId)
+                ->where('periode_id', $this->periodeId)
                 ->with(['iku', 'ikt'])
+
                 ->first();
 
         return view('pages.kriteria.form_pelaksanaan', compact('penetapan', 'kriteria_id', 'allKriterias'));

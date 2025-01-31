@@ -8,12 +8,18 @@ use Illuminate\Support\Facades\Log;
 
 class PembagianTugasController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $pembagian_tugas = PembagianTugas::paginate(5);
+        $pembagian_tugas = PembagianTugas::where('periode_id', $this->periodeId)->paginate(5);
         return view('pembagian_tugas.index', compact('pembagian_tugas'));
     }
 
@@ -22,7 +28,8 @@ class PembagianTugasController extends Controller
         $searchTerm = $request->input('query');
 
         // Menggunakan paginasi dengan pencarian
-        $pembagian_tugas = PembagianTugas::where('nama_PIC', 'like', "%$searchTerm%")
+        $pembagian_tugas = PembagianTugas::where('periode_id', $this->periodeId)
+            ->where('nama_PIC', 'like', "%$searchTerm%")
             ->orWhere('nama_anggota', 'like', "%$searchTerm%")
             ->orWhere('kriteria_tugas', 'like', "%$searchTerm%")
             ->paginate(5);  // Tentukan jumlah item per halaman
@@ -39,7 +46,6 @@ class PembagianTugasController extends Controller
 
     public function store(Request $request)
     {
-        Log::info($request);
         $request->validate([
             'nama_PIC' => 'required|string|max:255',
             'nama_anggota' => 'required|string|max:255',
@@ -50,6 +56,7 @@ class PembagianTugasController extends Controller
         $kriteria = $request->kriteria_tugas === 'lainnya' ? $request->custom_kriteria : $request->kriteria_tugas;
 
         PembagianTugas::create([
+            'periode_id' => $this->periodeId,
             'nama_PIC' => $request->nama_PIC,
             'nama_anggota' => $request->nama_anggota,
             'kriteria_tugas' => $kriteria,

@@ -7,12 +7,19 @@ use Illuminate\Http\Request;
 
 class RingkasanEksekutifController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $ringkasanEksekutif = RingkasanEksekutif::where('periode_id', session()->get('periode_id'))->first();
+        $ringkasanEksekutif = RingkasanEksekutif::where('periode_id', $this->periodeId)->first();
         return view('pages.ringkasan_eksekutif', compact('ringkasanEksekutif'));
     }
 
@@ -23,7 +30,7 @@ class RingkasanEksekutifController extends Controller
     {
         $content = $request->input('content');
         $ringkasanEksekutif = new RingkasanEksekutif();
-        $ringkasanEksekutif->periode_id = session()->get('periode_id');
+        $ringkasanEksekutif->periode_id = $this->periodeId;
         $ringkasanEksekutif->content = $content;
         $ringkasanEksekutif->save();
 

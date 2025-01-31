@@ -8,10 +8,17 @@ use Illuminate\Support\Facades\Storage;
 
 class JadwalKegiatanController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
+
     // Menampilkan daftar jadwal kegiatan
     public function index()
     {
-        $jadwalKegiatan = JadwalKegiatan::where('periode_id', session()->get('periode_id'))->paginate(10);
+        $jadwalKegiatan = JadwalKegiatan::where('periode_id', $this->periodeId)->paginate(10);
         return view('jadwal_kegiatan.index', compact('jadwalKegiatan'));
     }
 
@@ -30,7 +37,7 @@ class JadwalKegiatanController extends Controller
             'file_jadwal' => 'required|mimes:pdf,doc,docx,xls,xlsx|max:10240',
         ]);
 
-        $periode_id = $request->session()->get('periode_id');
+        $periode_id = $this->periodeId;
 
         // Simpan file ke storage
         $filePath = $request->file('file_jadwal')->store('jadwal_kegiatan', 'public');

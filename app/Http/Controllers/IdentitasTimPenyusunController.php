@@ -7,12 +7,19 @@ use Illuminate\Http\Request;
 
 class IdentitasTimPenyusunController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $identitasTimPenyusuns = IdentitasTimPenyusun::where('periode_id', session()->get('periode_id'))->paginate(10);
+        $identitasTimPenyusuns = IdentitasTimPenyusun::where('periode_id', $this->periodeId)->paginate(10);
         // \Log::info($identitasTimPenyusuns);
         return view('identitas_tim_penyusun.index', compact('identitasTimPenyusuns'));
     }
@@ -30,9 +37,6 @@ class IdentitasTimPenyusunController extends Controller
      */
     public function store(Request $request)
     {
-        // $request->merge(['periode_id' => session()->get('periode_id')]);
-        \Log::info($request);
-
         $validatedData = $request->validate([
             'nama' => 'required|string|max:255',
             'NIP' => 'required|string|max:255',
@@ -48,10 +52,10 @@ class IdentitasTimPenyusunController extends Controller
             'jabatan.string' => 'Jabatan harus berupa string.',
             'jabatan.max' => 'Jabatan tidak boleh lebih dari 255 karakter.',
         ]);
-        $validatedData['periode_id'] = $request->session()->get('periode_id');
+        $validatedData['periode_id'] = $this->periodeId;
 
         IdentitasTimPenyusun::create($validatedData);
-
+        
         return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil ditambahkan.');
     }
 
