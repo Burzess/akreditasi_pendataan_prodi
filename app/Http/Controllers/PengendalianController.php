@@ -5,11 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Kriteria;
 use App\Models\Penetapan;
 use App\Models\Pengendalian;
+use App\Traits\FileStorageTrait;
 use Illuminate\Http\Request;
-use Storage;
+use Illuminate\Support\Facades\Cache;
 
 class PengendalianController extends Controller
 {
+    use FileStorageTrait;
+
     protected $periodeId;
 
     public function __construct()
@@ -19,8 +22,11 @@ class PengendalianController extends Controller
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
-        $allKriterias = Kriteria::all();
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
         $pengendalian = Pengendalian::where('kriteria_id', $kriteriaId)
+
             ->whereHas('penetapan', function ($query) {
                 $query->where('periode_id', $this->periodeId);
             })
@@ -34,10 +40,13 @@ class PengendalianController extends Controller
 
     public function create($kriteria_id)
     {
-        $allKriterias = Kriteria::all();
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
         $penetapan = Penetapan::where('kriteria_id', $kriteria_id)
             ->where('periode_id', $this->periodeId)
             ->with(['iku', 'ikt'])
+
 
             ->first();
 
@@ -50,7 +59,7 @@ class PengendalianController extends Controller
             $request->validate([
                 'rapat_tinjauan' => 'required|file|mimes:pdf,doc,docx',
             ]);
-            
+
             $kriteriaId = $request->kriteria_id;
             $penetapan = Penetapan::where('kriteria_id', $request->kriteria_id)
                 ->where('periode_id', $this->periodeId)
@@ -71,16 +80,5 @@ class PengendalianController extends Controller
         } catch (\Exception $e) {
             return redirect()->route('pengendalian.create', ['kriteria_id' => $request->kriteria_id])->with('error', 'Gagal menyimpan pengendalian.');
         }
-    }
-
-    private function simpanFile($file, $folder, $prefix)
-    {
-        if (!Storage::disk('public')->exists($folder)) {
-            Storage::disk('public')->makeDirectory($folder);
-        }
-
-        $filename = $prefix . '_' . time() . '.' . $file->extension();
-
-        return $file->storeAs($folder, $filename, 'public');
     }
 }

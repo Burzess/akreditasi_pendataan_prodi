@@ -5,11 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Evaluasi;
 use App\Models\Kriteria;
 use App\Models\Penetapan;
+use App\Traits\FileStorageTrait;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Cache;
 
 class EvaluasiController extends Controller
 {
+    use FileStorageTrait;
+
     protected $periodeId;
 
     public function __construct()
@@ -20,11 +23,14 @@ class EvaluasiController extends Controller
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
-        $allKriterias = Kriteria::all();
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
         $evaluasi = Evaluasi::where('kriteria_id', $kriteriaId)
             ->whereHas('penetapan', function ($query) {
                 $query->where('periode_id', $this->periodeId);
             })
+
 
             ->with(['iku', 'ikt'])
             ->first();;
@@ -35,11 +41,12 @@ class EvaluasiController extends Controller
 
     public function create($kriteria_id)
     {
-        $allKriterias = Kriteria::all();
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
         $penetapan = Penetapan::where('kriteria_id', $kriteria_id)
             ->where('periode_id', $this->periodeId)
             ->with(['iku', 'ikt'])
-
             ->first();
 
         return view('pages.kriteria.form_evaluasi', compact('penetapan', 'kriteria_id', 'allKriterias'));
@@ -76,16 +83,4 @@ class EvaluasiController extends Controller
             return redirect()->route('evaluasi.create', ['kriteria_id' => $request->kriteria_id])->with('error', 'Gagal menyimpan evaluasi.');
         }
     }
-
-    private function simpanFile($file, $folder, $prefix)
-    {
-        if (!Storage::disk('public')->exists($folder)) {
-            Storage::disk('public')->makeDirectory($folder);
-        }
-
-        $filename = $prefix . '_' . time() . '.' . $file->extension();
-
-        return $file->storeAs($folder, $filename, 'public');
-    }
-
 }

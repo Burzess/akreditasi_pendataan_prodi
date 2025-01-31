@@ -2,15 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Traits\FileStorageTrait;
 use App\Models\Kriteria;
 use App\Models\Penetapan;
 use App\Models\IKU;
 use App\Models\IKT;
 use Illuminate\Http\Request;
-use Storage;
+use Illuminate\Support\Facades\Cache;
 
 class PenetapanController extends Controller
 {
+    use FileStorageTrait;
+
     protected $periodeId;
 
     public function __construct()
@@ -21,8 +24,9 @@ class PenetapanController extends Controller
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
-
-        $allKriterias = Kriteria::all();
+        $allKriterias =  Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });;
         $penetapan = Penetapan::where('kriteria_id', $kriteriaId)
             ->where('periode_id', $this->periodeId)
             ->with(['iku', 'ikt'])
@@ -33,34 +37,11 @@ class PenetapanController extends Controller
 
     public function create($kriteria_id)
     {
-        $allKriterias = Kriteria::all();
+        $allKriterias =  Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });;
         return view('pages.kriteria.form_penetapan', compact('kriteria_id', 'allKriterias'));
     }
-
-    /**
-     * Simpan file ke folder yang ditentukan.
-     *
-     * @param \Illuminate\Http\UploadedFile $file
-     * @param string $folder
-     * @param string $prefix
-     * @return string
-     */
-    private function simpanFile($file, $folder, $prefix)
-    {
-        try {
-            if (!Storage::disk('public')->exists( $folder)) {
-                Storage::disk('public')->makeDirectory( $folder);
-            }
-
-            $filename = $prefix . '_' . time() . '.' . $file->extension();
-
-            $path = $file->storeAs( $folder, $filename, 'public');
-            return $path;
-        } catch (\Exception $e) {
-            throw $e;
-        }
-    }
-
 
     public function store(Request $request)
     {

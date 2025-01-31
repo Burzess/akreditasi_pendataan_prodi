@@ -159,8 +159,8 @@ body {
 }
 
 .card:hover{
-    -webkit-transform: scale(0.8);
-    transform: scale(0.8);
+    -webkit-transform: scale(1.03);
+    transform: scale(1.03);
 }
 
 .table-responsive {

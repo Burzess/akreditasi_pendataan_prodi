@@ -107,7 +107,7 @@
             </div>
             <div class="col-md-4">
                 <a href="{{ route('laporan_evaluasi_diri') }}" class="text-decoration-none">
-                    <div cs="menu-item">
+                    <div class="menu-item">
                         <i class="fas fa-book"></i>
                         <h5 style="color: black !important;">Laporan Evaluasi Diri</h5>
                     </div>
@@ -118,10 +118,22 @@
 @endsection
 @section('scripts')
     <script>
+        function toggleInput() {
+            var select = document.getElementById('periode');
+            var input = document.getElementById('new_periode');
+            if (select.value === 'other') {
+                input.style.display = 'block';
+                input.focus();
+            } else {
+                savePeriode();
+                input.style.display = 'none';
+                document.getElementById('alert-container')?.classList.add('d-none');
+            }
+        }
+
         function savePeriode() {
             var select = document.getElementById('periode');
             var periode = select.value === 'other' ? document.getElementById('new_periode').value : select.value;
-
 
             if (periode.trim() === '') {
                 alert('Silakan masukkan periode yang valid.');

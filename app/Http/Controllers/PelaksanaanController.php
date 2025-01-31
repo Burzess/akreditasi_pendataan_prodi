@@ -5,11 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Kriteria;
 use App\Models\Pelaksanaan;
 use App\Models\Penetapan;
+use App\Traits\FileStorageTrait;
 use Illuminate\Http\Request;
-use Storage;
+use Illuminate\Support\Facades\Cache;
 
 class PelaksanaanController extends Controller
 {
+    use FileStorageTrait;
+
     protected $periodeId;
 
     public function __construct()
@@ -20,9 +23,12 @@ class PelaksanaanController extends Controller
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
-        $allKriterias = Kriteria::all();
-        $pelaksanaan = Pelaksanaan::where('kriteria_id', $kriteriaId)
 
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
+
+        $pelaksanaan = Pelaksanaan::where('kriteria_id', $kriteriaId)
             ->whereHas('penetapan', function ($query) {
                 $query->where('periode_id', $this->periodeId);
             })
@@ -34,33 +40,16 @@ class PelaksanaanController extends Controller
 
     public function create($kriteria_id)
     {
-        $allKriterias = Kriteria::all();
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
         $penetapan = Penetapan::where('kriteria_id', $kriteria_id)
                 ->where('periode_id', $this->periodeId)
                 ->with(['iku', 'ikt'])
-
                 ->first();
 
+
         return view('pages.kriteria.form_pelaksanaan', compact('penetapan', 'kriteria_id', 'allKriterias'));
-    }
-
-    /**
-     * Simpan file ke folder yang ditentukan.
-     *
-     * @param \Illuminate\Http\UploadedFile $file
-     * @param string $folder
-     * @param string $prefix
-     * @return string
-     */
-    private function simpanFile($file, $folder, $prefix)
-    {
-        if (!Storage::disk('public')->exists($folder)) {
-            Storage::disk('public')->makeDirectory($folder);
-        }
-
-        $filename = $prefix . '_' . time() . '.' . $file->extension();
-
-        return $file->storeAs($folder, $filename, 'public');
     }
 
     public function store(Request $request)
