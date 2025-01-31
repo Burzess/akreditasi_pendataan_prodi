@@ -37,7 +37,7 @@
                         {{ $loop->iteration + ($pembagian_tugas->currentPage() - 1) * $pembagian_tugas->perPage() }}</td>
                     <td>{{ $tugas->nama_PIC }}</td>
                     <td>{{ $tugas->nama_anggota }}</td>
-                    <td>{{ $tugas->kriteria_tugas }}</td>
+                    <td>C.{{ $tugas->kriteria->id. " " . $tugas->kriteria->nama_kriteria }}</td>
                     <td>
                         <a href="{{ route('pembagian_tugas.edit', $tugas->id) }}" class="btn btn-warning btn-sm">Edit</a>
                         <form action="{{ route('pembagian_tugas.destroy', $tugas->id) }}" method="POST" class="d-inline">

@@ -61,10 +61,9 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/identitas_tim_penyusun/{id}', [IdentitasTimPenyusunController::class, 'destroy'])->name('identitas_tim_penyusun.destroy');
 
         // ROUTE PENETAPAN TIM PENYUSUN
-        Route::put('penetapan_tim_penyusun/{id}', [PenetapanTimPenyusunController::class, 'update'])->name('penetapan_tim.update');
-        Route::get('/penetapan_tim_penyusun', [PenetapanTimPenyusunController::class, 'index'])->name('penetapan_tim_penyusun.index');
-        Route::resource('/penetapan_tim_penyusun', PenetapanTimPenyusunController::class);
-        Route::post('/penetapan_tim_penyusun/{id}', [PenetapanTimPenyusunController::class, 'store'])->name('penetapan_tim.store');
+        Route::resource('/penetapan_tim_penyusun', PenetapanTimPenyusunController::class)->parameters([
+            'penetapan_tim_penyusun' => 'penetapan_tim_penyusun',
+        ]);
 
         // ROUTE PEMBAGIAN TUGAS
         Route::resource('pembagian_tugas', PembagianTugasController::class)->parameters([

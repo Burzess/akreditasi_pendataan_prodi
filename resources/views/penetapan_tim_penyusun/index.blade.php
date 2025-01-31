@@ -43,7 +43,7 @@
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $tim->nama_PIC }}</td>
-                    <td>{{ $tim->kriteria->nama_kriteria }}</td>
+                    <td>C.{{ $tim->kriteria->id. " " . $tim->kriteria->nama_kriteria }}</td>
                     <td>
                         <a href="{{ asset('storage/' . $tim->surat_tugas) }}" class="btn btn-info btn-sm" target="_blank">
                             Lihat Surat Tugas

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kriteria;
 use App\Models\PenetapanTimPenyusun;
+use Cache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -37,7 +38,7 @@ class PenetapanTimPenyusunController extends Controller
             ->orWhere('createdBy', 'like', "%$searchTerm%")
             ->orWhere('updatedBy', 'like', "%$searchTerm%")
             ->orWhere('kriteria', 'like', "%$searchTerm%")
-            ->with('kriteria')
+            ->with('kriteria', 'createdBy', 'updatedBy')
             ->paginate(5);  // Tentukan jumlah item per halaman
 
         // Return hanya body tabel
@@ -48,7 +49,9 @@ class PenetapanTimPenyusunController extends Controller
      */
     public function create()
     {
-        $allKriterias = Kriteria::all();
+        $allKriterias =  Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });;
         return view('penetapan_tim_penyusun.form_penetapan', compact('allKriterias'));
     }
 
@@ -118,15 +121,11 @@ class PenetapanTimPenyusunController extends Controller
             }
 
             $updated = $penetapanTimPenyusun->update($validatedData);
-
+            
             if ($updated) {
-                \Log::info('Data berhasil diperbarui:', $penetapanTimPenyusun->toArray());
                 return redirect()->route('penetapan_tim_penyusun.index')->with('success', 'Data berhasil diperbarui.');
-            } else {
-                return redirect()->back()->with('error', 'Tidak ada perubahan data.');
             }
         } catch (\Exception $e) {
-            \Log::error('Kesalahan saat memperbarui data: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
         }
     }

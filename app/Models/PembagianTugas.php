@@ -21,12 +21,18 @@ class PembagianTugas extends Model
      * @var array
      */
     protected $fillable = [
+        'periode_id',
         'nama_PIC',
         'nama_anggota',
-        'kriteria_tugas',
+        'kriteria_id',
         'created_by',
         'updated_by',
     ];
+
+    public function kriteria()
+    {
+        return $this->belongsTo(Kriteria::class);
+    }
 
     public function createdBy()
     {
