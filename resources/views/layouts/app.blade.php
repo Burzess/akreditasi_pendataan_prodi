@@ -59,6 +59,16 @@
         </div>
     {{-- </div> --}}
     @yield('scripts')
+    <script>
+        window.onload = function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                setTimeout(() => {
+                    alert.style.display = 'none';
+                }, 3000);
+            });
+        };
+    </script>
 </body>
 
 </html>

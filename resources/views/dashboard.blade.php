@@ -143,14 +143,5 @@
                 })
             });
         }
-
-        window.onload = function() {
-            const warningMessage = document.getElementById('warning-message');
-            if (warningMessage) {
-                setTimeout(() => {
-                    warningMessage.style.display = 'none';
-                }, 3000);
-            }
-        };
     </script>
 @endsection
