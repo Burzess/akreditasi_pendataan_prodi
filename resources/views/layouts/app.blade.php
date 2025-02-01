@@ -45,8 +45,8 @@
 </head>
 
 <body>
-    <div class="container-fluid">
-        <div class="row">
+    {{-- <div class="container-fluid"> --}}
+        <div class="row" style="margin: 0">
             {{-- Include Sidebar --}}
             @include('layouts.sidebar')
 
@@ -56,13 +56,8 @@
                     @yield('content')
                 </div>
             </div>
-
-            {{-- Footer --}}
-            {{-- <footer class="text-center mt-5">
-                <p>&copy; 2024 INFORMATIKA ITATS</p>
-            </footer> --}}
         </div>
-    </div>
+    {{-- </div> --}}
     @yield('scripts')
 </body>
 

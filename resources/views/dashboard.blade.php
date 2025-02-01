@@ -52,15 +52,6 @@
                 </div>
             </div>
         </div>
-        <!-- Card 2 -->
-        {{-- <div class="col-md-3">
-                <div class="card text-white bg-success mb-3">
-                    <div class="card-body">
-                        <h4 class="card-title">Total File</h4>
-                        <p class="card-text">File Terbaca</p>
-                    </div>
-                </div>
-            </div> --}}
     </div>
 
     <div class="container mt-3 mb-3">
@@ -68,7 +59,7 @@
             <div class="col-md-4">
                 <a href="{{ route('identitas_pengusul.index') }}" class="text-decoration-none">
                     <div class="menu-item">
-                        <i class="fas fa-users"></i>
+                        <i class="fas fa-user"></i>
                         <h5 style="color: black !important;">Identitas Pengusul</h5>
                     </div>
                 </a>
@@ -76,7 +67,7 @@
             <div class="col-md-4">
                 <a href="{{ route('identitas_tim_penyusun.index') }}" class="text-decoration-none">
                     <div class="menu-item">
-                        <i class="fas fa-file-alt"></i>
+                        <i class="fas fa-users"></i>
                         <h5 style="color: black !important;">Identitas Tim Penyusun LED</h5>
                     </div>
                 </a>

@@ -10,6 +10,16 @@
                 <i class="fas fa-home"></i> Dashboard
             </a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('identitas_pengusul.index') }}">
+                <i class="fa fa-user"></i> Identitas Pengusul
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('identitas_tim_penyusun.index') }}">
+                <i class="fa fa-users"></i> Identitas Tim Penyusun LED
+            </a>
+        </li>
         <li class="nav-item dropdown my-2">
             <a href="#" class="nav-link text-light dropdown-toggle" id="strukturDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fas fa-box"></i> Struktur Laporan
@@ -25,9 +35,7 @@
                         <li><a class="dropdown-item" href="{{ route('profil_unit.index')}}">Profil Unit Pengelola Program Studi</a></li>
                         <li><a class="dropdown-item" href="{{ route('kriteria.show')}}">Kriteria</a></li>
                         <li><a class="dropdown-item" href="{{ route('suplemen_program_studi.create') }}">Suplemen Program Studi</a></li>
-                        <li><a class="dropdown-item" href="#">Analisis dan Penetapan Program Pengembangan Unit Pengelola</a></li>
-                        <li><a class="dropdown-item" href="{{ route('identitas_pengusul.index')}}">Identitas Pengusul</a></li>
-                        <li><a class="dropdown-item" href="{{ route('identitas_tim_penyusun.index')}}">Identitas Tim Penyusun</a></li>
+                        <li><a class="dropdown-item" href="{{ route('analisis_penetapan_program.index') }}">Analisis dan Penetapan Program PUPPS</a></li>
                     </ul>
                 </li>
             </ul>

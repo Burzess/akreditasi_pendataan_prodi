@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnalisisPenetapanProgramController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\IdentitasPengusulController;
 use App\Http\Controllers\IdentitasTimPenyusunController;
@@ -150,6 +151,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/matakuliah/{id}/edit', [MatakuliahController::class, 'edit'])->name('matakuliah.edit');
         Route::put('/matakuliah/{id}', [MatakuliahController::class, 'update'])->name('matakuliah.update');
 
+        Route::get('/analisis_penetapan_program', [AnalisisPenetapanProgramController::class, 'index'])->name('analisis_penetapan_program.index');
+        Route::get('/analisis_penetapan_program/create', [AnalisisPenetapanProgramController::class, 'create'])->name('analisis_penetapan_program.create');
+        Route::post('/analisis_penetapan_program', [AnalisisPenetapanProgramController::class, 'store'])->name('analisis_penetapan_program.store');
 
         // Kriteria routes
         Route::prefix('kriteria')->group(function () {
