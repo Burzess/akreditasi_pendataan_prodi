@@ -90,31 +90,48 @@ class PelaksanaanController extends Controller
         return view('pelaksanaan.show', compact('pelaksanaan'));
     }
 
-    public function edit($id)
+    public function edit($kriteria_id, Pelaksanaan $pelaksanaan)
+        {
+            $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+                return Kriteria::all();
+            });
+            return view('pages.kriteria.edit_pelaksanaan', compact('pelaksanaan','kriteria_id', 'allKriterias'));
+        }
+
+        public function update(Request $request, $kriteria_id, $id)
     {
         $pelaksanaan = Pelaksanaan::findOrFail($id);
-        return view('pelaksanaan.edit', compact('pelaksanaan'));
-    }
+        $section = $request->input('section');
 
-    public function update(Request $request, $id)
-    {
-        $request->validate([
-            'dokumen_SOP' => 'nullable|file',
-            'laporan_pelaksanaan' => 'nullable|file',
-        ]);
+        if ($section == 'sop') {
+            if ($request->hasFile('dokumen_sop')) {
 
-        $pelaksanaan = Pelaksanaan::findOrFail($id);
-        if ($request->hasFile('dokumen_SOP')) {
-            $pelaksanaan->dokumen_SOP = $this->simpanFile($request->file('dokumen_SOP'), 'dokumen_sop', 'sop');
+                if ($pelaksanaan->dokumen_sop && Storage::exists($pelaksanaan->dokumen_sop)) {
+                    Storage::delete($pelaksanaan->dokumen_sop);
+                }
+            
+                $file = $request->file('dokumen_sop');
+                $filePath = $file->store('dokumen_sop', 'public');
+                $pelaksanaan->dokumen_sop = $filePath;
+            }
         }
-        if ($request->hasFile('laporan_pelaksanaan')) {
-            $pelaksanaan->laporan_pelaksanaan = $this->simpanFile($request->file('laporan_pelaksanaan'), 'laporan_pelaksanaan', 'laporan');
+
+        if ($section == 'laporan') {
+            if ($request->hasFile('laporan')) {
+                
+                if ($pelaksanaan->laporan && Storage::exists($pelaksanaan->laporan)) {
+                    Storage::delete($pelaksanaan->laporan);
+                }
+                
+                $file = $request->file('laporan');
+                $filePath = $file->store('laporan_pelaksanaan', 'public');
+                $pelaksanaan->laporan = $filePath;
+            }
         }
-        $pelaksanaan->kriteria_id = $request->kriteria_id;
-        $pelaksanaan->penetapan_id = $request->penetapan_id;
-        $pelaksanaan->updated_by = auth()->id();
+
         $pelaksanaan->save();
 
-        return redirect()->route('pelaksanaan.index')->with('success', 'Pelaksanaan berhasil diperbarui.');
+        return redirect()->route('pelaksanaan.index', $kriteria_id)->with('success', 'Data berhasil diperbarui!');
     }
+
 }
