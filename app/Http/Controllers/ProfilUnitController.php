@@ -7,9 +7,16 @@ use App\Models\ProfilUnit;
 
 class ProfilUnitController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
+
     public function index()
     {
-        $profilUnit = ProfilUnit::where('periode_id', session()->get('periode_id'))->first();
+        $profilUnit = ProfilUnit::where('periode_id', $this->periodeId)->first();
         return view('profil_unit.index', compact('profilUnit'));
     }
 
@@ -29,7 +36,7 @@ class ProfilUnitController extends Controller
             }
         }
 
-        $profilUnit->periode_id = session()->get('periode_id');
+        $profilUnit->periode_id = $this->periodeId;
         $profilUnit->metadata = $metadata;
         $profilUnit->save();
 

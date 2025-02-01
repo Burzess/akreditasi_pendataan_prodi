@@ -7,12 +7,18 @@ use Illuminate\Http\Request;
 
 class KondisiEksternalController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $kondisiEksternal = KondisiEksternal::where('periode_id', session()->get('periode_id'))->first();
+        $kondisiEksternal = KondisiEksternal::where('periode_id', $this->periodeId)->first();
         return view('pages.kondisi_eksternal.index', compact('kondisiEksternal'));
     }
 
@@ -23,7 +29,7 @@ class KondisiEksternalController extends Controller
     {
         $content = $request->input('content');
         $newKondisiEksternal = new KondisiEksternal();
-        $newKondisiEksternal->periode_id = session()->get('periode_id');
+        $newKondisiEksternal->periode_id = $this->periodeId;
         $newKondisiEksternal->content = $content;
         $newKondisiEksternal->save();
 

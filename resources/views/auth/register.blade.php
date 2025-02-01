@@ -21,7 +21,7 @@
         <div class="right-section">
             <div class="register-box">
                 <h2>Silahkan Daftar</h2>
-                @if ($errors->any())
+                {{-- @if ($errors->any())
                     <div>
                         <ul>
                             @foreach ($errors->all() as $error)
@@ -29,7 +29,7 @@
                             @endforeach
                         </ul>
                     </div>
-                @endif
+                @endif --}}
                 <hr>
                 <div class="register-box">
                 <form action="{{ url('register') }}" method="POST">

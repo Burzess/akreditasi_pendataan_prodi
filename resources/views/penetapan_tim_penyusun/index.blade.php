@@ -43,8 +43,8 @@
                 <tr>
                     <td class="text-center">{{ $loop->iteration }}</td>
                     <td>{{ $tim->nama_PIC }}</td>
-                    <td>{{ $tim->kriteria->nama_kriteria }}</td>
-                    <td class="text-center">
+                    <td>C.{{ $tim->kriteria->id. " " . $tim->kriteria->nama_kriteria }}</td>
+                    <td>
                         <a href="{{ asset('storage/' . $tim->surat_tugas) }}" class="btn btn-info btn-sm" target="_blank">
                             Lihat Surat Tugas
                         </a>
@@ -97,7 +97,7 @@
 
                 document.getElementById('fileContent').innerHTML = contentHtml;
         //     });
-        
+
 
         function searchTasks() {
             const query = document.getElementById('searchInput').value;

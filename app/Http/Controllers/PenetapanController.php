@@ -2,60 +2,53 @@
 
 namespace App\Http\Controllers;
 
+use App\Traits\FileStorageTrait;
 use App\Models\Kriteria;
 use App\Models\Penetapan;
 use App\Models\IKU;
 use App\Models\IKT;
 use Illuminate\Http\Request;
-use Storage;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class PenetapanController extends Controller
 {
+    use FileStorageTrait;
+
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
+
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
-        $allKriterias = Kriteria::all();
+        $allKriterias =  Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });;
         $penetapan = Penetapan::where('kriteria_id', $kriteriaId)
-            ->where('periode_id', session()->get('periode_id'))
+            ->where('periode_id', $this->periodeId)
             ->with(['iku', 'ikt'])
             ->first();
-        \Log::info($penetapan);
+
         return view('pages.kriteria.penetapan', compact('penetapan', 'kriteriaId', 'allKriterias'));
     }
 
     public function create($kriteria_id)
     {
-        $allKriterias = Kriteria::all();
+        $allKriterias =  Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });;
         return view('pages.kriteria.form_penetapan', compact('kriteria_id', 'allKriterias'));
     }
 
-    /**
-     * Simpan file ke folder yang ditentukan.
-     *
-     * @param \Illuminate\Http\UploadedFile $file
-     * @param string $folder
-     * @param string $prefix
-     * @return string
-     */
-    private function simpanFile($file, $folder, $prefix)
-    {
-        try {
-            if (!Storage::disk('public')->exists( $folder)) {
-                Storage::disk('public')->makeDirectory( $folder);
-            }
-
-            $filename = $prefix . '_' . time() . '.' . $file->extension();
-
-            $path = $file->storeAs( $folder, $filename, 'public');
-            return $path;
-        } catch (\Exception $e) {
-            throw $e;
-        }
-    }
-
-
     public function store(Request $request)
     {
+        DB::beginTransaction();
+
         try {
             $request['kriteria_id'] = $request->kriteria_id;
             $validator = \Validator::make($request->all(), [
@@ -99,39 +92,50 @@ class PenetapanController extends Controller
             }
 
             $iku = IKU::create([
-                'periode_id' => session()->get('periode_id'),
+                'periode_id' => $this->periodeId,
                 'keterangan' => $request->keterangan_iku,
                 'target' => $request->target_iku,
                 'capaian' => $request->capaian_iku,
             ]);
 
             $ikt = IKT::create([
-                'periode_id' => session()->get('periode_id'),
+                'periode_id' => $this->periodeId,
                 'keterangan' => $request->keterangan_ikt,
                 'target' => $request->target_ikt,
                 'capaian' => $request->capaian_ikt,
             ]);
 
-            $RENTRA = $this->simpanFile($request->file('RENTRA'), 'penetapan/RENTRA', 'RENTRA');
-            $RENOP = $this->simpanFile($request->RENOP, 'penetapan/RENOP', 'RENOP');
-            $SK = $this->simpanFile($request->SK, 'penetapan/SK', 'SK');
-            $standarMutu = $this->simpanFile($request->standar_mutu, 'penetapan/standar_mutu', 'standar_mutu');
+            $rentraPath = $this->simpanFile($request->file('RENTRA'), 'penetapan/RENTRA', 'RENTRA');
+            $renopPath = $this->simpanFile($request->file('RENOP'), 'penetapan/RENOP', 'RENOP');
+            $skPath = $this->simpanFile($request->file('SK'), 'penetapan/SK', 'SK');
+            $standarMutuPath = $this->simpanFile($request->file('standar_mutu'), 'penetapan/standar_mutu', 'standar_mutu');
 
             $penetapan = Penetapan::create([
                 'kriteria_id' => $request->kriteria_id,
-                'periode_id' => session()->get('periode_id'),
+                'periode_id' => $this->periodeId,
                 'IKU_id' => $iku->id,
                 'IKT_id' => $ikt->id,
-                'RENTRA' => $RENTRA,
-                'RENOP' => $RENOP,
-                'SK' => $SK,
-                'standar_mutu' => $standarMutu,
+                'RENTRA' => $rentraPath,
+                'RENOP' => $renopPath,
+                'SK' => $skPath,
+                'standar_mutu' => $standarMutuPath,
             ]);
 
-            return redirect()->route('penetapan.index', $request->kriteria_id)->with('success', 'Penetapan berhasil ditambahkan.');
+            DB::commit();
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Terjadi kesalahan. Silakan coba lagi. ' . $e->getMessage());
+            DB::rollback();
+            
+            Storage::disk('public')->delete([
+                $rentraPath ?? '',
+                $renopPath ?? '',
+                $skPath ?? '',
+                $standarMutuPath ?? ''
+            ]);
+
+            return redirect()->back()->with('error', 'Gagal menyimpan data: ' . $e->getMessage());
         }
+
+        return redirect()->route('penetapan.index', $request->kriteria_id)->with('success', 'Penetapan berhasil ditambahkan.');
     }
 
     public function edit(Penetapan $penetapan)

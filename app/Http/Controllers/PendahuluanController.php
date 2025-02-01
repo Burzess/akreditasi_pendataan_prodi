@@ -7,9 +7,17 @@ use Illuminate\Http\Request;
 
 class PendahuluanController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
+
+
     public function index()
     {
-        $pendahuluan = Pendahuluan::where('periode_id', session()->get('periode_id'))->first();
+        $pendahuluan = Pendahuluan::where('periode_id', $this->periodeId)->first();
         return view('pendahuluan.index', compact('pendahuluan'));
     }
 
@@ -22,7 +30,7 @@ class PendahuluanController extends Controller
         ]);
 
         Pendahuluan::create([
-            'periode_id' => session()->get('periode_id'),
+            'periode_id' => $this->periodeId,
             'dasar_penyusunan' => $request->dasar_penyusunan,
             'tim_penyusun_dan_tanggung_jawabnya' => $request->tim_penyusun_dan_tanggung_jawabnya,
             'mekanisme_kerja' => $request->mekanisme_kerja,

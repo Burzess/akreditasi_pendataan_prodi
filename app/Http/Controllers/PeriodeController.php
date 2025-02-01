@@ -20,8 +20,6 @@ class PeriodeController extends Controller
 
         session(['periode' => $periode->periode, 'periode_id' => $periode->id]);
 
-        \Log::info($request->session()->get('periode'));
-
         return response()->json(['success' => true]);
     }
 }

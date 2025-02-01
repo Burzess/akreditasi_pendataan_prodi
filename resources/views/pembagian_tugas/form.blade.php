@@ -37,13 +37,12 @@
                                 value="{{ old('nama_anggota', $tugas->nama_anggota ?? '') }}" required>
                         </div>
                         <div class="mb-3">
-                            <label for="kriteria_tugas" class="form-label fw-bold">Kriteria Tugas</label>
-                            <select name="kriteria_tugas" id="kriteria_tugas" class="form-select" onchange="toggleCustomKriteria()">
+                            <label for="kriteria_id" class="form-label fw-bold">Kriteria Tugas</label>
+                            <select name="kriteria_id" id="kriteria_id" class="form-select" onchange="toggleCustomKriteria()">
                                 <option value="" disabled selected>Pilih Kriteria</option>
-                                <option value="C.1" {{ old('kriteria_tugas', $tugas->kriteria_tugas ?? '') == 'C.1' ? 'selected' : '' }}>Kriteria 1</option>
-                                <option value="C.2" {{ old('kriteria_tugas', $tugas->kriteria_tugas ?? '') == 'C.2' ? 'selected' : '' }}>Kriteria 2</option>
-                                <option value="C.3" {{ old('kriteria_tugas', $tugas->kriteria_tugas ?? '') == 'C.3' ? 'selected' : '' }}>Kriteria 3</option>
-                                <option value="lainnya">Lainnya</option>
+                                @foreach($allKriterias as $kriteria)
+                                    <option value="{{ $kriteria->id }}" {{ old('kriteria_id', $tugas->kriteria_id ?? '') == $kriteria->id ? 'selected' : '' }}> C.{{ $kriteria->id . " " . $kriteria->nama_kriteria }}</option>
+                                @endforeach
                             </select>
                             <input type="text" name="custom_kriteria" id="custom_kriteria" class="form-control mt-2 d-none"
                                 placeholder="Masukkan kriteria lainnya">
@@ -57,19 +56,4 @@
             </div>
         </div>
     </div>
-
-    <script>
-        function toggleCustomKriteria() {
-            const selectElement = document.getElementById('kriteria_tugas');
-            const customInput = document.getElementById('custom_kriteria');
-            if (selectElement.value === 'lainnya') {
-                customInput.classList.remove('d-none');
-                customInput.setAttribute('required', 'required');
-            } else {
-                customInput.classList.add('d-none');
-                customInput.removeAttribute('required');
-                customInput.value = '';
-            }
-        }
-    </script>
 @endsection

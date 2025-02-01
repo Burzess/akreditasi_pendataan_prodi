@@ -7,12 +7,19 @@ use App\Models\KataPengantar;
 
 class KataPengantarController extends Controller
 {
+    protected $periodeId;
+
+    public function __construct()
+    {
+        $this->periodeId = session()->get('periode_id');
+    }
+
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $kataPengantar = KataPengantar::where('periode_id', session()->get('periode_id'))->first();
+        $kataPengantar = KataPengantar::where('periode_id', $this->periodeId)->first();
         return view('pages.kata_pengantar', compact('kataPengantar'));
     }
 
@@ -23,7 +30,7 @@ class KataPengantarController extends Controller
     {
         $content = $request->input('content');
         $newKataPengantar = new KataPengantar();
-        $newKataPengantar->periode_id = session()->get('periode_id');
+        $newKataPengantar->periode_id = $this->periodeId;
         $newKataPengantar->content = $content;
         $newKataPengantar->save();
 

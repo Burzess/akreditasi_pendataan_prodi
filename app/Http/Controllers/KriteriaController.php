@@ -4,15 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Kriteria;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class KriteriaController extends Controller
 {
-    public function index()
-    {
-        $kriterias = Kriteria::all();
-        return view('components.nav_kriteria', compact('kriterias'));
-    }
-
     public function show($kriteria_id = null)
     {
         if (!$kriteria_id) {
@@ -24,11 +19,13 @@ class KriteriaController extends Controller
         if (!$kriteria) {
             return redirect()->route('kriteria.show', 1);
         }
+
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
     
-        $allKriterias = Kriteria::all();
-    
+
         return view('pages.kriteria.index', compact('kriteria', 'allKriterias'));
     }
-    
 
 }
