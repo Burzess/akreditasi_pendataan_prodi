@@ -37,11 +37,11 @@
                         <td style="text-align:center">
                             {{ $loop->iteration + ($jadwalKegiatan->currentPage() - 1) * $jadwalKegiatan->perPage() }}</td>
                         <td>{{ $jadwal->judul }}</td>
-                        <td>
+                        <td class="text-center">
                             <!-- Tombol untuk membuka modal -->
-                            <button type="button" class="btn btn-warning btn-sm btn-link" data-bs-toggle="modal"
+                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                 data-bs-target="#previewModal{{ $jadwal->id }}">
-                                Lihat File
+                                Lihat Jadwal
                             </button>
 
                             <!-- Modal -->
@@ -80,7 +80,7 @@
                                 </div>
                             </div>
                         </td>
-                        <td>
+                        <td class="text-center">
                             <!-- Tombol Edit -->
                             <a href="{{ route('jadwal_kegiatan.edit', $jadwal->id) }}" class="btn btn-warning btn-sm">
                                 Edit
