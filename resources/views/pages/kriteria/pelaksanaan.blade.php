@@ -16,6 +16,22 @@
         </ol>
     </nav>
     <hr>
+    {{-- Alert Success --}}
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
+    {{-- Alert Error --}}
+    @if (session('error'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
     @if ($pelaksanaan)
         <div class="container mt-4">
             {{-- IKU --}}
@@ -104,6 +120,7 @@
                                     <td>
                                         <a href="{{ asset('storage/' . $pelaksanaan->dokumen_SOP) }}" target="_blank"
                                             class="btn btn-primary btn-sm">Preview</a>
+                                        <a href="{{ route('pelaksanaan.edit', ['kriteria_id' => $pelaksanaan->kriteria_id, 'pelaksanaan' => $pelaksanaan->id, 'section' => 'sop']) }}" class="btn btn-warning">Edit Dokumen</a>
                                     </td>
                                 </tr>
                                 <tr>
@@ -111,6 +128,7 @@
                                     <td>
                                         <a href="{{ asset('storage/' . $pelaksanaan->laporan_pelaksanaan) }}"
                                             target="_blank" class="btn btn-primary btn-sm">Preview</a>
+                                        <a href="{{ route('pelaksanaan.edit', ['kriteria_id' => $pelaksanaan->kriteria_id, 'pelaksanaan' => $pelaksanaan->id, 'section' => 'laporan']) }}" class="btn btn-warning">Edit Dokumen</a>
                                     </td>
                                 </tr>
                             </tbody>

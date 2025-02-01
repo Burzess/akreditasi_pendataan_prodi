@@ -16,6 +16,13 @@
             </ol>
         </nav>
         <hr>
+        {{-- Alert Success --}}
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
         <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
             <a href="{{ route('jadwal_kegiatan.create') }}" class="btn btn-success">Tambah Jadwal</a>
@@ -37,11 +44,11 @@
                         <td style="text-align:center">
                             {{ $loop->iteration + ($jadwalKegiatan->currentPage() - 1) * $jadwalKegiatan->perPage() }}</td>
                         <td>{{ $jadwal->judul }}</td>
-                        <td>
+                        <td class="text-center">
                             <!-- Tombol untuk membuka modal -->
-                            <button type="button" class="btn btn-warning btn-sm btn-link" data-bs-toggle="modal"
+                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                 data-bs-target="#previewModal{{ $jadwal->id }}">
-                                Lihat File
+                                Lihat Jadwal
                             </button>
 
                             <!-- Modal -->
@@ -80,7 +87,7 @@
                                 </div>
                             </div>
                         </td>
-                        <td>
+                        <td class="text-center">
                             <!-- Tombol Edit -->
                             <a href="{{ route('jadwal_kegiatan.edit', $jadwal->id) }}" class="btn btn-warning btn-sm">
                                 Edit

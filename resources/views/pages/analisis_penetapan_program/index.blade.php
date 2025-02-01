@@ -12,6 +12,15 @@
         </ol>
     </nav>
     <hr>
+
+    @if (session('success'))
+        <div class="alert-container">
+            <div id="success-message" class="alert alert-success" role="alert">
+                {{ session('success') }}
+            </div>
+        </div>
+    @endif
+
     @if ($analisisPenetapanProgram)
         <div class="container mt-4">
             @if (session('success'))
@@ -53,5 +62,4 @@
             window.location.href = '{{ route('analisis_penetapan_program.create') }}';
         </script>
     @endif
-
 @endsection

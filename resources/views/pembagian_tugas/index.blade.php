@@ -14,6 +14,14 @@
         </ol>
     </nav>
     <hr>
+    
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
     <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
         <a href="{{ route('pembagian_tugas.create') }}" class="btn btn-success">Tambah Tugas</a>
         <input type="text" id="searchInput" class="form-control w-25" placeholder="Cari tugas..."

@@ -17,6 +17,13 @@
             <a href="{{ route('dashboard') }}" class="btn btn-secondary">Kembali</a>
         </div>
         <hr>
+        {{-- Alert Success --}}
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
         <!-- Form Identitas Pengusul -->
         <form method="POST" action="{{ $identitasPengusul ? route('identitas_pengusul.update', $identitasPengusul) : route('identitas_pengusul.store') }}">

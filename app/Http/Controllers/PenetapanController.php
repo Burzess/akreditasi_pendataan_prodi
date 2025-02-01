@@ -26,9 +26,10 @@ class PenetapanController extends Controller
     public function index(Request $request)
     {
         $kriteriaId = $request->kriteria_id;
-        $allKriterias =  Cache::remember('all_kriterias', 3600, function () {
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
             return Kriteria::all();
-        });;
+        });
+
         $penetapan = Penetapan::where('kriteria_id', $kriteriaId)
             ->where('periode_id', $this->periodeId)
             ->with(['iku', 'ikt'])
@@ -39,18 +40,18 @@ class PenetapanController extends Controller
 
     public function create($kriteria_id)
     {
-        $allKriterias =  Cache::remember('all_kriterias', 3600, function () {
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
             return Kriteria::all();
-        });;
+        });
         return view('pages.kriteria.form_penetapan', compact('kriteria_id', 'allKriterias'));
     }
 
     public function store(Request $request)
     {
         DB::beginTransaction();
-
         try {
             $request['kriteria_id'] = $request->kriteria_id;
+
             $validator = \Validator::make($request->all(), [
                 'RENTRA' => 'required|file|mimes:pdf,doc,docx|max:2048',
                 'RENOP' => 'required|file|mimes:pdf,doc,docx|max:2048',
@@ -62,33 +63,10 @@ class PenetapanController extends Controller
                 'keterangan_ikt' => 'required',
                 'target_ikt' => 'required',
                 'capaian_ikt' => 'required',
-            ], [
-                'RENTRA.required' => 'File RENTRA harus diisi',
-                'RENTRA.file' => 'File RENTRA harus berupa file',
-                'RENTRA.mimes' => 'File RENTRA harus berformat pdf, doc, atau docx',
-                'RENTRA.max' => 'File RENTRA tidak boleh lebih dari 2MB',
-                'RENOP.required' => 'File RENOP harus diisi',
-                'RENOP.file' => 'File RENOP harus berupa file',
-                'RENOP.mimes' => 'File RENOP harus berformat pdf, doc, atau docx',
-                'RENOP.max' => 'File RENOP tidak boleh lebih dari 2MB',
-                'SK.required' => 'File SK harus diisi',
-                'SK.file' => 'File SK harus berupa file',
-                'SK.mimes' => 'File SK harus berformat pdf, doc, atau docx',
-                'SK.max' => 'File SK tidak boleh lebih dari 2MB',
-                'standar_mutu.required' => 'File standar mutu harus diisi',
-                'standar_mutu.file' => 'File standar mutu harus berupa file',
-                'standar_mutu.mimes' => 'File standar mutu harus berformat pdf, doc, atau docx',
-                'standar_mutu.max' => 'File standar mutu tidak boleh lebih dari 2MB',
-                'keterangan_iku.required' => 'Keterangan IKU harus diisi',
-                'target_iku.required' => 'Target IKU harus diisi',
-                'capaian_iku.required' => 'Capaian IKU harus diisi',
-                'keterangan_ikt.required' => 'Keterangan IKT harus diisi',
-                'target_ikt.required' => 'Target IKT harus diisi',
-                'capaian_ikt.required' => 'Capaian IKT harus diisi',
             ]);
 
             if ($validator->fails()) {
-                return redirect()->back()->with('error', $validator->errors())->withInput();
+                return redirect()->back()->withErrors($validator)->withInput();
             }
 
             $iku = IKU::create([
@@ -105,54 +83,97 @@ class PenetapanController extends Controller
                 'capaian' => $request->capaian_ikt,
             ]);
 
-            $rentraPath = $this->simpanFile($request->file('RENTRA'), 'penetapan/RENTRA', 'RENTRA');
-            $renopPath = $this->simpanFile($request->file('RENOP'), 'penetapan/RENOP', 'RENOP');
-            $skPath = $this->simpanFile($request->file('SK'), 'penetapan/SK', 'SK');
-            $standarMutuPath = $this->simpanFile($request->file('standar_mutu'), 'penetapan/standar_mutu', 'standar_mutu');
-
             $penetapan = Penetapan::create([
                 'kriteria_id' => $request->kriteria_id,
                 'periode_id' => $this->periodeId,
                 'IKU_id' => $iku->id,
                 'IKT_id' => $ikt->id,
-                'RENTRA' => $rentraPath,
-                'RENOP' => $renopPath,
-                'SK' => $skPath,
-                'standar_mutu' => $standarMutuPath,
+                'RENTRA' => $this->simpanFile($request->file('RENTRA'), 'penetapan/RENTRA', 'RENTRA'),
+                'RENOP' => $this->simpanFile($request->file('RENOP'), 'penetapan/RENOP', 'RENOP'),
+                'SK' => $this->simpanFile($request->file('SK'), 'penetapan/SK', 'SK'),
+                'standar_mutu' => $this->simpanFile($request->file('standar_mutu'), 'penetapan/standar_mutu', 'standar_mutu'),
             ]);
 
             DB::commit();
         } catch (\Exception $e) {
             DB::rollback();
-            
-            Storage::disk('public')->delete([
-                $rentraPath ?? '',
-                $renopPath ?? '',
-                $skPath ?? '',
-                $standarMutuPath ?? ''
-            ]);
-
             return redirect()->back()->with('error', 'Gagal menyimpan data: ' . $e->getMessage());
         }
 
         return redirect()->route('penetapan.index', $request->kriteria_id)->with('success', 'Penetapan berhasil ditambahkan.');
     }
 
-    public function edit(Penetapan $penetapan)
+    public function edit($kriteria_id, Penetapan $penetapan)
     {
-        return view('pages.kriteria.form-penetapan', compact('penetapan'));
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
+    return view('pages.kriteria.edit_penetapan', compact('penetapan', 'kriteria_id', 'allKriterias'));
     }
+    
 
-    public function update(Request $request, Penetapan $penetapan)
+    public function update(Request $request, $kriteria_id, $penetapan_id)
     {
-        $request->validate([
-            'RENTRA' => 'required',
-            'RENOP' => 'required',
-            'SK' => 'required',
-            'standar_mutu' => 'required',
-        ]);
-
-        $penetapan->update($request->all());
-        return redirect()->route('penetapan.index')->with('success', 'Penetapan berhasil diperbarui.');
+        $section = $request->input('section', 'iku'); // Default ke IKU
+    
+        $rules = [];
+    
+        if ($section == 'iku') {
+            $rules = [
+                'keterangan_iku' => 'required|string',
+                'target_iku' => 'required|string',
+                'capaian_iku' => 'required|numeric|min:0|max:100',
+            ];
+        } elseif ($section == 'ikt') {
+            $rules = [
+                'keterangan_ikt' => 'required|string',
+                'target_ikt' => 'required|string',
+                'capaian_ikt' => 'required|numeric|min:0|max:100',
+            ];
+        } elseif ($section == 'dokumen') {
+            $rules = [
+                'RENTRA' => 'nullable|mimes:pdf,doc,docx|max:2048',
+                'RENOP' => 'nullable|mimes:pdf,doc,docx|max:2048',
+                'SK' => 'nullable|mimes:pdf,doc,docx|max:2048',
+                'standar_mutu' => 'nullable|mimes:pdf,doc,docx|max:2048',
+            ];
+        }
+    
+        $validatedData = $request->validate($rules);
+    
+        $penetapan = Penetapan::where('kriteria_id', $kriteria_id)->findOrFail($penetapan_id);
+    
+        if ($section == 'iku' && $penetapan->iku) {
+            $penetapan->iku->update([
+                'keterangan' => $validatedData['keterangan_iku'],
+                'target' => $validatedData['target_iku'],
+                'capaian' => $validatedData['capaian_iku'],
+            ]);
+        } elseif ($section == 'ikt' && $penetapan->ikt) {
+            $penetapan->ikt->update([
+                'keterangan' => $validatedData['keterangan_ikt'],
+                'target' => $validatedData['target_ikt'],
+                'capaian' => $validatedData['capaian_ikt'],
+            ]);
+        } elseif ($section == 'dokumen') {
+            if ($request->hasFile('RENTRA')) {
+                $penetapan->RENTRA = $request->file('RENTRA')->store('penetapan/RENTRA', 'public');
+            }
+            if ($request->hasFile('RENOP')) {
+                $penetapan->RENOP = $request->file('RENOP')->store('penetapan/RENOP', 'public');
+            }
+            if ($request->hasFile('SK')) {
+                $penetapan->SK = $request->file('SK')->store('penetapan/SK', 'public');
+            }
+            if ($request->hasFile('standar_mutu')) {
+                $penetapan->standar_mutu = $request->file('standar_mutu')->store('penetapan/standar_mutu', 'public');
+            }
+        }
+    
+        $penetapan->save();
+    
+        return redirect()->route('penetapan.index', $kriteria_id)->with('success', 'Penetapan berhasil diperbarui.');
     }
+    
+
 }
