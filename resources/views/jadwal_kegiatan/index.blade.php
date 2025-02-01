@@ -16,6 +16,13 @@
             </ol>
         </nav>
         <hr>
+        {{-- Alert Success --}}
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
         <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
             <a href="{{ route('jadwal_kegiatan.create') }}" class="btn btn-success">Tambah Jadwal</a>

@@ -22,26 +22,31 @@ class ProfilUnitController extends Controller
 
     public function store(Request $request)
     {
-        $profilUnit = new ProfilUnit($request->all());
-
-        $metadata = [];
-        foreach ($request->all() as $field => $value) {
-            if ($field !== '_token') {
-                $metadata[$field] = [
-                    'created_by' => auth()->user()->name,
-                    'created_at' => now()->toDateTimeString(),
-                    'updated_by' => auth()->user()->name,
-                    'updated_at' => now()->toDateTimeString()
-                ];
+        try {
+            $profilUnit = new ProfilUnit($request->all());
+    
+            $metadata = [];
+            foreach ($request->all() as $field => $value) {
+                if ($field !== '_token') {
+                    $metadata[$field] = [
+                        'created_by' => auth()->user()->name,
+                        'created_at' => now()->toDateTimeString(),
+                        'updated_by' => auth()->user()->name,
+                        'updated_at' => now()->toDateTimeString()
+                    ];
+                }
             }
+    
+            $profilUnit->periode_id = $this->periodeId;
+            $profilUnit->metadata = $metadata;
+            $profilUnit->save();
+    
+            return redirect()->back()->with('success', 'Data berhasil disimpan.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
         }
-
-        $profilUnit->periode_id = $this->periodeId;
-        $profilUnit->metadata = $metadata;
-        $profilUnit->save();
-
-        return redirect()->back()->with('success', 'Data berhasil disimpan.');
     }
+    
 
     public function update(Request $request, ProfilUnit $profilUnit)
     {
