@@ -33,7 +33,7 @@ class AnalisisPenetapanProgramController extends Controller
      */
     public function create()
     {
-        return view('pages.analisis_penetapan_program.create');
+        return view('pages.analisis_penetapan_program.form');
     }
 
     /**
@@ -62,7 +62,7 @@ class AnalisisPenetapanProgramController extends Controller
     public function edit($id)
     {
         $analisisPenetapanProgram = AnalisisPenetapanProgram::find($id);
-        return view('pages.analisis_penetapan_program.edit', compact('analisisPenetapanProgram'));
+        return view('pages.analisis_penetapan_program.form', compact('analisisPenetapanProgram'));
     }
 
     /**

@@ -23,13 +23,6 @@
 
     @if ($analisisPenetapanProgram)
         <div class="container mt-4">
-            @if (session('success'))
-                <div class="alert-container">
-                    <div class="alert alert-success" role="alert">
-                        {{ session('success') }}
-                    </div>
-                </div>
-            @endif
             <div class="col-md-12 mb-4">
                 <div class="card">
                     <div class="card-header bg-danger text-white">
@@ -49,6 +42,8 @@
                                     <td>
                                         <a href="{{ asset('storage/' . $analisisPenetapanProgram->dokumen_SWOT) }}" target="_blank"
                                             class="btn btn-primary btn-sm">Preview</a>
+                                        <a href="{{ route('analisis_penetapan_program.edit', $analisisPenetapanProgram->id) }}"
+                                            class="btn btn-warning btn-sm">Ubah Dokumen</a>
                                     </td>
                                 </tr>
                             </tbody>

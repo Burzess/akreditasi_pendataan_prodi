@@ -38,7 +38,7 @@
             $fields = [
                 'sejarah' => 'Sejarah Unit Pengelola Program Studi',
                 'visi_misi' => 'Visi, Misi, Tujuan, Strategi, dan Tata Nilai',
-                'organisasi' => 'Organisasi dan Tata Kerja',
+                'organisasi_tata_kerja' => 'Organisasi dan Tata Kerja',
                 'mahasiswa_lulusan' => 'Mahasiswa dan Lulusan',
                 'dosen_tenaga' => 'Dosen dan Tenaga Kependidikan',
                 'keuangan_sarana' => 'Keuangan dan Sarana',
@@ -48,8 +48,8 @@
         @endphp
 
         @foreach ($fields as $field => $label)
-            <div class="card mb-3">
-                <div class="card-header d-flex justify-content-between">
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between">
                     <p style="font-weight: bold">{{ $label }}</p>
                     <div>
                         @if ($profilUnit && isset($profilUnit->metadata[$field]))

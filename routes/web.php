@@ -139,7 +139,9 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/analisis_penetapan_program', [AnalisisPenetapanProgramController::class, 'index'])->name('analisis_penetapan_program.index');
         Route::get('/analisis_penetapan_program/create', [AnalisisPenetapanProgramController::class, 'create'])->name('analisis_penetapan_program.create');
+        Route::get('/analisis_penetapan_program/{id}/edit', [AnalisisPenetapanProgramController::class, 'edit'])->name('analisis_penetapan_program.edit');
         Route::post('/analisis_penetapan_program', [AnalisisPenetapanProgramController::class, 'store'])->name('analisis_penetapan_program.store');
+        Route::put('/analisis_penetapan_program/{id}', [AnalisisPenetapanProgramController::class, 'update'])->name('analisis_penetapan_program.update');
 
         // Kriteria routes
         Route::prefix('kriteria')->group(function () {

@@ -126,7 +126,7 @@
                                     <td>
                                         <a href="{{ asset('storage/' . $peningkatan->RENOP) }}" target="_blank"
                                             class="btn btn-primary btn-sm">Preview</a>
-                                        <a href="{{ route('peningkatan.edit', ['kriteria_id' => $peningkatan->kriteria_id, 'peningkatan' => $peningkatan->id, 'section' => 'dokumen_AMI']) }}" class="btn btn-warning">Edit Dokumen</a>
+                                        <a href="{{ route('peningkatan.edit', ['kriteria_id' => $peningkatan->kriteria_id, 'peningkatan' => $peningkatan->id, 'section' => 'RENOP']) }}" class="btn btn-warning">Edit Dokumen</a>
                                     </td>
                                 </tr>
                             </tbody>
