@@ -47,8 +47,6 @@ class PeningkatanController extends Controller
         $penetapan = Penetapan::where('kriteria_id', $kriteria_id)
             ->where('periode_id', $this->periodeId)
             ->with(['iku', 'ikt'])
-
-
             ->first();
 
         return view('pages.kriteria.form_peningkatan', compact('penetapan', 'kriteria_id', 'allKriterias'));

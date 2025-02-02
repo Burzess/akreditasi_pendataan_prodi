@@ -1,7 +1,7 @@
 <div class="sidebar col-md-2 text-light vh-100">
     <div class="mt-3 text-center">
         <img src="{{ asset('Asset/Img/user1.png') }}" alt="User" class="rounded-circle" width="100">
-        <h5 class="mt-2">Hi {{ $username ?? 'Guest' }}!</h5>
+        <h5 class="mt-2">Hi {{ Auth::user()->name ?? 'Guest' }}!</h5>
     </div>
     <hr class="bg-light">
     <ul class="nav flex-column">

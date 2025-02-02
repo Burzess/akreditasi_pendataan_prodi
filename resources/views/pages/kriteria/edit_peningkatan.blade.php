@@ -60,17 +60,17 @@
                 </div>
             @endif
 
-            @if ($section == 'dokumen_survey')
+            @if ($section == 'RENOP')
                 <div class="card">
                     <div class="card-header bg-danger text-white">
                         <h2>Upload Laporan Survei</h2>
                     </div>
                     <div class="card-body">
                         <label class="form-label fw-bold mt-2">Laporan Survei</label>
-                        <input type="file" class="form-control" name="dokumen_survey">
-                        @if ($peningkatan->dokumen_survey)
+                        <input type="file" class="form-control" name="RENOP">
+                        @if ($peningkatan->RENOP)
                             <p class="mt-2">Laporan Saat Ini: 
-                                <a href="{{ asset('storage/' . $peningkatan->dokumen_survey) }}" target="_blank">Lihat Laporan</a>
+                                <a href="{{ asset('storage/' . $peningkatan->RENOP) }}" target="_blank">Lihat Laporan</a>
                             </p>
                         @endif
                     </div>

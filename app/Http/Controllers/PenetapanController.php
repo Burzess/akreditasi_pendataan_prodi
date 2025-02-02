@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 
 class PenetapanController extends Controller
 {
@@ -52,7 +53,24 @@ class PenetapanController extends Controller
         try {
             $request['kriteria_id'] = $request->kriteria_id;
 
-            $validator = \Validator::make($request->all(), [
+            $messages = [
+                'RENTRA.max' => 'Ukuran file RENTRA tidak boleh lebih dari 2MB.',
+                'RENOP.max' => 'Ukuran file RENOP tidak boleh lebih dari 2MB.',
+                'SK.max' => 'Ukuran file SK tidak boleh lebih dari 2MB.',
+                'standar_mutu.max' => 'Ukuran file standar mutu tidak boleh lebih dari 2MB.',
+                'RENTRA.required' => 'File RENTRA wajib diunggah.',
+                'RENOP.required' => 'File RENOP wajib diunggah.',
+                'SK.required' => 'File SK wajib diunggah.',
+                'standar_mutu.required' => 'File standar mutu wajib diunggah.',
+                'keterangan_iku.required' => 'Keterangan harus diisi.',
+                'target_iku.required' => 'Target harus diisi.',
+                'capaian_iku.required' => 'Capaian harus diisi.',
+                'keterangan_ikt.required' => 'Keterangan harus diisi.',
+                'target_ikt.required' => 'Target harus diisi.',
+                'capaian_ikt.required' => 'Capaian harus diisi.',
+            ];
+
+            $request->validate( [
                 'RENTRA' => 'required|file|mimes:pdf,doc,docx|max:2048',
                 'RENOP' => 'required|file|mimes:pdf,doc,docx|max:2048',
                 'SK' => 'required|file|mimes:pdf,doc,docx|max:2048',
@@ -63,11 +81,7 @@ class PenetapanController extends Controller
                 'keterangan_ikt' => 'required',
                 'target_ikt' => 'required',
                 'capaian_ikt' => 'required',
-            ]);
-
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
+            ], $messages);
 
             $iku = IKU::create([
                 'periode_id' => $this->periodeId,
@@ -95,12 +109,12 @@ class PenetapanController extends Controller
             ]);
 
             DB::commit();
+            return redirect()->route('penetapan.index', $request->kriteria_id)->with('success', 'Penetapan berhasil ditambahkan.');
         } catch (\Exception $e) {
             DB::rollback();
-            return redirect()->back()->with('error', 'Gagal menyimpan data: ' . $e->getMessage());
+            \Log::error($e->getMessage());
+            return redirect()->back()->withErrors(['error' => 'Gagal menyimpan data: ' . $e->getMessage()]);
         }
-
-        return redirect()->route('penetapan.index', $request->kriteria_id)->with('success', 'Penetapan berhasil ditambahkan.');
     }
 
     public function edit($kriteria_id, Penetapan $penetapan)
