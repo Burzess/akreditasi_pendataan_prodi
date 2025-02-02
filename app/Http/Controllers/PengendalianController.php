@@ -81,4 +81,38 @@ class PengendalianController extends Controller
             return redirect()->route('pengendalian.create', ['kriteria_id' => $request->kriteria_id])->with('error', 'Gagal menyimpan pengendalian.');
         }
     }
+
+    public function edit($kriteria_id, Pengendalian $pengendalian)
+    {
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
+        return view('pages.kriteria.edit_pengendalian', compact('pengendalian', 'kriteria_id', 'allKriterias'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        try {
+            $request->validate([
+                'rapat_tinjauan' => 'nullable|file|mimes:pdf,doc,docx',
+            ]);
+
+            $pengendalian = Pengendalian::findOrFail($id);
+            if ($request->hasFile('rapat_tinjauan')) {
+                if ($pengendalian->laporan_rapat_tinjau_manajemen && \Storage::disk('public')->exists($pengendalian->laporan_rapat_tinjau_manajemen)) {
+                    \Storage::disk('public')->delete($pengendalian->laporan_rapat_tinjau_manajemen);
+                }
+                \Log::info($request);
+                $pengendalian->laporan_rapat_tinjau_manajemen = $this->simpanFile($request->file('rapat_tinjauan'), 'rapat_tinjauan', 'laporan_tinjauan');
+            }
+
+            $pengendalian->updated_by = auth()->id();
+            $pengendalian->save();
+
+            return redirect()->route('pengendalian.index', ['kriteria_id' => $pengendalian->kriteria_id])->with('success', 'Data pengendalian berhasil diperbarui.');
+        } catch (\Exception $e) {
+            return redirect()->route('pengendalian.index', ['kriteria_id' => $pengendalian->kriteria_id])->with('error', 'Gagal memperbarui pengendalian.');
+        }
+    }
+
 }

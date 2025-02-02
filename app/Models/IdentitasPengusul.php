@@ -23,6 +23,7 @@ class IdentitasPengusul extends Model
         'pejabat_penandatangan',
         'nomor_SK_pembukaan_PS',
         'tanggal_SK_pembukaan_PS',
+        'pejabat_penandatangan_PS',
         'tahun_pertama_kali_menerima_mahasiswa',
         'peringkat_terbaru',
         'akreditasi_PS',

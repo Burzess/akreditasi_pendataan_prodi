@@ -20,18 +20,28 @@ trait FileStorageTrait
     private function simpanFile($file, $folder, $prefix)
     {
         try {
-            if (!Storage::disk('public')->exists($folder)) {
-                Storage::disk('public')->makeDirectory($folder);
+            $disk = Storage::disk('public');
+        
+            if (!$disk->exists($folder)) {
+                $disk->makeDirectory($folder);
             }
-
-            $filename = $prefix . '_' . session()->get('periode') . '_' . rand();
-
-            if ($file->extension() !== 'pdf') {
-                $filename .= '.' . $file->extension();
+    
+            $extension = $file->extension();
+            $allowedExtensions = ['pdf', 'doc', 'docx'];
+    
+            if (!in_array($extension, $allowedExtensions)) {
+                throw new \Exception("Format file tidak didukung.");
             }
-
-            $path = $file->storeAs($folder, $filename, 'public');
-            return $path;
+    
+            $filename = sprintf(
+                "%s_%s_%s.%s",
+                $prefix,
+                session()->get('periode'),
+                rand(),
+                $extension
+            );
+    
+            return $file->storeAs($folder, $filename, 'public');
         } catch (\Exception $e) {
             throw $e;
         }

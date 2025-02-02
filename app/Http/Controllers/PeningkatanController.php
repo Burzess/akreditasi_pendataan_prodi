@@ -83,4 +83,50 @@ class PeningkatanController extends Controller
             return redirect()->route('peningkatan.create', ['kriteria_id' => $request->kriteria_id])->with('error', 'Gagal menyimpan peningkatan.');
         }
     }
+
+    public function edit($kriteria_id, Peningkatan $peningkatan)
+    {
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
+        return view('pages.kriteria.edit_peningkatan', compact('peningkatan', 'kriteria_id', 'allKriterias'));
+    }
+
+    public function update(Request $request, $kriteria_id, $peningkatan_id)
+    {
+        try {
+            $request->validate([
+                'laporan_rapat_tindak_lanjut' => 'nullable|file|mimes:pdf,doc,docx',
+                'RENOP' => 'nullable|file|mimes:pdf,doc,docx',
+            ]);
+
+            $peningkatan = Peningkatan::findOrFail($peningkatan_id);
+
+            if ($request->hasFile('laporan_rapat_tindak_lanjut')) {
+                if ($peningkatan->laporan_rapat_tindak_lanjut && \Storage::disk('public')->exists($peningkatan->laporan_rapat_tindak_lanjut)) {
+                    \Storage::disk('public')->delete($peningkatan->laporan_rapat_tindak_lanjut);
+                }
+
+                $peningkatan->laporan_rapat_tindak_lanjut = $this->simpanFile($request->file('laporan_rapat_tindak_lanjut'), 'laporan_rapat_tindak_lanjut', 'laporan_rapat_tindak_lanjut');
+            }
+
+            if ($request->hasFile('RENOP')) {
+                if ($peningkatan->RENOP && \Storage::disk('public')->exists($peningkatan->RENOP)) {
+                    \Storage::disk('public')->delete($peningkatan->RENOP);
+                }
+
+                $peningkatan->RENOP = $this->simpanFile($request->file('RENOP'), 'RENOP', 'RENOP');
+            }
+
+            $peningkatan->updated_by = auth()->id();
+            $peningkatan->save();
+
+            return redirect()->route('peningkatan.index', ['kriteria_id' => $kriteria_id])
+                ->with('success', 'Data peningkatan berhasil diperbarui.');
+        } catch (\Exception $e) {
+            return redirect()->route('peningkatan.edit', ['kriteria_id' => $kriteria_id, 'peningkatan' => $peningkatan_id])
+                ->with('error', 'Gagal memperbarui peningkatan.');
+        }
+    }
+
 }

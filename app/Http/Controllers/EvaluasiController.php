@@ -8,6 +8,7 @@ use App\Models\Penetapan;
 use App\Traits\FileStorageTrait;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 class EvaluasiController extends Controller
 {
@@ -83,4 +84,48 @@ class EvaluasiController extends Controller
             return redirect()->route('evaluasi.create', ['kriteria_id' => $request->kriteria_id])->with('error', 'Gagal menyimpan evaluasi.');
         }
     }
+
+    public function edit($kriteria_id, Evaluasi $evaluasi)
+    {
+        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
+            return Kriteria::all();
+        });
+        return view('pages.kriteria.edit_evaluasi', compact('evaluasi', 'kriteria_id', 'allKriterias'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        try {
+            $request->validate([
+                'dokumen_AMI' => 'nullable|file|mimes:pdf,doc,docx',
+                'dokumen_survey' => 'nullable|file|mimes:pdf,doc,docx',
+            ]);
+
+            $evaluasi = Evaluasi::findOrFail($id);
+
+            if ($request->hasFile('dokumen_AMI')) {
+                if ($evaluasi->dokumen_AMI && Storage::disk('public')->exists($evaluasi->dokumen_AMI)) {
+                    Storage::disk('public')->delete($evaluasi->dokumen_AMI);
+                }
+
+                $evaluasi->dokumen_AMI = $this->simpanFile($request->file('dokumen_AMI'), 'dokumen_ami', 'ami');
+            }
+
+            if ($request->hasFile('dokumen_survey')) {
+                if ($evaluasi->dokumen_survey && Storage::disk('public')->exists($evaluasi->dokumen_survey)) {
+                    Storage::disk('public')->delete($evaluasi->dokumen_survey);
+                }
+
+                $evaluasi->dokumen_survey = $this->simpanFile($request->file('dokumen_survey'), 'dokumen_survey', 'survey');
+            }
+
+            $evaluasi->updated_by = auth()->id();
+            $evaluasi->save();
+
+            return redirect()->route('evaluasi.index', ['kriteria_id' => $evaluasi->kriteria_id])->with('success', 'Evaluasi berhasil diperbarui.');
+        } catch (\Exception $e) {
+            return redirect()->route('evaluasi.index', ['kriteria_id' => $evaluasi->kriteria_id])->with('error', 'Gagal memperbarui evaluasi.');
+        }
+    }
+
 }

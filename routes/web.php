@@ -59,8 +59,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/identitas_tim_penyusun', [IdentitasTimPenyusunController::class, 'index'])->name('identitas_tim_penyusun.index');
         Route::get('/identitas_tim_penyusun/create', [IdentitasTimPenyusunController::class, 'create'])->name('identitas_tim_penyusun.create');
         Route::post('/identitas_tim_penyusun', [IdentitasTimPenyusunController::class, 'store'])->name('identitas_tim_penyusun.store');
-        Route::post('/identitas_tim_penyusun/edit/{id}', [IdentitasTimPenyusunController::class, 'edit'])->name('identitas_tim_penyusun.edit');
-        Route::put('/identitas_tim_penyusun', [IdentitasTimPenyusunController::class, 'update'])->name('identitas_tim_penyusun.update');
+        Route::get('/identitas_tim_penyusun/edit/{id}', [IdentitasTimPenyusunController::class, 'edit'])->name('identitas_tim_penyusun.edit');
+        Route::put('/identitas_tim_penyusun/{id}', [IdentitasTimPenyusunController::class, 'update'])->name('identitas_tim_penyusun.update');
         Route::delete('/identitas_tim_penyusun/{id}', [IdentitasTimPenyusunController::class, 'destroy'])->name('identitas_tim_penyusun.destroy');
 
         // ROUTE PENETAPAN TIM PENYUSUN
@@ -161,7 +161,7 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{kriteria_id}/pelaksanaan/{pelaksanaan}', [PelaksanaanController::class, 'update'])->name('pelaksanaan.update');
             Route::delete('/{kriteria_id}/pelaksanaan/{pelaksanaan}', [PelaksanaanController::class, 'destroy'])->name('pelaksanaan.destroy');
 
-            // Evaluasi route
+           // Evaluasi routes
             Route::get('/{kriteria_id}/evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi.index');
             Route::get('/{kriteria_id}/evaluasi/create', [EvaluasiController::class, 'create'])->name('evaluasi.create');
             Route::post('/{kriteria_id}/evaluasi', [EvaluasiController::class, 'store'])->name('evaluasi.store');
@@ -169,19 +169,20 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{kriteria_id}/evaluasi/{evaluasi}', [EvaluasiController::class, 'update'])->name('evaluasi.update');
             Route::delete('/{kriteria_id}/evaluasi/{evaluasi}', [EvaluasiController::class, 'destroy'])->name('evaluasi.destroy');
 
-            // Pengendalian route
-            Route::resource('/{kriteria_id}/pengendalian', PengendalianController::class)->names([
-                'index' => 'pengendalian.index',
-                'create' => 'pengendalian.create',
-                'store' => 'pengendalian.store',
-            ]);
+            // Pengendalian routes
+            Route::get('/{kriteria_id}/pengendalian', [PengendalianController::class, 'index'])->name('pengendalian.index');
+            Route::get('/{kriteria_id}/pengendalian/create', [PengendalianController::class, 'create'])->name('pengendalian.create');
+            Route::post('/{kriteria_id}/pengendalian', [PengendalianController::class, 'store'])->name('pengendalian.store');
+            Route::get('/{kriteria_id}/pengendalian/{pengendalian}/edit', [PengendalianController::class, 'edit'])->name('pengendalian.edit');
+            Route::put('/{kriteria_id}/pengendalian/{pengendalian}', [PengendalianController::class, 'update'])->name('pengendalian.update');
 
             // Peningkatan routes
-            Route::resource('/{kriteria_id}/peningkatan', PeningkatanController::class)->names([
-                'index' => 'peningkatan.index',
-                'create' => 'peningkatan.create',
-                'store' => 'peningkatan.store',
-            ]);
+            Route::get('/{kriteria_id}/peningkatan', [PeningkatanController::class, 'index'])->name('peningkatan.index');
+            Route::get('/{kriteria_id}/peningkatan/create', [PeningkatanController::class, 'create'])->name('peningkatan.create');
+            Route::post('/{kriteria_id}/peningkatan', [PeningkatanController::class, 'store'])->name('peningkatan.store');
+            Route::get('/{kriteria_id}/peningkatan/{peningkatan}/edit', [PeningkatanController::class, 'edit'])->name('peningkatan.edit');
+            Route::put('/{kriteria_id}/peningkatan/{peningkatan}', [PeningkatanController::class, 'update'])->name('peningkatan.update');
+
         });
     });
 });

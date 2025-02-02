@@ -114,10 +114,11 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Laporan Rapat Tinjauan Manajemen</td>
+                                    <td>Laporan Rapat Tindak Lanjut</td>
                                     <td>
                                         <a href="{{ asset('storage/' . $peningkatan->laporan_rapat_tindak_lanjut) }}" target="_blank"
                                             class="btn btn-primary btn-sm">Preview</a>
+                                        <a href="{{ route('peningkatan.edit', ['kriteria_id' => $peningkatan->kriteria_id, 'peningkatan' => $peningkatan->id, 'section' => 'laporan rapat tindak lanjut']) }}" class="btn btn-warning">Edit Dokumen</a>
                                     </td>
                                 </tr>
                                 <tr>
@@ -125,6 +126,7 @@
                                     <td>
                                         <a href="{{ asset('storage/' . $peningkatan->RENOP) }}" target="_blank"
                                             class="btn btn-primary btn-sm">Preview</a>
+                                        <a href="{{ route('peningkatan.edit', ['kriteria_id' => $peningkatan->kriteria_id, 'peningkatan' => $peningkatan->id, 'section' => 'dokumen_AMI']) }}" class="btn btn-warning">Edit Dokumen</a>
                                     </td>
                                 </tr>
                             </tbody>

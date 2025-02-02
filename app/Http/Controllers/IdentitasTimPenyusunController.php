@@ -20,7 +20,6 @@ class IdentitasTimPenyusunController extends Controller
     public function index()
     {
         $identitasTimPenyusuns = IdentitasTimPenyusun::where('periode_id', $this->periodeId)->paginate(10);
-        // \Log::info($identitasTimPenyusuns);
         return view('identitas_tim_penyusun.index', compact('identitasTimPenyusuns'));
     }
 
@@ -29,7 +28,7 @@ class IdentitasTimPenyusunController extends Controller
      */
     public function create()
     {
-        return view('identitas_tim_penyusun.create');
+        return view('identitas_tim_penyusun.form');
     }
 
     /**
@@ -70,24 +69,46 @@ class IdentitasTimPenyusunController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
+        $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
+        return view('identitas_tim_penyusun.form', compact('identitasTimPenyusun'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $validatedData = $request->validate([
+            'nama' => 'required|string|max:255',
+            'NIP' => 'required|string|max:255',
+            'jabatan' => 'required|string|max:255',
+        ], [
+            'nama.required' => 'Nama harus diisi.',
+            'nama.max' => 'Nama tidak boleh lebih dari 255 karakter.',
+            'NIP.required' => 'NIP harus diisi.',
+            'NIP.max' => 'NIP tidak boleh lebih dari 255 karakter.',
+            'jabatan.required' => 'Jabatan harus diisi.',
+            'jabatan.max' => 'Jabatan tidak boleh lebih dari 255 karakter.',
+        ]);
+
+        \Log::info($request);
+
+        $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
+        $identitasTimPenyusun->update($validatedData);
+
+        return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil diperbarui.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
+        $identitasTimPenyusun->delete();
+
+        return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil dihapus.');
     }
 }

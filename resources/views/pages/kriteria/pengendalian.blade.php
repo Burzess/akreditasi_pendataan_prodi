@@ -118,6 +118,7 @@
                                     <td>
                                         <a href="{{ asset('storage/' . $pengendalian->laporan_rapat_tinjau_manajemen) }}" target="_blank"
                                             class="btn btn-primary btn-sm">Preview</a>
+                                        <a href="{{ route('pengendalian.edit', ['kriteria_id' => $pengendalian->kriteria_id, 'pengendalian' => $pengendalian->id, 'section' => 'laporan rapat tinjau manajemen']) }}" class="btn btn-warning">Edit Dokumen</a>
                                     </td>
                                 </tr>
                             </tbody>

@@ -115,9 +115,9 @@ class PenetapanController extends Controller
     public function update(Request $request, $kriteria_id, $penetapan_id)
     {
         $section = $request->input('section', 'iku'); // Default ke IKU
-    
+
         $rules = [];
-    
+
         if ($section == 'iku') {
             $rules = [
                 'keterangan_iku' => 'required|string',
@@ -138,11 +138,11 @@ class PenetapanController extends Controller
                 'standar_mutu' => 'nullable|mimes:pdf,doc,docx|max:2048',
             ];
         }
-    
+
         $validatedData = $request->validate($rules);
-    
+
         $penetapan = Penetapan::where('kriteria_id', $kriteria_id)->findOrFail($penetapan_id);
-    
+
         if ($section == 'iku' && $penetapan->iku) {
             $penetapan->iku->update([
                 'keterangan' => $validatedData['keterangan_iku'],
@@ -156,24 +156,25 @@ class PenetapanController extends Controller
                 'capaian' => $validatedData['capaian_ikt'],
             ]);
         } elseif ($section == 'dokumen') {
-            if ($request->hasFile('RENTRA')) {
-                $penetapan->RENTRA = $request->file('RENTRA')->store('penetapan/RENTRA', 'public');
-            }
-            if ($request->hasFile('RENOP')) {
-                $penetapan->RENOP = $request->file('RENOP')->store('penetapan/RENOP', 'public');
-            }
-            if ($request->hasFile('SK')) {
-                $penetapan->SK = $request->file('SK')->store('penetapan/SK', 'public');
-            }
-            if ($request->hasFile('standar_mutu')) {
-                $penetapan->standar_mutu = $request->file('standar_mutu')->store('penetapan/standar_mutu', 'public');
+            $dokumenFields = ['RENTRA', 'RENOP', 'SK', 'standar_mutu'];
+
+            foreach ($dokumenFields as $field) {
+                if ($request->hasFile($field)) {
+                    if ($penetapan->$field && Storage::disk('public')->exists($penetapan->$field)) {
+                        Storage::disk('public')->delete($penetapan->$field);
+                    }
+
+                    $penetapan->$field = $this->simpanFile($request->file($field), "penetapan/{$field}", strtoupper($field));
+                }
             }
         }
-    
+
+        $penetapan->updated_by =auth()->id();
         $penetapan->save();
-    
+
         return redirect()->route('penetapan.index', $kriteria_id)->with('success', 'Penetapan berhasil diperbarui.');
     }
+
     
 
 }

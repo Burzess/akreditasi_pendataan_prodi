@@ -49,6 +49,7 @@ class IdentitasPengusulController extends Controller
             'pejabat_penandatangan' => 'required',
             'nomor_SK_pembukaan_PS' => 'required',
             'tanggal_SK_pembukaan_PS' => 'required',
+            'pejabat_penandatangan_PS' => 'required',
             'tahun_pertama_kali_menerima_mahasiswa' => 'required',
             'peringkat_terbaru' => 'required',
             'akreditasi_PS' => 'required',
@@ -98,10 +99,11 @@ class IdentitasPengusulController extends Controller
             'pejabat_penandatangan' => 'required',
             'nomor_SK_pembukaan_PS' => 'required',
             'tanggal_SK_pembukaan_PS' => 'required',
+            'pejabat_penandatangan_PS' => 'required',
             'tahun_pertama_kali_menerima_mahasiswa' => 'required',
             'peringkat_terbaru' => 'required',
             'akreditasi_PS' => 'required',
-            'nomor_SK_BAN-PT' => 'required',
+            'nomor_SK_BAN_PT' => 'required',
         ]);
 
         $identitasPengusul = IdentitasPengusul::findOrFail($id);

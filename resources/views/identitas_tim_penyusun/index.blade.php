@@ -35,7 +35,7 @@
                 <th>No</th>
                 <th>Nama</th>
                 <th>NIP</th>
-                <th>Kriteria</th>
+                <th>Jabatan</th>
                 <th>Aksi</th>
             </tr>
         </thead>

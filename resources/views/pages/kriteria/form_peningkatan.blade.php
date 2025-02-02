@@ -100,7 +100,7 @@
                     <form action="{{ route('peningkatan.store', $kriteria_id)}}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="mb-3">
-                            <label for="laporan_rapat_tindak_lanjut" class="form-label fw-bold">Laporan Rapat Tinjauan Manajemen</label>
+                            <label for="laporan_rapat_tindak_lanjut" class="form-label fw-bold">Laporan Rapat Tindak Lanjut</label>
                             <input type="file" class="form-control" id="laporan_rapat_tindak_lanjut" name="laporan_rapat_tindak_lanjut" accept=".pdf,.doc,.docx" required>
                             <small class="form-text text-danger">.pdf, .doc, .docx</small>
                         </div>

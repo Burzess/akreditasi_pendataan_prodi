@@ -27,6 +27,7 @@ return new class extends Migration
             $table->string('pejabat_penandatangan');
             $table->string('nomor_SK_pembukaan_PS');
             $table->string('tanggal_SK_pembukaan_PS');
+            $table->string('pejabat_penandatangan_PS');
             $table->string('tahun_pertama_kali_menerima_mahasiswa');
             $table->string('peringkat_terbaru');
             $table->string('akreditasi_PS');

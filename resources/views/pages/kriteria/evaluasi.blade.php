@@ -120,6 +120,7 @@
                                     <td>
                                         <a href="{{ asset('storage/' . $evaluasi->dokumen_AMI) }}" target="_blank"
                                             class="btn btn-primary btn-sm">Preview</a>
+                                        <a href="{{ route('evaluasi.edit', ['kriteria_id' => $evaluasi->kriteria_id, 'evaluasi' => $evaluasi->id, 'section' => 'dokumen_AMI']) }}" class="btn btn-warning">Edit Dokumen</a>
                                     </td>
                                 </tr>
                                 <tr>
@@ -127,6 +128,7 @@
                                     <td>
                                         <a href="{{ asset('storage/' . $evaluasi->dokumen_survey) }}" target="_blank"
                                             class="btn btn-primary btn-sm">Preview</a>
+                                        <a href="{{ route('evaluasi.edit', ['kriteria_id' => $evaluasi->kriteria_id, 'evaluasi' => $evaluasi->id, 'section' => 'dokumen_survey']) }}" class="btn btn-warning">Edit Dokumen</a>
                                     </td>
                                 </tr>
                             </tbody>

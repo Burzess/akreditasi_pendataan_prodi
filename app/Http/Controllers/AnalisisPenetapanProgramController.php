@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AnalisisPenetapanProgram;
 use App\Traits\FileStorageTrait;
 use Illuminate\Http\Request;
+use Storage;
 
 class AnalisisPenetapanProgramController extends Controller
 {
@@ -60,7 +61,8 @@ class AnalisisPenetapanProgramController extends Controller
      */
     public function edit($id)
     {
-        //
+        $analisisPenetapanProgram = AnalisisPenetapanProgram::find($id);
+        return view('pages.analisis_penetapan_program.edit', compact('analisisPenetapanProgram'));
     }
 
     /**
@@ -68,7 +70,23 @@ class AnalisisPenetapanProgramController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $analisisPenetapanProgram = AnalisisPenetapanProgram::find($id);
+        $request->validate([
+            'dokumen_SWOT' => 'nullable|mimes:pdf,doc,docx',
+        ], [
+            'dokumen_SWOT.mimes' => 'Dokumen SWOT harus berupa file pdf, doc, atau docx',
+        ]);
+
+        if ($request->hasFile('dokumen_SWOT')) {
+            if ($analisisPenetapanProgram->dokumen_SWOT) {
+                Storage::disk('public')->delete($analisisPenetapanProgram->dokumen_SWOT);
+            }
+            $analisisPenetapanProgram->update([
+                'dokumen_SWOT' =>$this->simpanFile($request->dokumen_SWOT, 'analisis_penetapan_program/SWOT', 'SWOT'),
+            ]);
+        }
+
+        return redirect()->route('analisis_penetapan_program.index')->with('success', 'Data berhasil di update');
     }
 
     /**
@@ -76,6 +94,12 @@ class AnalisisPenetapanProgramController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $analisisPenetapanProgram = AnalisisPenetapanProgram::find($id);
+        if ($analisisPenetapanProgram->dokumen_SWOT) {
+            Storage::disk('public')->delete($analisisPenetapanProgram->dokumen_SWOT);
+        }
+        $analisisPenetapanProgram->delete();
+
+        return redirect()->route('analisis_penetapan_program.index')->with('success', 'Data berhasil di hapus');
     }
 }
