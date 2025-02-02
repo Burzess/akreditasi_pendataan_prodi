@@ -57,7 +57,7 @@
                 </div>
                 <div class="card-body">
                     <table class="table table-bordered">
-                        <thead class="bg-dark text-white">
+                        <thead class="bg-dark text-white text-center">
                             <tr>
                                 <th>Semester</th>
                                 <th>Nama Mata Kuliah</th>
@@ -65,6 +65,7 @@
                                 <th>Praktikum</th>
                                 <th>SKS</th>
                                 <th>Keterangan</th>
+                                <th>Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="detailBody">
@@ -76,7 +77,7 @@
                                     <td class="text-center">{{ $mk->praktikum }}</td>
                                     <td class="text-center">{{ $mk->sks }}</td>
                                     <td>{{ $mk->keterangan }}</td>
-                                    <td>
+                                    <td class="text-center">
                                         <a href="{{ route('matakuliah.edit', ['id' => $mk->id]) }}"
                                             class="btn btn-warning btn-sm">Update</a>
                                     </td>

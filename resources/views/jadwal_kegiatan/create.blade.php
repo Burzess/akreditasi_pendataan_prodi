@@ -38,13 +38,7 @@
                 <input type="text" name="judul" id="judul" class="form-control"
                     placeholder="Masukkan judul jadwal kegiatan" required>
             </div>
-
-            <div class="mb-3">
-                <label for="periode" class="form-label" style="font-weight: bold">Periode/Tahun</label>
-                <input type="text" name="periode" id="periode" class="form-control"
-                    placeholder="Masukkan periode kegiatan" required>
-            </div>
-
+            
             <div class="mb-3">
                 <label for="file_jadwal" class="form-label" style="font-weight: bold">Upload File Jadwal</label>
                 <input type="file" name="file_jadwal" id="file_jadwal" class="form-control"

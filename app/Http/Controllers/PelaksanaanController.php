@@ -117,7 +117,7 @@ class PelaksanaanController extends Controller
                 Storage::disk('public')->delete($pelaksanaan->laporan);
             }
 
-            $pelaksanaan->laporan = $this->simpanFile($request->file('laporan'), 'laporan_pelaksanaan', 'LAPORAN');
+            $pelaksanaan->laporan_pelaksanaan = $this->simpanFile($request->file('laporan'), 'laporan_pelaksanaan', 'LAPORAN');
         }
 
         $pelaksanaan->save();

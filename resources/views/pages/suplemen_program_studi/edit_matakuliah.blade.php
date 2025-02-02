@@ -56,8 +56,9 @@
                             <label for="keterangan">Keterangan</label>
                             <input type="text" class="form-control" id="keterangan" name="keterangan" value="{{ $matakuliah->keterangan }}">
                         </div>
-                        <div class="d-flex justify-content-end">
+                        <div class="d-flex justify-content-end mt-3 gap-2">
                             <button type="submit" class="btn btn-primary">Update</button>
+                            <a href="{{ route('suplemen_program_studi.index') }}" class="btn btn-secondary">Batal</a>
                         </div>
                     </form>
                 </div>

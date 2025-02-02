@@ -45,8 +45,9 @@
                             @enderror
                         </div>
 
-                        <div class="d-flex justify-content-end">
+                        <div class="d-flex justify-content-end gap-2">
                             <button type="submit" class="btn btn-primary">Update</button>
+                            <a href="{{ route('suplemen_program_studi.index') }}" class="btn btn-secondary">Batal</a>
                         </div>
                     </form>
                 </div>

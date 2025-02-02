@@ -25,7 +25,6 @@ class JadwalKegiatan extends Model
     protected $fillable = [
         'periode_id',
         'judul',
-        'periode',
         'file_jadwal',
         'created_by', 
         'updated_by',

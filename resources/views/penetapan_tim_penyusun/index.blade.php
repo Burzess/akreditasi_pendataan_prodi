@@ -52,7 +52,7 @@
                     <td class="text-center">{{ $tim->createdBy?->name ?? 'Tidak diketahui' }}</td>
                     <td>{{ $tim->createdBy?->name ?? 'Tidak diketahui' }}</td>
                     <td class="text-center">
-                        <a href="{{ route('penetapan_tim_penyusun.edit', $tim->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{{ route('penetapan_tim_penyusun.edit', $tim->id) }}" class="btn btn-warning btn-sm mb-2"  style="width: 60px;">Edit</a>
 
                         <form action="{{ route('penetapan_tim_penyusun.destroy', $tim->id) }}" method="POST" class="d-inline">
                             @csrf
@@ -66,7 +66,7 @@
         </tbody>
     </table>
 
-    <!-- Menampilkan navigasi pagination -->
+    <!-- navigasi pagination -->
     <div class="d-flex justify-content-center">
         {{ $timPenyusuns->onEachSide(1)->links('pagination::bootstrap-4') }}
     </div>
@@ -85,7 +85,6 @@
                     contentHtml = '<iframe src="' + filePath + '" width="100%" height="500px"></iframe>';
                 } else if (fileExtension === 'docx' || fileExtension === 'doc') {
                     console.log(filePath)
-                    // contentHtml = '<embed src="' + filePath + '" width="100%" height="500px">';
                     contentHtml = '<iframe src="https://docs.google.com/gview?url=' + filePath +
                         '&embedded=true" width="100%" height="500px"></iframe>';
                 } else if (fileExtension === 'xlsx' || fileExtension === 'csv') {
@@ -104,7 +103,6 @@
             fetch(`/pencarian-tim?query=${query}`)
                 .then(response => response.text())
                 .then(data => {
-                    // Hanya update bagian body tabel
                     document.querySelector('#tasksTable tbody').innerHTML = data;
                 });
         }

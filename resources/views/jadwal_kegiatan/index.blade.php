@@ -4,8 +4,8 @@
 
 @section('content')
     @include('components.nav_pelaksanaan_penyusunan')
+    
     <!-- Breadcrumb -->
-
     <div class="container mt-3">
         <h1 class="mb-3" style="color: goldenrod;">Jadwal Kegiatan</h1>
         <nav aria-label="breadcrumb" class="mt-3">
@@ -45,7 +45,6 @@
                             {{ $loop->iteration + ($jadwalKegiatan->currentPage() - 1) * $jadwalKegiatan->perPage() }}</td>
                         <td>{{ $jadwal->judul }}</td>
                         <td class="text-center">
-                            <!-- Tombol untuk membuka modal -->
                             <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                 data-bs-target="#previewModal{{ $jadwal->id }}">
                                 Lihat Jadwal
@@ -64,17 +63,13 @@
                                                 aria-label="Close"></button>
                                         </div>
                                         <div class="modal-body">
-                                            <!-- Tampilkan file -->
                                             @if (Str::endsWith($jadwal->file_jadwal, ['.pdf']))
-                                                <!-- Preview PDF -->
                                                 <iframe src="{{ asset('storage/' . $jadwal->file_jadwal) }}" frameborder="0"
                                                     style="width: 100%; height: 500px;"></iframe>
                                             @elseif (Str::endsWith($jadwal->file_jadwal, ['.jpg', '.jpeg', '.png', '.gif']))
-                                                <!-- Preview Gambar -->
                                                 <img src="{{ asset('storage/' . $jadwal->file_jadwal) }}" alt="Preview"
                                                     style="width: 100%; max-height: 500px; object-fit: contain;">
                                             @else
-                                                <!-- File lainnya -->
                                                 <p>Pratinjau tidak tersedia untuk file ini. <a
                                                         href="{{ asset('storage/' . $jadwal->file_jadwal) }}" target="_blank">Download
                                                         File</a></p>
@@ -88,12 +83,10 @@
                             </div>
                         </td>
                         <td class="text-center">
-                            <!-- Tombol Edit -->
                             <a href="{{ route('jadwal_kegiatan.edit', $jadwal->id) }}" class="btn btn-warning btn-sm">
                                 Edit
                             </a>
 
-                            <!-- Tombol Hapus -->
                             <form action="{{ route('jadwal_kegiatan.destroy', $jadwal->id) }}" method="POST" class="d-inline">
                                 @csrf
                                 @method('DELETE')
