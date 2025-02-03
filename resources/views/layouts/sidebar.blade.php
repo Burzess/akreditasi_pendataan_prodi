@@ -10,16 +10,6 @@
                 <i class="fas fa-home"></i> Dashboard
             </a>
         </li>
-        {{-- <li class="nav-item">
-            <a class="nav-link" href="{{ route('identitas_pengusul.index') }}">
-                <i class="fa fa-user"></i> Identitas Pengusul
-            </a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="{{ route('identitas_tim_penyusun.index') }}">
-                <i class="fa fa-users"></i> Identitas Tim Penyusun LED
-            </a>
-        </li> --}}
         <li class="nav-item dropdown my-2">
             <a href="#" class="nav-link text-light dropdown-toggle" id="strukturDropdown" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fas fa-box"></i> Struktur Laporan

@@ -26,8 +26,8 @@
         </div>
     @endif
 
-    <div class="row">
-        <div class="col-md-3" style="margin-left:10px;">
+    <div class="row" style="padding-left: 10px;">
+        <div class="col-md-3">
             <div class="form-group">
                 <label for="periode" class="form-label" style="font-weight: bold;">Pilih Periode</label>
                 <select name="periode" id="periode" class="form-control" onchange="toggleInput()" class="bg-success">
@@ -44,11 +44,13 @@
             </div>
         </div>
         <!-- Card 1 -->
-        <div class="col-md-3" style="margin-left:455px;">
-            <div class="card text-white bg-primary mb-3">
-                <div class="card-body">
-                    <h4 class="card-title">Total Pengguna</h4>
-                    <p class="card-text">Pengguna Terdaftar {{ $totalPengguna }}</p>
+        <div class="d-flex justify-content-end">
+            <div class="col-md-3">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-body">
+                        <h4 class="card-title">Total Pengguna</h4>
+                        <p class="card-text">Pengguna Terdaftar {{ $totalPengguna }}</p>
+                    </div>
                 </div>
             </div>
         </div>

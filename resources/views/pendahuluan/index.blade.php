@@ -33,7 +33,6 @@
             </div>
         @endif
 
-
         <div class="card mb-3">
             @if ($pendahuluan)
                 <div class="card-header d-flex justify-content-between">
