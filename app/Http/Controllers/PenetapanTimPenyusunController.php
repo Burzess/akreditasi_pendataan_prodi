@@ -23,9 +23,6 @@ class PenetapanTimPenyusunController extends Controller
      */
     public function index()
     {
-        $timPenyusuns = PenetapanTimPenyusun::where('periode_id', $this->periodeId)
-            ->with('kriteria', 'createdBy', 'updatedBy')
-            ->paginate(5);
         return view('penetapan_tim_penyusun.index', compact('timPenyusuns'));
     }
 

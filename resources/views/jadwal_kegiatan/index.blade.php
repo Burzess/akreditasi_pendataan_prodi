@@ -16,7 +16,7 @@
             </ol>
         </nav>
         <hr>
-        {{-- Alert Success --}}
+
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 {{ session('success') }}
@@ -57,10 +57,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-
-        <div class="d-flex justify-content-center">
-            {{ $jadwalKegiatan->onEachSide(1)->links('pagination::bootstrap-4') }}
         </div>
     </div>
 @endsection

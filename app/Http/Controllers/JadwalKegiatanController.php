@@ -21,8 +21,7 @@ class JadwalKegiatanController extends Controller
 
     public function index()
     {
-        $jadwalKegiatan = JadwalKegiatan::where('periode_id', $this->periodeId)->paginate(10);
-        return view('jadwal_kegiatan.index', compact('jadwalKegiatan'));
+        return view('jadwal_kegiatan.index');
     }
 
     public function create()

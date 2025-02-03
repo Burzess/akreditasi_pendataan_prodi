@@ -5,66 +5,61 @@
 @section('content')
     @include('components.nav_pelaksanaan_penyusunan')
 
-    <h1 class="mb-3 mt-2">Daftar Tim Penyusun</h1>
-    <nav aria-label="breadcrumb" class="mt-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Kerangka</a></li>
-            <li class="breadcrumb-item"><a href="#">Pelaksanaan Penyusunan</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Daftar Tim Penyusun</li>
-        </ol>
-    </nav>
-    <hr>
+    <!-- Breadcrumb -->
+    <div class="container mt-3">
+        <h1 class="mb-3" style="color: goldenrod;">Daftar Tim Penyusun</h1>
+        <nav aria-label="breadcrumb" class="mt-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Kerangka</a></li>
+                <li class="breadcrumb-item"><a href="#">Pelaksanaan Penyusunan</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Daftar Tim Penyusun</li>
+            </ol>
+        </nav>
+        <hr>
 
-    @if (session('success'))
-        <div class="alert alert-success" role="alert">
-            {{ session('success') }}
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
+            <a href="{{ route('penetapan_tim_penyusun.create') }}" class="btn btn-success">Tambah Data</a>
         </div>
-    @endif
 
-    <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
-        <a href="{{ route('penetapan_tim_penyusun.create') }}" class="btn btn-success mb-3">Tambah Data</a>
-    </div>
+        <table class="table table-bordered" id="tasksTable">
+            <thead style="background-color: #0d6efd; color: white; text-align: center;">
+                <tr style="align-content :center">
+                    <th style="width: 7%">No</th>
+                    <th style="width: 25%;">Nama PIC</th>
+                    <th style="width: 20%;">Kriteria</th>
+                    <th>Surat Tugas</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+        </table>
 
-    <table class="table table-bordered" id="tasksTable">
-        <thead class="text-center">
-            <tr>
-                <th>No</th>
-                <th style="width: 25%;">Nama PIC</th>
-                <th style="width: 20%;">Kriteria</th>
-                <th>Surat Tugas</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-
-    <!-- Modal Preview File -->
-    <div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="previewModalLabel">Preview File</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body text-center">
-                    <div id="file-preview-container">
-                        <!-- Konten Preview File -->
+        <!-- Modal Preview File -->
+        <div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="previewModalLabel">Preview File</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <div class="modal-body text-center">
+                        <div id="file-preview-container">
+                            <!-- Konten Preview File -->
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-
-    <!-- navigasi pagination -->
-    <div class="d-flex justify-content-center">
-        {{ $timPenyusuns->onEachSide(1)->links('pagination::bootstrap-4') }}
-    </div>
-
-
 @endsection
 
 @section('scripts')
