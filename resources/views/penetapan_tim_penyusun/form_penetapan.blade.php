@@ -18,6 +18,16 @@
             </div>
             <hr>
 
+            @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             <div class="card shadow-lg">
                 <div class="card-body">
                     <form action="{{ isset($tim) ? route('penetapan_tim_penyusun.update', $tim->id) : route('penetapan_tim_penyusun.store') }}" method="POST" enctype="multipart/form-data">

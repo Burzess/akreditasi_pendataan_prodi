@@ -41,14 +41,14 @@
             </div>
             <div class="mb-3">
                 <label for="file_jadwal" class="form-label" style="font-weight: bold">Upload File Jadwal</label>
+                <input type="file" name="file_jadwal" id="file_jadwal" class="form-control"
+                    accept=".pdf,.doc,.docx,.xls,.xlsx">
+                <small class="form-text text-muted" style="color: red;">Format yang diizinkan: PDF, DOC, DOCX, XLS, XLSX.</small>
                 @if($jadwal->file_jadwal)
                     <p>File saat ini: 
                         <a href="{{ asset('storage/' . $jadwal->file_jadwal) }}" target="_blank">Lihat File</a>
                     </p>
                 @endif
-                <input type="file" name="file_jadwal" id="file_jadwal" class="form-control"
-                    accept=".pdf,.doc,.docx,.xls,.xlsx">
-                <small class="form-text text-muted" style="color: red;">Format yang diizinkan: PDF, DOC, DOCX, XLS, XLSX.</small>
             </div>            
 
             <div class="d-flex justify-content-end gap-2 text-end">

@@ -23,7 +23,6 @@
 
     <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
         <a href="{{ route('penetapan_tim_penyusun.create') }}" class="btn btn-success mb-3">Tambah Data</a>
-        <input type="text" id="searchInput" class="form-control w-25" placeholder="Cari tim..." onkeyup="searchTasks()">
     </div>
 
     <table class="table table-bordered" id="tasksTable">
@@ -33,79 +32,109 @@
                 <th style="width: 25%;">Nama PIC</th>
                 <th style="width: 20%;">Kriteria</th>
                 <th>Surat Tugas</th>
-                <th>Dibuat Oleh</th>
-                <th>Diperbarui Oleh</th>
                 <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
-            @foreach ($timPenyusuns as $tim)
-                <tr>
-                    <td class="text-center">{{ $loop->iteration }}</td>
-                    <td>{{ $tim->nama_PIC }}</td>
-                    <td>C.{{ $tim->kriteria->id. " " . $tim->kriteria->nama_kriteria }}</td>
-                    <td>
-                        <a href="{{ asset('storage/' . $tim->surat_tugas) }}" class="btn btn-info btn-sm" target="_blank">
-                            Lihat Surat Tugas
-                        </a>
-                    </td>
-                    <td class="text-center">{{ $tim->createdBy?->name ?? 'Tidak diketahui' }}</td>
-                    <td>{{ $tim->createdBy?->name ?? 'Tidak diketahui' }}</td>
-                    <td class="text-center">
-                        <a href="{{ route('penetapan_tim_penyusun.edit', $tim->id) }}" class="btn btn-warning btn-sm mb-2"  style="width: 60px;">Edit</a>
-
-                        <form action="{{ route('penetapan_tim_penyusun.destroy', $tim->id) }}" method="POST" class="d-inline">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm"
-                                onclick="return confirm('Yakin?')">Hapus</button>
-                        </form>
-                    </td>
-                </tr>
-            @endforeach
         </tbody>
     </table>
+
+    <!-- Modal Preview File -->
+    <div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="previewModalLabel">Preview File</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="file-preview-container">
+                        <!-- Konten Preview File -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- navigasi pagination -->
     <div class="d-flex justify-content-center">
         {{ $timPenyusuns->onEachSide(1)->links('pagination::bootstrap-4') }}
     </div>
 
+
+@endsection
+
+@section('scripts')
+    <!-- DataTables Scripts -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
+
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var fileModal = document.getElementById('fileModal');
-            fileModal.addEventListener('show.bs.modal', function(event) {
-                var button = event.relatedTarget;
-                var filePath = button.getAttribute('data-file');
+        $(document).ready(function() {
+            $('#tasksTable').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('penetapan_tim_penyusun.data') }}",
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'nama_PIC',
+                        name: 'nama_PIC'
+                    },
+                    {
+                        data: 'kriteria',
+                        name: 'kriteria'
+                    },
+                    {
+                        data: 'surat_tugas',
+                        name: 'surat_tugas',
+                        render: function(data, type, row) {
+                            if (data) {
+                                return `<button type="button" class="btn btn-primary btn-sm" onclick="previewFile('${data}')">
+                                Lihat Jadwal
+                            </button>`;
+                            }
+                            return 'Tidak Ada File';
+                        }
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+            });
+        });
 
-                var fileExtension = filePath.split('.').pop().toLowerCase();
-                var contentHtml = '';
+        function previewFile(filePath) {
+            let fileUrl = `{{ asset('storage/') }}/${filePath}`;
+            let fileExtension = filePath.split('.').pop().toLowerCase();
+            let previewContainer = document.getElementById('file-preview-container');
 
-                if (fileExtension === 'pdf') {
-                    contentHtml = '<iframe src="' + filePath + '" width="100%" height="500px"></iframe>';
-                } else if (fileExtension === 'docx' || fileExtension === 'doc') {
-                    console.log(filePath)
-                    contentHtml = '<iframe src="https://docs.google.com/gview?url=' + filePath +
-                        '&embedded=true" width="100%" height="500px"></iframe>';
-                } else if (fileExtension === 'xlsx' || fileExtension === 'csv') {
-                    contentHtml = '<iframe src="https://docs.google.com/gview?url=' + filePath +
-                        '&embedded=true" width="100%" height="500px"></iframe>';
-                } else {
-                    contentHtml = '<p>File tidak dapat ditampilkan.</p>';
-                }
+            previewContainer.innerHTML = '';
 
-                document.getElementById('fileContent').innerHTML = contentHtml;
-        //     });
+            if (['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'].includes(fileExtension)) {
+                previewContainer.innerHTML = `<img src="${fileUrl}" class="img-fluid" alt="Preview Gambar">`;
+            } else if (fileExtension === 'pdf') {
+                previewContainer.innerHTML = `<iframe src="${fileUrl}" width="100%" height="500px"></iframe>`;
+            } else {
+                previewContainer.innerHTML =
+                    `<p class="text-danger">Format file tidak didukung, silakan <a href="${fileUrl}" download>download file.</a></p>`;
+            }
 
-
-        function searchTasks() {
-            const query = document.getElementById('searchInput').value;
-            fetch(`/pencarian-tim?query=${query}`)
-                .then(response => response.text())
-                .then(data => {
-                    document.querySelector('#tasksTable tbody').innerHTML = data;
-                });
+            $('#previewModal').modal('show');
         }
     </script>
-
 @endsection
