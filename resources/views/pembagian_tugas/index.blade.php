@@ -14,7 +14,7 @@
         </ol>
     </nav>
     <hr>
-    
+
     @if (session('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             {{ session('success') }}
@@ -24,13 +24,11 @@
 
     <div class="d-flex justify-content-between align-items-center mb-3 mt-4">
         <a href="{{ route('pembagian_tugas.create') }}" class="btn btn-success">Tambah Tugas</a>
-        <input type="text" id="searchInput" class="form-control w-25" placeholder="Cari tugas..."
-            onkeyup="searchTasks()">
     </div>
 
     <table class="table table-bordered" id="tasksTable">
         <thead style="background-color: #0d6efd; color: white; text-align: center;">
-            <tr style="align-content :center">
+            <tr>
                 <th>No</th>
                 <th>Nama PIC</th>
                 <th>Nama Anggota</th>
@@ -39,54 +37,33 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($pembagian_tugas as $tugas)
-                <tr>
-                    <td style="text-align:center">
-                        {{ $loop->iteration + ($pembagian_tugas->currentPage() - 1) * $pembagian_tugas->perPage() }}</td>
-                    <td>{{ $tugas->nama_PIC }}</td>
-                    <td>{{ $tugas->nama_anggota }}</td>
-                    <td>C.{{ $tugas->kriteria->id. " " . $tugas->kriteria->nama_kriteria }}</td>
-                    <td>
-                        <a href="{{ route('pembagian_tugas.edit', $tugas->id) }}" class="btn btn-warning btn-sm">Edit</a>
-                        <form action="{{ route('pembagian_tugas.destroy', $tugas->id) }}" method="POST" class="d-inline">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm"
-                                onclick="return confirm('Yakin ingin menghapus?')">Hapus</button>
-                        </form>
-                    </td>
-                </tr>
-            @endforeach
         </tbody>
     </table>
+@endsection
 
-    <!-- Menampilkan navigasi pagination -->
-    <div class="d-flex justify-content-center">
-        {{ $pembagian_tugas->onEachSide(1)->links('pagination::bootstrap-4') }}
-    </div>
-
+@section('scripts')
+    <!-- DataTables Scripts -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.3.6/js/buttons.print.min.js"></script>
 
     <script>
-        // document.getElementById('searchInput').addEventListener('input', function() {
-        //     const filter = this.value.toLowerCase();
-        //     const rows = document.querySelectorAll('#tasksTable tbody tr');
-
-        //     rows.forEach(row => {
-        //         const text = row.textContent.toLowerCase();
-        //         row.style.display = text.includes(filter) ? '' : 'none';
-        //     });
-        // });
-
-        function searchTasks() {
-            const query = document.getElementById('searchInput').value;
-            fetch(`/pencarian-tugas?query=${query}`)
-                .then(response => response.text())
-                .then(data => {
-                    // Hanya update bagian body tabel
-                    document.querySelector('#tasksTable tbody').innerHTML = data;
-                });
-        }
+        $(document).ready(function() {
+            $('#tasksTable').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('pembagian_tugas.data') }}",
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'nama_PIC', name: 'nama_PIC' },
+                    { data: 'nama_anggota', name: 'nama_anggota' },
+                    { data: 'kriteria', name: 'kriteria' },
+                    { data: 'action', name: 'action', orderable: false, searchable: false }
+                ],
+            });
+        });
     </script>
-
-
 @endsection

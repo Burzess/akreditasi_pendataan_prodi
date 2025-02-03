@@ -181,3 +181,7 @@ table td:nth-child(6) {
     /* Atur sesuai kebutuhan */
     text-align: center;
 }
+
+.dataTables_filter {
+    margin-bottom: 15px;
+}

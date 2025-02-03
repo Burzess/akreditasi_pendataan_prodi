@@ -27,7 +27,7 @@ trait FileStorageTrait
             }
     
             $extension = $file->extension();
-            $allowedExtensions = ['pdf', 'doc', 'docx'];
+            $allowedExtensions = ['pdf', 'doc', 'docx', 'xls', 'xlsx'];
     
             if (!in_array($extension, $allowedExtensions)) {
                 throw new \Exception("Format file tidak didukung.");

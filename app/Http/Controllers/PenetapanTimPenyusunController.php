@@ -7,6 +7,7 @@ use App\Models\PenetapanTimPenyusun;
 use Cache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Yajra\DataTables\DataTables;
 
 
 class PenetapanTimPenyusunController extends Controller
@@ -44,6 +45,7 @@ class PenetapanTimPenyusunController extends Controller
         // Return hanya body tabel
         return view('penetapan_tim_penyusun.partial_table_penetapan', compact('penetapan_tim_penyusun'));
     }
+
     /**
      * Show the form for creating a new resource.
      */
@@ -139,5 +141,44 @@ class PenetapanTimPenyusunController extends Controller
     {
         $penetapanTimPenyusun->delete();
         return redirect()->route('penetapan_tim_penyusun.index')->with('success', 'Data berhasil dihapus.');
+    }
+
+    public function getData(Request $request)
+    {
+        try {
+            if ($request->ajax()) {
+                $timPenyusuns = PenetapanTimPenyusun::where('periode_id', $this->periodeId)
+                    ->with(['kriteria', 'createdBy', 'updatedBy'])
+                    ->select(['id', 'nama_PIC', 'kriteria_id', 'created_by', 'updated_by', 'surat_tugas']);
+
+                return DataTables::of($timPenyusuns)
+                    ->addIndexColumn()
+                    ->addColumn('kriteria', function ($row) {
+                        return 'C.' . $row->kriteria->id . ' ' . $row->kriteria->nama_kriteria;
+                    })
+                    ->addColumn('action', function ($row) {
+                        return '
+                        <a href="' . route('penetapan_tim_penyusun.edit', $row->id) . '" class="btn btn-warning btn-sm">Edit</a>
+                        <form action="' . route('penetapan_tim_penyusun.destroy', $row->id) . '" method="POST" class="d-inline">
+                            ' . csrf_field() . '
+                            ' . method_field("DELETE") . '
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm(\'Yakin ingin menghapus?\')">Hapus</button>
+                        </form>
+                        ';
+                    })
+                    ->rawColumns(['action'])
+                    ->filterColumn('kriteria', function ($query, $keyword) {
+                        $query->whereHas('kriteria', function ($q) use ($keyword) {
+                            $q->where('nama_kriteria', 'LIKE', "%$keyword%");
+                        });
+                    })
+                    ->make(true);
+            }
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => true,
+                'message' => $e->getMessage(),
+            ], 500);
+        }
     }
 }

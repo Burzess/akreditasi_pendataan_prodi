@@ -64,27 +64,43 @@ Route::middleware(['auth'])->group(function () {
         Route::delete('/identitas_tim_penyusun/{id}', [IdentitasTimPenyusunController::class, 'destroy'])->name('identitas_tim_penyusun.destroy');
 
         // ROUTE PENETAPAN TIM PENYUSUN
-        Route::resource('/penetapan_tim_penyusun', PenetapanTimPenyusunController::class)->parameters([
-            'penetapan_tim_penyusun' => 'penetapan_tim_penyusun',
-        ]);
+        Route::prefix('penetapan_tim_penyusun')->group(function () {
+            Route::get('/', [PenetapanTimPenyusunController::class, 'index'])->name('penetapan_tim_penyusun.index');
+            Route::get('/create', [PenetapanTimPenyusunController::class, 'create'])->name('penetapan_tim_penyusun.create');
+            Route::post('/', [PenetapanTimPenyusunController::class, 'store'])->name('penetapan_tim_penyusun.store');
+            Route::get('/{penetapan_tim_penyusun}/edit', [PenetapanTimPenyusunController::class, 'edit'])->name('penetapan_tim_penyusun.edit');
+            Route::put('/{penetapan_tim_penyusun}', [PenetapanTimPenyusunController::class, 'update'])->name('penetapan_tim_penyusun.update');
+            Route::delete('/{penetapan_tim_penyusun}', [PenetapanTimPenyusunController::class, 'destroy'])->name('penetapan_tim_penyusun.destroy');
+
+            // Route untuk DataTables
+            Route::get('/data', [PenetapanTimPenyusunController::class, 'getData'])->name('penetapan_tim_penyusun.data');
+        });
 
         // ROUTE PEMBAGIAN TUGAS
-        Route::resource('pembagian_tugas', PembagianTugasController::class)->parameters([
-            'pembagian_tugas' => 'pembagian_tugas',
-        ]);
+        Route::prefix('pembagian_tugas')->group(function () {
+            Route::get('/', [PembagianTugasController::class, 'index'])->name('pembagian_tugas.index');
+            Route::get('/create', [PembagianTugasController::class, 'create'])->name('pembagian_tugas.create');
+            Route::post('/', [PembagianTugasController::class, 'store'])->name('pembagian_tugas.store');
+            Route::get('/{pembagian_tugas}/edit', [PembagianTugasController::class, 'edit'])->name('pembagian_tugas.edit');
+            Route::put('/{pembagian_tugas}', [PembagianTugasController::class, 'update'])->name('pembagian_tugas.update');
+            Route::delete('/{pembagian_tugas}', [PembagianTugasController::class, 'destroy'])->name('pembagian_tugas.destroy');
 
-        Route::get('/pencarian-tugas', [PembagianTugasController::class, 'search'])->name('pembagian_tugas.search');
+            // Route untuk DataTables
+            Route::get('/data', [PembagianTugasController::class, 'getData'])->name('pembagian_tugas.data');
+        });
 
         // JADWAL KEGIATAN
-        Route::get('/jadwal_kegiatan', function () {
-            return view('jadwal_kegiatan.index');
-        })->name('jadwal_kegiatan.index');
-        Route::get('/jadwal_kegiatan', [JadwalKegiatanController::class, 'index'])->name('jadwal_kegiatan.index');
-        Route::get('/jadwal_kegiatan/create', [JadwalKegiatanController::class, 'create'])->name('jadwal_kegiatan.create');
-        Route::post('/jadwal_kegiatan/upload', [JadwalKegiatanController::class, 'upload'])->name('jadwal_kegiatan.upload');
-        Route::get('/jadwal_kegiatan/{id}/edit', [JadwalKegiatanController::class, 'edit'])->name('jadwal_kegiatan.edit');
-        Route::put('/jadwal_kegiatan/{id}', [JadwalKegiatanController::class, 'update'])->name('jadwal_kegiatan.update');
-        Route::delete('/jadwal_kegiatan/{id}', [JadwalKegiatanController::class, 'destroy'])->name('jadwal_kegiatan.destroy');
+        Route::prefix('jadwal_kegiatan')->group(function () {
+            Route::get('/', [JadwalKegiatanController::class, 'index'])->name('jadwal_kegiatan.index');
+            Route::get('/create', [JadwalKegiatanController::class, 'create'])->name('jadwal_kegiatan.create');
+            Route::post('/upload', [JadwalKegiatanController::class, 'upload'])->name('jadwal_kegiatan.upload');
+            Route::get('/{id}/edit', [JadwalKegiatanController::class, 'edit'])->name('jadwal_kegiatan.edit');
+            Route::put('/{id}', [JadwalKegiatanController::class, 'update'])->name('jadwal_kegiatan.update');
+            Route::delete('/{id}', [JadwalKegiatanController::class, 'destroy'])->name('jadwal_kegiatan.destroy');
+
+            // Route untuk DataTables
+            Route::get('/data', [JadwalKegiatanController::class, 'getData'])->name('jadwal_kegiatan.data');
+        });
 
         // PAGE LAPORAN EVALUASI DIRI
         Route::get('/laporan_evaluasi_diri', function () {
