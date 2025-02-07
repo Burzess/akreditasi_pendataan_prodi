@@ -6,7 +6,7 @@
     @include('components.nav_pelaksanaan_penyusunan')
 
     <!-- Breadcrumb -->
-    <div class="container mt-3">
+    <div class="container mt-3" style="max-width: 1090px;>
         <h1 class="mb-3" style="color: goldenrod;">Pembagian Tugas</h1>
         <nav aria-label="breadcrumb" class="mt-3">
             <ol class="breadcrumb">

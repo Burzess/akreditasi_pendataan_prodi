@@ -23,7 +23,7 @@ class PenetapanTimPenyusunController extends Controller
      */
     public function index()
     {
-        return view('penetapan_tim_penyusun.index', compact('timPenyusuns'));
+        return view('penetapan_tim_penyusun.index');
     }
 
     public function search(Request $request)
