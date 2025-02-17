@@ -12,10 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('files', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('path');
-            $table->string('type');
+            $table->unsignedBigInteger('api_id')->unique();
+            $table->unsignedBigInteger('folder_id')->nullable();
+            $table->string('title')->nullable(false);
+            $table->string('original_url')->nullable(false);
+            $table->string('short_url')->nullable();
+            $table->bigInteger('size')->nullable(false);
             $table->timestamps();
         });
     }
