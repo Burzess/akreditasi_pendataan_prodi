@@ -2,28 +2,25 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\IdentitasPengusulRequest;
 use App\Models\IdentitasPengusul;
+use Illuminate\Http\Request;
 
 class IdentitasPengusulController extends Controller
 {
-    protected $periodeId;
-
-    public function __construct()
-    {
-        $this->periodeId = session()->get('periode_id');
-    }
     /**
-     * Display a listing of the resource.
+     * Tampilkan daftar Identitas Pengusul berdasarkan `periode_id`.
      */
     public function index()
     {
-        $identitasPengusul = IdentitasPengusul::where('periode_id', $this->periodeId)->first();
+        $periodeId = session()->get('periode_id');
+        $identitasPengusul = IdentitasPengusul::where('periode_id', $periodeId)->first();
+
         return view('identitas_pengusul.index', compact('identitasPengusul'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Tampilkan form untuk membuat Identitas Pengusul baru.
      */
     public function create()
     {
@@ -31,95 +28,53 @@ class IdentitasPengusulController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Simpan data Identitas Pengusul baru.
      */
-    public function store(Request $request)
+    public function store(IdentitasPengusulRequest $request)
     {
-        $validatedData = $request->validate([
-            'perguruan_tinggi' => 'required',
-            'unit_pengelola_program_studi' => 'required',
-            'jenis_program' => 'required',
-            'nama_program_studi' => 'required',
-            'alamat' => 'required',
-            'nomor_telpon' => 'required',
-            'email' => 'required|email',
-            'website' => 'required',
-            'nomor_SK_pendirian_PT' => 'required',
-            'tanggal_SK_pendirian_PT' => 'required',
-            'pejabat_penandatangan' => 'required',
-            'nomor_SK_pembukaan_PS' => 'required',
-            'tanggal_SK_pembukaan_PS' => 'required',
-            'pejabat_penandatangan_PS' => 'required',
-            'tahun_pertama_kali_menerima_mahasiswa' => 'required',
-            'peringkat_terbaru' => 'required',
-            'akreditasi_PS' => 'required',
-            'nomor_SK_BAN_PT' => 'required',
-        ]);
-        $validatedData['periode_id'] = $this->periodeId;
+        IdentitasPengusul::create(array_merge($request->validated(), [
+            'periode_id' => session()->get('periode_id')
+        ]));
 
-        IdentitasPengusul::create($validatedData);
-
-        return redirect()->route('identitas_pengusul.index')->with('success', 'Identitas Pengusul berhasil ditambahkan.');
+        return redirect()->route('identitas_pengusul.index')
+            ->with('success', 'Identitas Pengusul berhasil ditambahkan.');
     }
 
     /**
-     * Display the specified resource.
+     * Tampilkan detail Identitas Pengusul.
      */
-    public function show($id)
+    public function show(IdentitasPengusul $identitasPengusul)
     {
-        $identitasPengusul = IdentitasPengusul::findOrFail($id);
         return view('identitas_pengusul.show', compact('identitasPengusul'));
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Tampilkan form edit Identitas Pengusul.
      */
-    public function edit($id)
+    public function edit(IdentitasPengusul $identitasPengusul)
     {
-        $identitasPengusul = IdentitasPengusul::findOrFail($id);
         return view('identitas_pengusul.edit', compact('identitasPengusul'));
     }
 
     /**
-     * Update the specified resource in storage.
+     * Update data Identitas Pengusul.
      */
-    public function update(Request $request, $id)
+    public function update(IdentitasPengusulRequest $request, IdentitasPengusul $identitasPengusul)
     {
-        $validatedData = $request->validate([
-            'perguruan_tinggi' => 'required',
-            'unit_pengelola_program_studi' => 'required',
-            'jenis_program' => 'required',
-            'nama_program_studi' => 'required',
-            'alamat' => 'required',
-            'nomor_telpon' => 'required',
-            'email' => 'required|email',
-            'website' => 'required',
-            'nomor_SK_pendirian_PT' => 'required',
-            'tanggal_SK_pendirian_PT' => 'required',
-            'pejabat_penandatangan' => 'required',
-            'nomor_SK_pembukaan_PS' => 'required',
-            'tanggal_SK_pembukaan_PS' => 'required',
-            'pejabat_penandatangan_PS' => 'required',
-            'tahun_pertama_kali_menerima_mahasiswa' => 'required',
-            'peringkat_terbaru' => 'required',
-            'akreditasi_PS' => 'required',
-            'nomor_SK_BAN_PT' => 'required',
-        ]);
+        $identitasPengusul->update($request->validated());
 
-        $identitasPengusul = IdentitasPengusul::findOrFail($id);
-        $identitasPengusul->update($validatedData);
-
-        return redirect()->route('identitas_pengusul.index')->with('success', 'Identitas Pengusul berhasil diupdate.');
+        return redirect()->route('identitas_pengusul.index')
+            ->with('success', 'Identitas Pengusul berhasil diperbarui.');
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Hapus Identitas Pengusul.
      */
-    public function destroy($id)
+    public function destroy(IdentitasPengusul $identitasPengusul)
     {
-        $identitasPengusul = IdentitasPengusul::findOrFail($id);
         $identitasPengusul->delete();
 
-        return redirect()->route('identitas_pengusul.index')->with('success', 'Identitas Pengusul berhasil dihapus.');
+        return redirect()->route('identitas_pengusul.index')
+            ->with('success', 'Identitas Pengusul berhasil dihapus.');
     }
 }

@@ -10,23 +10,23 @@ class File extends Model
     protected $table = 'files';
 
     protected $fillable = [
-        'api_id',
-        'folder_id',
-        'title',
-        'original_url',
-        'short_url',
+        'name',
+        'path',
         'size',
+        'type',
+        'extension',
+        'user_id',
     ];
 
     protected static function validationRules()
     {
         return [
-            'api_id' => 'required|integer',
-            'folder_id' => 'nullable|integer',
-            'title' => 'required|string|max:255',
-            'original_url' => 'required|string',
-            'short_url' => 'nullable|string',
+            'name' => 'required|string|max:255',
+            'path' => 'required|string',
             'size' => 'required|integer',
+            'type' => 'required|string',
+            'extension' => 'required|string',
+            'user_id' => 'nullable|integer',
         ];
     }
 

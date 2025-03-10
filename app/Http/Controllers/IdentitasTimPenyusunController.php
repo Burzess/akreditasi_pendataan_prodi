@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\IdentitasTimPenyusunRequest;
 use App\Models\IdentitasTimPenyusun;
 use Illuminate\Http\Request;
 
@@ -34,81 +35,42 @@ class IdentitasTimPenyusunController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(IdentitasTimPenyusunRequest $request)
     {
-        $validatedData = $request->validate([
-            'nama' => 'required|string|max:255',
-            'NIP' => 'required|string|max:255',
-            'jabatan' => 'required|string|max:255',
-        ], [
-            'nama.required' => 'Nama harus diisi.',
-            'nama.string' => 'Nama harus berupa string.',
-            'nama.max' => 'Nama tidak boleh lebih dari 255 karakter.',
-            'NIP.required' => 'NIP harus diisi.',
-            'NIP.string' => 'NIP harus berupa string.',
-            'NIP.max' => 'NIP tidak boleh lebih dari 255 karakter.',
-            'jabatan.required' => 'Jabatan harus diisi.',
-            'jabatan.string' => 'Jabatan harus berupa string.',
-            'jabatan.max' => 'Jabatan tidak boleh lebih dari 255 karakter.',
-        ]);
+        $validatedData = $request->validated();
         $validatedData['periode_id'] = $this->periodeId;
-
+    
         IdentitasTimPenyusun::create($validatedData);
-        
+    
         return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil ditambahkan.');
     }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
+    
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit($id)
+    public function edit(IdentitasTimPenyusun $identitasTimPenyusun)
     {
-        $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
         return view('identitas_tim_penyusun.form', compact('identitasTimPenyusun'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(IdentitasTimPenyusunRequest $request, IdentitasTimPenyusun $identitasTimPenyusun)
     {
-        $validatedData = $request->validate([
-            'nama' => 'required|string|max:255',
-            'NIP' => 'required|string|max:255',
-            'jabatan' => 'required|string|max:255',
-        ], [
-            'nama.required' => 'Nama harus diisi.',
-            'nama.max' => 'Nama tidak boleh lebih dari 255 karakter.',
-            'NIP.required' => 'NIP harus diisi.',
-            'NIP.max' => 'NIP tidak boleh lebih dari 255 karakter.',
-            'jabatan.required' => 'Jabatan harus diisi.',
-            'jabatan.max' => 'Jabatan tidak boleh lebih dari 255 karakter.',
-        ]);
-
-        \Log::info($request);
-
-        $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
-        $identitasTimPenyusun->update($validatedData);
-
+        $identitasTimPenyusun->update($request->validated());
+    
         return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil diperbarui.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(IdentitasTimPenyusun $identitasTimPenyusun)
     {
-        $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
         $identitasTimPenyusun->delete();
-
+    
         return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil dihapus.');
     }
 }
