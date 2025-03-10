@@ -32,7 +32,7 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        return redirect()->route('login')->with('success', 'Registration successful. Please login.');
+        return redirect()->route('login')->with('success', 'Registrasi berhasil, silahkan login.');
     }
 
     public function showLoginForm()
@@ -52,7 +52,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended('/');
+            return redirect()->intended('/')->with('success', 'Login berhasil, selamat datang!');
         } else {
             $user = User::where('email', $credentials['email'])->first();
             if (!$user) {
