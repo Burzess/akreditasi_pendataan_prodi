@@ -19,20 +19,23 @@ class AuthController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
+            'email' => 'required|string|email|unique:users',
+            'password' => 'required|string|min:6|confirmed',
         ], [
-            'password.min' => 'password harus 8 karakter',
-            'password.confirmed' => 'konfirmasi password tidak sama'
+            'password.min' => 'Password harus 6 karakter.',
+            'password.confirmed' => 'Konfirmas password tidak sama.',
+            'email.unique' => 'Email telah terdaftar.',
         ]);
 
-        User::create([
+        $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
         ]);
 
-        return redirect()->route('login')->with('success', 'Registrasi berhasil, silahkan login.');
+        Auth::login($user);
+
+        return redirect()->route('dashboard')->with('info', 'Akun berhasil dibuat. Selamat Datang di REPODIGI-LED.');
     }
 
     public function showLoginForm()
@@ -43,16 +46,14 @@ class AuthController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
+            'email' => 'required|string|email',
+            'password' => 'required',
         ]);
-
-        logger($credentials);
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended('/')->with('success', 'Login berhasil, selamat datang!');
+            return redirect()->intended('/')->with('success', 'Login berhasil. Selamat datang!');
         } else {
             $user = User::where('email', $credentials['email'])->first();
             if (!$user) {
@@ -73,4 +74,5 @@ class AuthController extends Controller
         session()->flush();
         return redirect()->route('login')->with('success', 'Logout successful.');
     }
+    
 }

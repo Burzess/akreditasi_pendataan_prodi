@@ -11,13 +11,13 @@ class KriteriaController extends Controller
     public function show($kriteria_id = null)
     {
         if (!$kriteria_id) {
-            $kriteria_id = 1;
+            return redirect()->route('kriteria.show', 1);
         }
 
-        $kriteria = Kriteria::find($kriteria_id);
+        $kriteria = Kriteria::where('id', $kriteria_id)->first();
 
         if (!$kriteria) {
-            return view('pages.kriteria.not_found');
+            return redirect()->route('kriteria.show', 1);
         }
 
         $allKriterias = Cache::remember('all_kriterias', 3600, function () {

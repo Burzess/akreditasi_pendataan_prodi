@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Kriteria;
 use App\Models\PembagianTugas;
+use App\Models\PenetapanTimPenyusun;
 use Cache;
+use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
-use Yajra\DataTables\DataTables;
 
 class PembagianTugasController extends Controller
 {
@@ -22,99 +22,50 @@ class PembagianTugasController extends Controller
      */
     public function index()
     {
-        return view('pembagian_tugas.index');
-    }
-
-    public function getData(Request $request)
-    {
-        try {
-            if ($request->ajax()) {
-                $tugas = PembagianTugas::where('periode_id', $this->periodeId)
-                    ->with('kriteria')
-                    ->select(['id', 'nama_PIC', 'nama_anggota', 'kriteria_id']);
-
-                return DataTables::of($tugas)
-                    ->addIndexColumn()
-                    ->addColumn('kriteria', function ($row) {
-                        return 'C.' . $row->kriteria->id . ' ' . $row->kriteria->nama_kriteria;
-                    })
-                    ->addColumn('action', function ($row) {
-                        return '
-                        <a href="' . route('pembagian_tugas.edit', $row->id) . '" class="btn btn-warning btn-sm">Edit</a>
-                        <form action="' . route('pembagian_tugas.destroy', $row->id) . '" method="POST" class="d-inline">
-                            ' . csrf_field() . '
-                            ' . method_field("DELETE") . '
-                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm(\'Yakin ingin menghapus?\')">Hapus</button>
-                        </form>
-                    ';
-                    })
-                    ->rawColumns(['action'])
-                    ->filterColumn('kriteria', function ($query, $keyword) {
-                        $query->whereHas('kriteria', function ($q) use ($keyword) {
-                            $q->where('nama_kriteria', 'LIKE', "%$keyword%");
-                        });
-                    })
-                    ->make(true);
-            }
-        } catch (\Exception $e) {
-            return response()->json([
-                'error' => true,
-                'message' => $e->getMessage(),
-            ], 500);
-        }
-    }
-
-
-    public function create()
-    {
+        $tasks = PembagianTugas::where('periode_id', $this->periodeId)->with('pic')->get();
         $allKriterias = Cache::remember('all_kriterias', 3600, function () {
             return Kriteria::all();
         });
-        return view('pembagian_tugas.form', compact('allKriterias'));
+        $pic = PenetapanTimPenyusun::where('periode_id', $this->periodeId)->get();
+
+        return view('pages.pembagian_tugas.index', compact('tasks', 'pic', 'allKriterias'));
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'nama_PIC' => 'required|string|max:255',
+        $validatedData = $request->validate([
+            'PIC' => 'required|exists:penetapan_tim_penyusuns,id',
             'nama_anggota' => 'required|string|max:255',
+            'deskripsi' => 'nullable|string|max:255',
             'kriteria_id' => 'required|exists:kriterias,id',
         ], [
-            'nama_PIC.required' => 'Nama PIC harus diisi.',
-            'nama_PIC.max' => 'Nama PIC tidak boleh lebih dari 255 karakter.',
+            'PIC.exists' => 'Silahkan pilih PIC yang tersedia.',
             'nama_anggota.required' => 'Nama Anggota harus diisi.',
             'nama_anggota.max' => 'Nama Anggota tidak boleh lebih dari 255 karakter.',
-            'kriteria_id.required' => 'Kriteria ID harus diisi.',
-            'kriteria_id.exists' => 'Kriteria tidak valid.',
+            'kriteria_id.required' => 'Silahkan pilih kriteria yang tersedia',
+            'kriteria_id.exists' => 'Silahkan pilih kriteria yang tersedia.',
         ]);
 
         PembagianTugas::create([
             'periode_id' => $this->periodeId,
-            'nama_PIC' => $request->nama_PIC,
-            'nama_anggota' => $request->nama_anggota,
-            'kriteria_id' => $request->kriteria_id,
+            'PIC' => $validatedData['PIC'],
+            'nama_anggota' => $validatedData['nama_anggota'],
+            'deskripsi' => $validatedData['deskripsi'],
+            'kriteria_id' => $validatedData['kriteria_id'],
         ]);
 
         return redirect()->route('pembagian_tugas.index')->with('success', 'Tugas berhasil ditambahkan.');
     }
 
-    public function edit(PembagianTugas $pembagian_tugas)
-    {
-        $allKriterias = Cache::remember('all_kriterias', 3600, function () {
-            return Kriteria::all();
-        });
-        return view('pembagian_tugas.form', ['tugas' => $pembagian_tugas, 'allKriterias' => $allKriterias]);
-    }
-
     public function update(Request $request, PembagianTugas $pembagian_tugas)
     {
         $request->validate([
-            'nama_PIC' => 'required|string|max:255',
+            'PIC' => 'required|exists:penetapan_tim_penyusuns,id',
             'nama_anggota' => 'required|string|max:255',
+            'deskripsi' => 'nullable|string|max:255',
             'kriteria_id' => 'required|exists:kriterias,id',
         ], [
-            'nama_PIC.required' => 'Nama PIC harus diisi.',
-            'nama_PIC.max' => 'Nama PIC tidak boleh lebih dari 255 karakter.',
+            'PIC.exists' => 'Silahkan pilih PIC yang tersedia.',
             'nama_anggota.required' => 'Nama Anggota harus diisi.',
             'nama_anggota.max' => 'Nama Anggota tidak boleh lebih dari 255 karakter.',
             'kriteria_id.required' => 'Kriteria ID harus diisi.',
@@ -122,14 +73,13 @@ class PembagianTugasController extends Controller
         ]);
 
         $pembagian_tugas->update([
-            'nama_PIC' => $request->nama_PIC,
+            'PIC' => $request->PIC,
             'nama_anggota' => $request->nama_anggota,
             'kriteria_id' => $request->kriteria_id,
         ]);
 
         return redirect()->route('pembagian_tugas.index')->with('success', 'Tugas berhasil diperbarui.');
     }
-
 
     /**
      * Remove the specified resource from storage.

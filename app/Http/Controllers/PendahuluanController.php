@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Pendahuluan;
 use Illuminate\Http\Request;
-use App\Http\Requests\PendahuluanRequest;
 
 class PendahuluanController extends Controller
 {
@@ -18,12 +17,18 @@ class PendahuluanController extends Controller
 
     public function index()
     {
-        $pendahuluan = Pendahuluan::where('periode_id', $this->periodeId)->first();
-        return view('pendahuluan.index', compact('pendahuluan'));
+        $pendahuluan = Pendahuluan::where('periode_id', $this->periodeId)->first(); 
+        return view('pages.pendahuluan.index', compact('pendahuluan'));
     }
 
-    public function store(PendahuluanRequest $request)
+    public function store(Request $request)
     {
+        $request->validate([
+            'dasar_penyusunan' => 'required|string',
+            'tim_penyusun_dan_tanggung_jawabnya' => 'required|string',
+            'mekanisme_kerja' => 'required|string',
+        ]);
+
         Pendahuluan::create([
             'periode_id' => $this->periodeId,
             'dasar_penyusunan' => $request->dasar_penyusunan,
@@ -34,8 +39,14 @@ class PendahuluanController extends Controller
         return redirect('pendahuluan')->with('success', 'Data berhasil ditambahkan!');
     }
 
-    public function update(PendahuluanRequest $request, $id)
+    public function update(Request $request, $id)
     {
+        $request->validate([
+            'dasar_penyusunan' => 'nullable|string',
+            'tim_penyusun_dan_tanggung_jawabnya' => 'nullable|string',
+            'mekanisme_kerja' => 'nullable|string',
+        ]);
+
         $pendahuluan = Pendahuluan::findOrFail($id);
         $pendahuluan->update([
             'dasar_penyusunan' => $request->dasar_penyusunan,

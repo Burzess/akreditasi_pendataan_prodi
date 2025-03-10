@@ -10,7 +10,7 @@ class PeriodeController extends Controller
     public function savePeriode(Request $request)
     {
         $request->validate([
-            'periode' => 'required|string',
+            'periode' => 'required|string|max:255',
         ]);
 
         $periode = Periode::firstOrCreate(

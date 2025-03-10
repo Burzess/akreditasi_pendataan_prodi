@@ -18,26 +18,25 @@ class PeningkatanController extends Controller
     {
         $this->periodeId = session()->get('periode_id');
     }
+
     public function index(Request $request)
     {
-        $kriteriaId = $request->kriteria_id;
+        $kriteria_id = $request->kriteria_id;
 
         $allKriterias = Cache::remember('all_kriterias', 3600, function () {
             return Kriteria::all();
         });
-        $peningkatan = Peningkatan::where('kriteria_id', $kriteriaId)
+        $peningkatan = Peningkatan::where('kriteria_id', $kriteria_id)
             ->whereHas('penetapan', function ($query) {
                 $query->where('periode_id', $this->periodeId);
             })
-
             ->with(['iku', 'ikt'])
             ->first();
 
-        $iku = $peningkatan->iku ?? null;
-        $ikt = $peningkatan->IKT ?? null;
-        return view('pages.kriteria.peningkatan', compact('peningkatan', 'kriteriaId', 'allKriterias', 'iku', 'ikt'));
+        $iku = $peningkatan->iku->iku ?? null;
+        $ikt = $peningkatan->ikt->ikt ?? null;
+        return view('pages.kriteria.peningkatan.index', compact('peningkatan', 'kriteria_id', 'allKriterias', 'iku', 'ikt'));
     }
-
 
     public function create($kriteria_id)
     {
@@ -49,37 +48,38 @@ class PeningkatanController extends Controller
             ->with(['iku', 'ikt'])
             ->first();
 
-        return view('pages.kriteria.form_peningkatan', compact('penetapan', 'kriteria_id', 'allKriterias'));
+        $iku = $penetapan->iku->iku ?? null;
+        $ikt = $penetapan->ikt->ikt ?? null;
+
+        return view('pages.kriteria.peningkatan.create', compact('iku', 'ikt', 'kriteria_id', 'allKriterias'));
     }
 
     public function store(Request $request)
     {
-        try {
-            $request->validate([
-                'laporan_rapat_tindak_lanjut' => 'required|file|mimes:pdf,doc,docx',
-            ]);
-            
-            $kriteriaId = $request->kriteria_id;
-            $penetapan = Penetapan::where('kriteria_id', $request->kriteria_id)
-                ->where('periode_id', $this->periodeId)
-                ->select('id')
-                ->first();
-            if (!$penetapan) {
-                return redirect()->route('peningkatan.create', ['kriteria_id' => $kriteriaId])->with('error', 'Silahkan lengkapi data IKU dan IKT di penetapan terlebih dahulu.');
-            }
+        $request->validate([
+            'laporan_rapat_tindak_lanjut' => 'required|file|mimes:pdf,doc,docx',
+            'RENOP' => 'required|file|mimes:pdf,doc,docx',
+        ]);
 
-            $peningkatan = new Peningkatan();
-            $peningkatan->laporan_rapat_tindak_lanjut = $this->simpanFile($request->file('laporan_rapat_tindak_lanjut'), 'laporan_rapat_tindak_lanjut', 'laporan_rapat_tindak_lanjut');
-            $peningkatan->RENOP = $this->simpanFile($request->file('RENOP'), 'RENOP', 'RENOP');
-            $peningkatan->kriteria_id = $request->kriteria_id;
-            $peningkatan->penetapan_id = $penetapan->id;
-            $peningkatan->created_by = auth()->id();
-            $peningkatan->save();
+        $kriteria_id = $request->kriteria_id;
+        $penetapan = Penetapan::where('kriteria_id', $request->kriteria_id)
+            ->where('periode_id', $this->periodeId)
+            ->select('id')
+            ->first();
 
-            return redirect()->route('peningkatan.index', ['kriteria_id' => $request->kriteria_id])->with('success', 'Data peningkatan berhasil disimpan.');
-        } catch (\Exception $e) {
-            return redirect()->route('peningkatan.create', ['kriteria_id' => $request->kriteria_id])->with('error', 'Gagal menyimpan peningkatan.');
+        if (!$penetapan) {
+            return redirect()->route('peningkatan.create', ['kriteria_id' => $kriteria_id])->with('error', 'Silahkan lengkapi data IKU dan IKT di Penetapan terlebih dahulu.');
         }
+
+        Peningkatan::create([
+            'laporan_rapat_tindak_lanjut' => $this->simpanFile($request->file('laporan_rapat_tindak_lanjut'), 'laporan_rapat_tindak_lanjut', 'laporan_rapat_tindak_lanjut'),
+            'RENOP' => $this->simpanFile($request->file('RENOP'), 'RENOP', 'RENOP'),
+            'kriteria_id' => $request->kriteria_id,
+            'penetapan_id' => $penetapan->id,
+            'created_by' => auth()->id(),
+        ]);
+
+        return redirect()->route('peningkatan.index', ['kriteria_id' => $request->kriteria_id])->with('success', 'Data peningkatan berhasil disimpan.');
     }
 
     public function edit($kriteria_id, Peningkatan $peningkatan)
@@ -87,7 +87,7 @@ class PeningkatanController extends Controller
         $allKriterias = Cache::remember('all_kriterias', 3600, function () {
             return Kriteria::all();
         });
-        return view('pages.kriteria.edit_peningkatan', compact('peningkatan', 'kriteria_id', 'allKriterias'));
+        return view('pages.kriteria.peningkatan.edit', compact('peningkatan', 'kriteria_id', 'allKriterias'));
     }
 
     public function update(Request $request, $kriteria_id, $peningkatan_id)

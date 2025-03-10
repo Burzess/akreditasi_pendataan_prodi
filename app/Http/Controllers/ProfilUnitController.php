@@ -17,14 +17,14 @@ class ProfilUnitController extends Controller
     public function index()
     {
         $profilUnit = ProfilUnit::where('periode_id', $this->periodeId)->first();
-        return view('profil_unit.index', compact('profilUnit'));
+        return view('pages.profile_unit', compact('profilUnit'));
     }
 
     public function store(Request $request)
     {
         try {
             $profilUnit = new ProfilUnit($request->all());
-    
+
             $metadata = [];
             foreach ($request->all() as $field => $value) {
                 if ($field !== '_token') {

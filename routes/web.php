@@ -25,17 +25,13 @@ use App\Http\Controllers\EvaluasiController;
 use App\Http\Controllers\PengendalianController;
 use App\Http\Controllers\PeningkatanController;
 
-
-Route::middleware(['guest.custom'])->group(function () {
-    Route::get('register', [AuthController::class, 'showRegisterForm'])->name('register');
-    Route::post('register', [AuthController::class, 'register']);
-    Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
-    Route::post('login', [AuthController::class, 'login']);
-});
+Route::get('register', [AuthController::class, 'showRegisterForm'])->name('register');
+Route::post('register', [AuthController::class, 'register']);
+Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('login', [AuthController::class, 'login']);
 
 Route::middleware(['auth'])->group(function () {
     Route::post('logout', [AuthController::class, 'logout'])->name('logout');
-
     Route::get('/', function () {
         $totalPengguna = User::count();
         $periodes = Periode::all();
@@ -47,20 +43,22 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(['check.periode'])->group(function () {
         Route::prefix('kerangka')->group(function () {
             Route::get('/evaluas diri & pengembangan', function () {
-                return view('kerangka.evaluasi_diri_dan _pengembangan');
+                return view('pages.kerangka.evaluasi_diri_dan _pengembangan');
             })->name('kerangka.evaluasi_diri_dan _pengembangan');
             Route::get('/konsep evaluasi diri', function () {
-                return view('kerangka.konsep_evaluasi_diri');
+                return view('pages.kerangka.konsep_evaluasi_diri');
             })->name('kerangka.konsep_evaluasi_diri');
             Route::get('/indikator kinerja & kualitas', function () {
-                return view('kerangka.indikator_kinerja');
+                return view('pages.kerangka.indikator_kinerja');
             })->name('kerangka.indikator_kinerja');
             Route::get('/langkah-langkah penyusunan', function () {
-                return view('kerangka.langkah_penyusunan');
+                return view('pages.kerangka.langkah_penyusunan');
             })->name('kerangka.langkah_penyusunan');
         });
 
         Route::get('/identitas_tim_penyusun', [IdentitasTimPenyusunController::class, 'index'])->name('identitas_tim_penyusun.index');
+        Route::get('/get', [IdentitasTimPenyusunController::class, 'getData'])->name('identitas_tim_penyusun.getData');
+        Route::get('/search_identitas_tim_penyusun', [IdentitasTimPenyusunController::class, 'search'])->name('identitas_tim_penyusun.search');
         Route::get('/identitas_tim_penyusun/create', [IdentitasTimPenyusunController::class, 'create'])->name('identitas_tim_penyusun.create');
         Route::post('/identitas_tim_penyusun', [IdentitasTimPenyusunController::class, 'store'])->name('identitas_tim_penyusun.store');
         Route::get('/identitas_tim_penyusun/edit/{id}', [IdentitasTimPenyusunController::class, 'edit'])->name('identitas_tim_penyusun.edit');
@@ -70,35 +68,23 @@ Route::middleware(['auth'])->group(function () {
         // ROUTE PENETAPAN TIM PENYUSUN
         Route::prefix('penetapan_tim_penyusun')->group(function () {
             Route::get('/', [PenetapanTimPenyusunController::class, 'index'])->name('penetapan_tim_penyusun.index');
-            Route::get('/create', [PenetapanTimPenyusunController::class, 'create'])->name('penetapan_tim_penyusun.create');
             Route::post('/', [PenetapanTimPenyusunController::class, 'store'])->name('penetapan_tim_penyusun.store');
-            Route::get('/{penetapan_tim_penyusun}/edit', [PenetapanTimPenyusunController::class, 'edit'])->name('penetapan_tim_penyusun.edit');
             Route::put('/{penetapan_tim_penyusun}', [PenetapanTimPenyusunController::class, 'update'])->name('penetapan_tim_penyusun.update');
             Route::delete('/{penetapan_tim_penyusun}', [PenetapanTimPenyusunController::class, 'destroy'])->name('penetapan_tim_penyusun.destroy');
-
-            // Route untuk DataTables
-            Route::get('/data', [PenetapanTimPenyusunController::class, 'getData'])->name('penetapan_tim_penyusun.data');
         });
 
         // ROUTE PEMBAGIAN TUGAS
         Route::prefix('pembagian_tugas')->group(function () {
             Route::get('/', [PembagianTugasController::class, 'index'])->name('pembagian_tugas.index');
-            Route::get('/create', [PembagianTugasController::class, 'create'])->name('pembagian_tugas.create');
             Route::post('/', [PembagianTugasController::class, 'store'])->name('pembagian_tugas.store');
-            Route::get('/{pembagian_tugas}/edit', [PembagianTugasController::class, 'edit'])->name('pembagian_tugas.edit');
             Route::put('/{pembagian_tugas}', [PembagianTugasController::class, 'update'])->name('pembagian_tugas.update');
             Route::delete('/{pembagian_tugas}', [PembagianTugasController::class, 'destroy'])->name('pembagian_tugas.destroy');
-
-            // Route untuk DataTables
-            Route::get('/data', [PembagianTugasController::class, 'getData'])->name('pembagian_tugas.data');
         });
 
         // JADWAL KEGIATAN
         Route::prefix('jadwal_kegiatan')->group(function () {
             Route::get('/', [JadwalKegiatanController::class, 'index'])->name('jadwal_kegiatan.index');
-            Route::get('/create', [JadwalKegiatanController::class, 'create'])->name('jadwal_kegiatan.create');
-            Route::post('/upload', [JadwalKegiatanController::class, 'upload'])->name('jadwal_kegiatan.upload');
-            Route::get('/{id}/edit', [JadwalKegiatanController::class, 'edit'])->name('jadwal_kegiatan.edit');
+            Route::post('/upload', [JadwalKegiatanController::class, 'store'])->name('jadwal_kegiatan.store');
             Route::put('/{id}', [JadwalKegiatanController::class, 'update'])->name('jadwal_kegiatan.update');
             Route::delete('/{id}', [JadwalKegiatanController::class, 'destroy'])->name('jadwal_kegiatan.destroy');
 
@@ -110,14 +96,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/laporan_evaluasi_diri', function () {
             return view('pages.laporan_evaluasi_diri');
         })->name('laporan_evaluasi_diri');
-
-        Route::get('/pelaksanaan-penyusunan', function () {
-            return view('pelaksanaan_penyusunan');
-        })->name('pelaksanaan-penyusunan');
-
-        Route::get('/pendahuluan', function () {
-            return view('pendahuluan.index');
-        })->name('pendahuluan.index');
 
         Route::get('/pendahuluan', [PendahuluanController::class, 'index'])->name('pendahuluan.index');
         Route::post('/pendahuluan', [PendahuluanController::class, 'store'])->name('pendahuluan.store');
@@ -183,7 +161,7 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{kriteria_id}/pelaksanaan/{pelaksanaan}', [PelaksanaanController::class, 'update'])->name('pelaksanaan.update');
             Route::delete('/{kriteria_id}/pelaksanaan/{pelaksanaan}', [PelaksanaanController::class, 'destroy'])->name('pelaksanaan.destroy');
 
-            // Evaluasi routes
+           // Evaluasi routes
             Route::get('/{kriteria_id}/evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi.index');
             Route::get('/{kriteria_id}/evaluasi/create', [EvaluasiController::class, 'create'])->name('evaluasi.create');
             Route::post('/{kriteria_id}/evaluasi', [EvaluasiController::class, 'store'])->name('evaluasi.store');
