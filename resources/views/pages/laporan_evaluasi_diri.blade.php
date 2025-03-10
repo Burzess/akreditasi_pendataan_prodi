@@ -3,47 +3,71 @@
 @section('title', 'Laporan Evaluasi Diri')
 
 @section('content')
-<div class="container mt-5">
-    <h3 class="mb-3">Laporan Evaluasi Diri</h3>
-    <div class="d-flex justify-content-between align-items-center">
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Laporan Evaluasi Diri</li>
-            </ol>
-        </nav>
-        <a href="{{ route('dashboard') }}" class="btn btn-secondary">Kembali</a>
-    </div>
-    <hr>
+    <header class="mb-4">
+        <h1 class="text-3xl font-bold text-yellow-400 mb-2">Laporan Evaluasi Diri</h1>
+        <x-breadcrumb :items="[['label' => 'Dashboard', 'url' => route('dashboard')], ['label' => 'Laporan Evaluasi Diri']]" />
+    </header>
 
-    <div class="row g-3">
-        <div class="col-md-4 d-flex">
-            <a href="{{ route('kondisiEksternal.index')}}" class="text-decoration-none w-100">
-                <div class="menu-item d-flex flex-column align-items-center justify-content-center text-center shadow-lg p-4"
-                     style="min-height: 150px; border: 1px solid #ddd;">
-                    <i class="fas fa-users fa-2x mb-2"></i>
-                    <h5 style="color: black !important">Kondisi Eksternal</h5>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4 d-flex">
-            <a href="{{ route('profil_unit.index')}}" class="text-decoration-none w-100">
-                <div class="menu-item d-flex flex-column align-items-center justify-content-center text-center shadow-lg p-4 "
-                     style="min-height: 150px; border: 1px solid #ddd;">
-                    <i class="fas fa-file-alt fa-2x mb-2"></i>
-                    <h5 style="color: black !important">Profil Unit Pengelola Program Studi</h5>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-4 d-flex">
-            <a href="{{ route('kriteria.show')}}" class="text-decoration-none w-100">
-                <div class="menu-item d-flex flex-column align-items-center justify-content-center text-center shadow-lg p-4 "
-                     style="min-height: 150px; border: 1px solid #ddd;">
-                    <i class="fas fa-pen fa-2x mb-2"></i>
-                    <h5 style="color: black !important">Kriteria</h5>
-                </div>
-            </a>
-        </div>
+    <div class="flex justify-end mb-4">
+        <a href="{{ route('dashboard') }}"
+            class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700 transition-colors">
+            Kembali
+        </a>
     </div>
-</div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+        <a href="{{ route('kondisiEksternal.index') }}" class="menu-item">
+            <i class="fas fa-users fa-2x text-xl text-blue-500 hover:text-white"></i>
+            <h5 class="font-bold text-black">Kondisi Eksternal</h5>
+        </a>
+        <a href="{{ route('profil_unit.index') }}" class="menu-item">
+            <i class="fas fa-file-alt fa-2x text-xl text-blue-500 hover:text-white"></i>
+            <h5 class="font-bold text-black">Profil Unit Pengelola Program Studi</h5>
+        </a>
+        <a href="{{ route('kriteria.show') }}" class="menu-item">
+            <i class="fas fa-pen fa-2x text-xl text-blue-500 hover:text-white"></i>
+            <h5 class="font-bold text-black">Kriteria</h5>
+        </a>
+        <a href="{{ route('suplemen_program_studi.index') }}" class="menu-item">
+            <i class="fas fa-book fa-2x text-xl text-blue-500 hover:text-white"></i>
+            <h5 class="font-bold text-black">Suplemen Program Studi</h5>
+        </a>
+        <a href="{{ route('analisis_penetapan_program.index') }}" class="menu-item">
+            <i class="fas fa-chart-line fa-2x text-xl text-blue-500 hover:text-white"></i>
+            <h5 class="font-bold text-black">Analisis dan Penetapan Program PUPPS</h5>
+        </a>
+    </div>
+@endsection
+
+@section('styles')
+    <style>
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, color 0.3s, transform 0.2s;
+        }
+
+        .menu-item:hover {
+            background-color: #f8b501;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .menu-item i {
+            font-size: 30px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .menu-item:hover i {
+            color: white;
+        }
+    </style>
 @endsection

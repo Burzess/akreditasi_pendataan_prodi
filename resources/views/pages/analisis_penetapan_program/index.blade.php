@@ -3,53 +3,64 @@
 @section('title', 'kriteria')
 
 @section('content')
-    <h1 class="mb-3 mt-2">ANALISIS DAN PENETAPAN PROGRAM PUPPS</h1>
-    <nav aria-label="breadcrumb" class="mt-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('laporan_evaluasi_diri') }}">Laporan Evaluasi Diri</a></li>
-            <li class="breadcrumb-item active" aria-current="page">ANALISIS DAN PENETAPAN PROGRAM PUPPS</li>
-        </ol>
-    </nav>
-    <hr>
+    {{-- Header --}}
+    <header class="mb-4 mt-2">
+        <h1 class="text-3xl font-bold text-yellow-400 mb-2">Analisis dan Penetapan Program PUPPS
+        </h1>
+        <x-breadcrumb :items="[
+            ['label' => 'Dashboard', 'url' => route('dashboard')],
+            ['label' => 'Laporan Evaluasi Diri', 'url' => route('laporan_evaluasi_diri')],
+            ['label' => 'Analisis dan Penetapan Program PUPPS'],
+        ]" />
+    </header>
+
+    <div class="flex justify-end mb-4">
+        <a href="{{ route('laporan_evaluasi_diri') }}"
+            class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700 transition-colors">
+            Kembali
+        </a>
+    </div>
 
     @if (session('success'))
-        <div class="alert-container">
-            <div id="success-message" class="alert alert-success" role="alert">
-                {{ session('success') }}
-            </div>
-        </div>
+        <script>
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        </script>
     @endif
 
     @if ($analisisPenetapanProgram)
-        <div class="container mt-4">
-            <div class="col-md-12 mb-4">
-                <div class="card">
-                    <div class="card-header bg-danger text-white">
-                        <h2>Dokumen ANALISIS DAN PENETAPAN PROGRAM PUPPS</h2>
-                    </div>
-                    <div class="card-body">
-                        <table class="table table-bordered">
-                            <thead class="bg-dark text-white">
-                                <tr>
-                                    <th>Nama Dokumen</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Dokumen SWOT</td>
-                                    <td>
-                                        <a href="{{ asset('storage/' . $analisisPenetapanProgram->dokumen_SWOT) }}" target="_blank"
-                                            class="btn btn-primary btn-sm">Preview</a>
-                                        <a href="{{ route('analisis_penetapan_program.edit', $analisisPenetapanProgram->id) }}"
-                                            class="btn btn-warning btn-sm">Ubah Dokumen</a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+        <div class="bg-white shadow-md rounded-md overflow-hidden">
+            <div class="bg-slate-700 text-white p-4">
+                <h2 class="text-lg font-semibold">Dokumen Analisis dan Penetapan Program PUPPS</h2>
+            </div>
+            <div class="p-6">
+                <table class="w-full border border-gray-300 rounded-md overflow-hidden">
+                    <thead class="bg-gray-200">
+                        <tr>
+                            <th class="p-4 border border-gray-100">Nama Dokumen</th>
+                            <th class="p-4 border border-gray-100">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border border-gray-300 bg-gray-50 hover:bg-gray-100 transition">
+                            <td class="p-4 text-center">SWOT</td>
+                            <td class="p-4 flex space-x-3 justify-center">
+                                <a href="{{ asset('storage/' . $analisisPenetapanProgram->dokumen_SWOT) }}" target="_blank"
+                                    class="px-4 py-2 text-white bg-blue-700 hover:bg-cyan-800 rounded-md transition">
+                                    Preview
+                                </a>
+                                <a href="{{ route('analisis_penetapan_program.edit', $analisisPenetapanProgram->id) }}"
+                                    class="px-4 py-2 text-white bg-yellow-500 hover:bg-yellow-600 rounded-md transition">
+                                    Ubah Dokumen
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     @else

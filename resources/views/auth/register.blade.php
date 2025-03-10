@@ -4,85 +4,112 @@
     <title>Register</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @vite(['resources/css/register.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        function togglePassword(inputId, toggleId) {
+            const passwordInput = document.getElementById(inputId);
+            const passwordToggle = document.getElementById(toggleId);
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordToggle.innerHTML = '<i class="fas fa-eye-slash"></i>'; 
+            } else {
+                passwordInput.type = 'password';
+                passwordToggle.innerHTML = '<i class="fas fa-eye"></i>';
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 </head>
-<body>
-    <div class="container-fluid">
-        <div class="left-section">
-                <div class="logo-container">
-                    <img class="logo_itats" style="width: 250px; height: auto;" src="Asset/Img/logo_itats.png"
-                        alt="ITATS Logo" />
-                    <h3 style="color: white; font-weight: bold;">ITATS<br><span> Teknik Informatika</span></h3>
-                    <p style="font-weight:bold;">Repository Laporan Evaluasi Diri
-                        <br> Program Studi Teknik Informatika
-                    </p>
-                </div>
+<body class="bg-blue-700 flex items-center justify-center min-h-screen">
+    <div class="flex w-full h-screen">
+        <!-- Left Section -->
+        <div class="sticky top-0 h-screen w-2/5 bg-blue-700 flex flex-col justify-center items-center text-white p-12">
+            <img alt="Institute Logo" class="mb-6" height="250" src="{{ asset('Asset/img/logo_itats.webp') }}" width="200" />
+            <h1 class="text-3xl font-bold">ITATS</h1>
+            <h2 class="text-2xl font-semibold">Teknik Informatika</h2>
+            <p class="mt-3 text-center text-orange-400 text-xl font-bold">
+                Repository Laporan Evaluasi Diri
+                <br />
+                Program Studi Teknik Informatika
+            </p>
         </div>
-        <div class="right-section">
-            <div class="register-box">
-                <h2>Silahkan Daftar</h2>
-                {{-- @if ($errors->any())
-                    <div>
-                        <ul>
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif --}}
-                <hr>
-                {{-- Alert success --}}
-                @if (session('success'))
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        {{ session('success') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
-            
-                {{-- Alert error --}}
-                @if ($errors->any())
-                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                        @foreach ($errors->all() as $error)
-                            <p>{{ $error }}</p>
-                        @endforeach
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
-                <div class="register-box">
-                <form action="{{ url('register') }}" method="POST">
-                    @csrf
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Nama Lengkap</label>
-                        <input type="text" name="name" class="form-control" placeholder="Masukkan Nama Lengkap" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Alamat Email</label>
-                        <input type="email" name="email" class="form-control @error('email') is-invalid @enderror" id="email" aria-describedby="emailHelp" value="{{ old('email') }}" placeholder="Masukkan Email" required>
-                        @error('email')
-                            <div class="text-danger" role="alert">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Kata Sandi</label>
-                        <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" id="password" placeholder="Masukkan password" required>
-                        @error('password')
-                            <div class="text-danger" role="alert">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
-                    <div class="mb-3">
-                        <label for="password_confirmation" class="form-label">Konfirmasi Kata Sandi</label>
-                        <input type="password" name="password_confirmation" class="form-control @error('password_confirmation') is-invalid @enderror" id="password_confirmation" placeholder="Masukkan password" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Daftar</button>
-                    <p></p>
-                    <p class="register" style="font-size: medium; color:rgb(255, 137, 58);">Sudah punya akun? <a href="{{ route('login') }}">Login sekarang</a></p>
-                </form>
+
+        <!-- Right Section -->
+        <div class="overflow-y-auto max-h-screen w-3/5 bg-white rounded-lg p-12">
+            <h2 class="text-3xl font-bold mb-3 text-center">
+                Silahkan Daftar
+            </h2>
+            <hr>
+            <form action="{{ url('register') }}" method="POST">
+                @csrf
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-lg">
+                        Nama Lengkap
+                    </label>
+                    <input class="w-full px-4 py-3 border rounded-lg text-lg @error('name') border-red-500 @enderror" placeholder="Masukkan Nama Lengkap"
+                        type="text" name="name" value="{{ old('name') }}" required>
+                    @error('name')
+                        <div class="text-red-500 text-sm mt-2">
+                            {{ $message }}
+                        </div>
+                    @enderror
                 </div>
-            </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-lg">
+                        Alamat Email
+                    </label>
+                    <input class="w-full px-4 py-3 border rounded-lg text-lg @error('email') border-red-500 @enderror" placeholder="Masukkan Email"
+                        type="email" name="email" value="{{ old('email') }}" required>
+                    @error('email')
+                        <div class="text-red-500 text-sm mt-2">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-lg">
+                        Kata Sandi
+                    </label>
+                    <div class="relative">
+                        <input id="password" class="w-full px-4 py-3 border rounded-lg text-lg @error('password') border-red-500 @enderror" placeholder="Masukkan password"
+                            type="password" name="password" required>
+                        <button type="button" id="password-toggle" class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-600" onclick="togglePassword('password', 'password-toggle')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    @error('password')
+                        <div class="text-red-500 text-sm mt-2">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-lg">
+                        Konfirmasi Kata Sandi
+                    </label>
+                    <div class="relative">
+                        <input id="password_confirmation" class="w-full px-4 py-3 border rounded-lg text-lg @error('password_confirmation') border-red-500 @enderror" placeholder="Masukkan password"
+                            type="password" name="password_confirmation" required>
+                        <button type="button" id="password-confirmation-toggle" class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-600" onclick="togglePassword('password_confirmation', 'password-confirmation-toggle')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    @error('password_confirmation')
+                        <div class="text-red-500 text-sm mt-2">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+                <button class="w-full bg-blue-700 text-white py-3 rounded-lg text-lg" type="submit">
+                    Daftar
+                </button>
+                <p class="mt-6 text-center text-gray-600 text-lg">
+                    Sudah punya akun?
+                    <a class="text-orange-500" href="{{ route('login') }}">
+                        Login sekarang
+                    </a>
+                </p>
+            </form>
         </div>
     </div>
 </body>
