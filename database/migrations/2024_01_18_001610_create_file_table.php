@@ -12,13 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('files', function (Blueprint $table) {
-            $table->unsignedBigInteger('api_id')->unique();
-            $table->unsignedBigInteger('folder_id')->nullable();
-            $table->string('title')->nullable(false);
-            $table->string('original_url')->nullable(false);
-            $table->string('short_url')->nullable();
-            $table->bigInteger('size')->nullable(false);
+            $table->id();
+            $table->string('name');
+            $table->string('path');
+            $table->integer('size');
+            $table->string('type');
+            $table->string('extension');
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->timestamps();
+
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade'); // Relasi ke tabel users
         });
     }
 

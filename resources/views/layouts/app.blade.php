@@ -3,12 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Deskripsi aplikasi">
-    <meta name="author" content="Nama Developer">
-    <meta name="keywords" content="Laravel, Aplikasi, Bootstrap">
+    <meta name="description"
+        content="Aplikasi Penyimpanan Digital Terpusat LAPORAN EVALUASI DIRI, JURUSAN TEKNIK INFORMATIKA. FAKULTAS TEKNIK ELEKTRO DAN TEKNOLOGI INFORMASI. INSTITUT TEKNOLOGI ADHI TAMA SURABAYA">
+    <meta name="author" content="Mahasiswa TI ITATS angkatan 22">
+    <meta name="keywords" content="repodigi">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ asset('images/logo_itats.png') }}" type="image/png">
     <title>@yield('title', 'Aplikasi Laravel')</title>
-    @vite(['resources/css/dashboard.css', 'resources/js/app.js'])
+    @vite(['resources/js/app.js', 'resources/css/dashboard.css'])
     <style>
         .menu-item {
             border-radius: 8px;
@@ -44,7 +46,7 @@
         </div>
         <div class="right-section">
             <div class="main-content bg-light">
-                @yield('content')    
+                @yield('content')
             </div>
         </div>
     </div>

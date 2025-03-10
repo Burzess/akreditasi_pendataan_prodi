@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Pendahuluan;
 use Illuminate\Http\Request;
+use App\Http\Requests\PendahuluanRequest;
 
 class PendahuluanController extends Controller
 {
@@ -21,14 +22,8 @@ class PendahuluanController extends Controller
         return view('pendahuluan.index', compact('pendahuluan'));
     }
 
-    public function store(Request $request)
+    public function store(PendahuluanRequest $request)
     {
-        $request->validate([
-            'dasar_penyusunan' => 'required|string',
-            'tim_penyusun_dan_tanggung_jawabnya' => 'required|string',
-            'mekanisme_kerja' => 'required|string',
-        ]);
-
         Pendahuluan::create([
             'periode_id' => $this->periodeId,
             'dasar_penyusunan' => $request->dasar_penyusunan,
@@ -39,14 +34,8 @@ class PendahuluanController extends Controller
         return redirect('pendahuluan')->with('success', 'Data berhasil ditambahkan!');
     }
 
-    public function update(Request $request, $id)
+    public function update(PendahuluanRequest $request, $id)
     {
-        $request->validate([
-            'dasar_penyusunan' => 'required|string',
-            'tim_penyusun_dan_tanggung_jawabnya' => 'required|string',
-            'mekanisme_kerja' => 'required|string',
-        ]);
-
         $pendahuluan = Pendahuluan::findOrFail($id);
         $pendahuluan->update([
             'dasar_penyusunan' => $request->dasar_penyusunan,

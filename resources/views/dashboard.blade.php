@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="d-flex align-items-center">
-        <img src="{{ asset('Asset/Img/logo_itats.png') }}" alt="Logo"
+        <img src="{{ asset('Asset/Img/logo_itats.webp') }}" alt="Logo"
             style="width: 140px; height: auto; margin-right: 0px;">
         <div>
             <h2>REPODIGI-LED INFOR</h2>
@@ -128,12 +128,11 @@
             var select = document.getElementById('periode');
             var periode = select.value === 'other' ? document.getElementById('new_periode').value : select.value;
 
-            if (periode.trim() === '') {
-                alert('Silakan masukkan periode yang valid.');
+            if (periode.trim() === '' || !/^\d{4}-\d{4}$/.test(periode)) {
+                alert('Silakan masukkan periode yang valid dalam format YYYY-YYYY.');
                 return;
             }
 
-            console.log("periode" + periode);
             fetch('/save-periode', {
                 method: 'POST',
                 headers: {
@@ -146,4 +145,5 @@
             });
         }
     </script>
+
 @endsection

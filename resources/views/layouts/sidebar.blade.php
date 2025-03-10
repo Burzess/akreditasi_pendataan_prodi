@@ -1,6 +1,7 @@
 <div class="sidebar col-md-2 text-light vh-100">
     <div class="mt-3 text-center">
-        <img src="{{ asset('Asset/Img/user1.png') }}" alt="User" class="rounded-circle" width="100">
+        {{-- <img src="{{ asset('Asset/Img/user1.png') }}" alt="User" class="rounded-circle" width="100"> --}}
+        <img class="w-8 h-8 rounded-full" src="https://ui-avatars.com/api/?name={{ Auth::user()->name }}" alt="user photo">
         <h5 class="mt-2">Hi {{ Auth::user()->name ?? 'Guest' }}!</h5>
     </div>
     <hr class="bg-light">

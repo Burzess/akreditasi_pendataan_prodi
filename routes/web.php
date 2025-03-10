@@ -25,13 +25,17 @@ use App\Http\Controllers\EvaluasiController;
 use App\Http\Controllers\PengendalianController;
 use App\Http\Controllers\PeningkatanController;
 
-Route::get('register', [AuthController::class, 'showRegisterForm'])->name('register');
-Route::post('register', [AuthController::class, 'register']);
-Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('login', [AuthController::class, 'login']);
-Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::middleware(['guest.custom'])->group(function () {
+    Route::get('register', [AuthController::class, 'showRegisterForm'])->name('register');
+    Route::post('register', [AuthController::class, 'register']);
+    Route::get('login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('login', [AuthController::class, 'login']);
+});
 
 Route::middleware(['auth'])->group(function () {
+    Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+
     Route::get('/', function () {
         $totalPengguna = User::count();
         $periodes = Periode::all();
@@ -179,7 +183,7 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{kriteria_id}/pelaksanaan/{pelaksanaan}', [PelaksanaanController::class, 'update'])->name('pelaksanaan.update');
             Route::delete('/{kriteria_id}/pelaksanaan/{pelaksanaan}', [PelaksanaanController::class, 'destroy'])->name('pelaksanaan.destroy');
 
-           // Evaluasi routes
+            // Evaluasi routes
             Route::get('/{kriteria_id}/evaluasi', [EvaluasiController::class, 'index'])->name('evaluasi.index');
             Route::get('/{kriteria_id}/evaluasi/create', [EvaluasiController::class, 'create'])->name('evaluasi.create');
             Route::post('/{kriteria_id}/evaluasi', [EvaluasiController::class, 'store'])->name('evaluasi.store');
