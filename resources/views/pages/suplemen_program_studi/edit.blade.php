@@ -1,57 +1,65 @@
 @extends('layouts.app')
 
-@section('title', 'kriteria')
+@section('title', 'Kriteria')
 
 @section('content')
-    <h1 class="mb-3 mt-2">SUPLEMEN PROGRAM STUDI</h1>
-    <nav aria-label="breadcrumb" class="mt-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('laporan_evaluasi_diri')}}">Laporan Evaluasi Diri</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('suplemen_program_studi.index')}}">Sumplemen Program Studi</a></li>
-            <li class="breadcrumb-item active" aria-current="page">update</li>
-        </ol>
-    </nav>
-    <hr>
-    <div class="container mt-4">
-        {{-- Tampilkan pesan error jika ada --}}
-        @if (session('error'))
-            <div class="alert alert-danger">
-                {{ session('error') }}
-            </div>
-        @endif
-        {{-- upload dok --}}
-        <div class="cocol-md-12 mb-4">
-            <div class="card">
-                <!-- Card Header -->
-                <div class="card-header" style="background-color: #1795a5; color: white;">
-                    <h2>Update Dokumen</h2>
+    {{-- Header --}}
+    <header class="mb-4 mt-2">
+        <h1 class="text-3xl font-bold text-yellow-400 mb-2">
+            Suplemen Program Studi
+        </h1>
+        <x-breadcrumb :items="[
+            ['label' => 'Dashboard', 'url' => route('dashboard')],
+            ['label' => 'Laporan Evaluasi Diri', 'url' => route('laporan_evaluasi_diri')],
+            ['label' => 'Suplemen Program Studi', 'url' => route('suplemen_program_studi.index')],
+            ['label' => 'Perbarui'],
+        ]" />
+    </header>
+
+    <div class="mt-4">
+        <form action="{{ route('suplemen_program_studi.update', $suplemenProgramStudi->id) }}" method="POST"
+            enctype="multipart/form-data" class="space-y-4" onsubmit="disableButton(this)">
+            @csrf
+            @method('PUT')
+
+            <div class="bg-white shadow-md rounded-lg overflow-hidden">
+                <div class="bg-indigo-600 text-white p-4">
+                    <h2 class="text-lg font-bold">Perbarui Dokumen</h2>
                 </div>
-                <div class="card-body">
-                    <form action="{{ route('suplemen_program_studi.update', ['id' => $suplemenProgramStudi->id]) }}" method="POST" enctype="multipart/form-data">
-                        @csrf
-                        @method('PUT')
-
-                        <!-- Upload Dokumen MBKM -->
-                        <div class="mb-3">
-                            <label for="dokumen_MBKM" class="form-label fw-bold">Dokumen MBKM</label>
-                            <input type="file" class="form-control @error('dokumen_MBKM') is-invalid @enderror"
-                                id="dokumen_MBKM" name="dokumen_MBKM" accept=".pdf,.doc,.docx" placeholder="Kosongkan jika tidak ad update">
-                            <small class="form-text text-danger">.pdf, .doc, .docx</small>
-                            @error('dokumen_MBKM')
-                                <div class="alert alert-danger" role="alert">
-                                    {{ $message }}
-                                </div>
-                            @enderror
+                <div class="p-4">
+                    <label class="block mb-1 text-gray-700 font-semibold">
+                        Laporan Rapat Tinjau Manajemen
+                    </label>
+                    <input type="file" name="dokumen_MBKM" required accept=".pdf, .doc, .docx"
+                        class="@error('dokumen_MBKM') border-red-500 file:border-red-500 @enderror {{ !$errors->has('dokumen_MBKM') ? 'border-gray-400' : '' }} block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-100">
+                    @error('dokumen_MBKM')
+                        <div class="text-red-500 text-sm mt-1">
+                            {{ $message }}
                         </div>
-
-                        <div class="d-flex justify-content-end gap-2">
-                            <button type="submit" class="btn btn-primary">Update</button>
-                            <a href="{{ route('suplemen_program_studi.index') }}" class="btn btn-secondary">Batal</a>
-                        </div>
-                    </form>
+                    @enderror
+                </div>
+                <div class="p-4 pt-1 flex justify-end space-x-2">
+                    <button type="submit" id="submit-button"
+                        class="text-white px-4 py-2 rounded-md text-sm bg-indigo-600 hover:bg-indigo-700 transition-colors">
+                        <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                    </button>
+                    <a href="{{ route('suplemen_program_studi.index') }}"
+                        class="bg-gray-500 text-white px-4 py-2 rounded-md hover:bg-gray-600">
+                        Batal
+                    </a>
                 </div>
             </div>
-        </div>
+        </form>
     </div>
+@endsection
+
+@section('scripts')
+    <script>
+        function disableButton(form) {
+            const button = form.querySelector('#submit-button');
+            button.disabled = true;
+            button.innerText = 'Menyimpan...';
+            button.style.cursor = 'not-allowed';
+        }
+    </script>
 @endsection

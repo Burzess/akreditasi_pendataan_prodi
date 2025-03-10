@@ -3,63 +3,65 @@
 @section('title', 'kriteria')
 
 @section('content')
-    <h1 class="mb-3 mt-2">ANALISIS DAN PENETAPAN PROGRAM PUPPS</h1>
-    <nav aria-label="breadcrumb" class="mt-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('laporan_evaluasi_diri') }}">Laporan Evaluasi Diri</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('analisis_penetapan_program.index') }}">ANALISIS DAN PENETAPAN
-                    PROGRAM PUPPS</a></li>
-            <li class="breadcrumb-item active" aria-current="page">
-                {{ isset($analisisPenetapanProgram) ? 'Update' : 'Create' }}</li>
-        </ol>
-    </nav>
-    <hr>
+    {{-- Header --}}
+    <header class="mb-4 mt-2">
+        <h1 class="text-3xl font-bold text-yellow-400 mb-2">Analisis dan Penetapan Program PUPPS
+        </h1>
+        <x-breadcrumb :items="[
+            ['label' => 'Dashboard', 'url' => route('dashboard')],
+            ['label' => 'Laporan Evaluasi Diri', 'url' => route('laporan_evaluasi_diri')],
+            ['label' => 'Analisis dan Penetapan Program PUPPS'],
+        ]" />
+    </header>
+
+    <div class="flex justify-end mb-4">
+        <a href="{{ route('laporan_evaluasi_diri') }}"
+            class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700 transition-colors">
+            Kembali
+        </a>
+    </div>
+
     <div class="container mt-4">
-        {{-- Tampilkan pesan error jika ada --}}
-        @if (session('error'))
-            <div class="alert alert-danger">
-                {{ session('error') }}
+        <div class="mb-6 shadow-lg">
+            <div class="bg-blue-700 text-white p-4 rounded-t-lg">
+                <h2 class="text-lg font-bold">Upload Dokumen</h2>
             </div>
-        @endif
+            <div class="p-6">
+                <form
+                    action="{{ isset($analisisPenetapanProgram) ? route('analisis_penetapan_program.update', ['id' => $analisisPenetapanProgram->id]) : route('analisis_penetapan_program.store') }}"
+                    method="POST" enctype="multipart/form-data" class="space-y-4">
+                    @csrf
+                    @if (isset($analisisPenetapanProgram))
+                        @method('PUT')
+                    @endif
 
-        {{-- upload dok --}}
-        <div class="container mt-4">
-            <div class="card">
-                <!-- Card Header -->
-                <div class="card-header" style="background-color: #1795a5; color: white;">
-                    <h2>Upload Dokumen</h2>
-                </div>
-                <div class="card-body">
-                    <form
-                        action="{{ isset($analisisPenetapanProgram) ? route('analisis_penetapan_program.update', ['id' => $analisisPenetapanProgram->id]) : route('analisis_penetapan_program.store') }}"
-                        method="POST" enctype="multipart/form-data">
-                        @csrf
+                    <div>
+                        <label for="dokumen_SWOT" class="block font-semibold mb-2">Dokumen SWOT</label>
+                        <input type="file" id="dokumen_SWOT" name="dokumen_SWOT" required accept=".pdf, .doc, .docx"
+                        class="@error('dokumen_SWOT') border-red-500 file:border-red-500 @enderror {{ !$errors->has('dokumen_SWOT') ? 'border-gray-400' : '' }} block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-300 ">
+                        <p class="text-sm text-red-500 mt-1">Format: .pdf, .doc, .docx</p>
+                        @error('dokumen_SWOT')
+                            <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
+                        @enderror
                         @if (isset($analisisPenetapanProgram))
-                            @method('PUT')
+                            <p class="mt-2 text-blue-600 underline">
+                                <a href="{{ asset('storage/' . $analisisPenetapanProgram->dokumen_SWOT) }}"
+                                    target="_blank">Lihat Dokumen</a>
+                            </p>
                         @endif
-                        <div class="mb-3">
-                            <label for="dokumen_SWOT" class="form-label fw-bold">Dokumen SWOT</label>
-                            <input type="file" class="form-control @error('dokumen_SWOT') is-invalid @enderror"
-                                id="dokumen_SWOT" name="dokumen_SWOT" required>
-                            <small class="form-text text-danger">.pdf, .doc, .docx</small>
-                            @if (isset($analisisPenetapanProgram))
-                                <p class="mt-2">Dokumen Saat Ini:
-                                    <a href="{{ asset('storage/' . $analisisPenetapanProgram->dokumen_SWOT) }}"
-                                        target="_blank">Lihat Dokumen</a>
-                                </p>
-                            @endif
-                        </div>
+                    </div>
 
-                        <div class="d-flex justify-content-end gap-2">
-                            @if(isset($analisisPenetapanProgram))
-                                <a href="{{ route('analisis_penetapan_program.index') }}" class="btn btn-secondary">Batal</a>
-                            @endif
-                            <button type="submit"
-                                class="btn btn-primary">{{ isset($analisisPenetapanProgram) ? 'Perbarui' : 'Kirim' }}</button>
-                        </div>
-                    </form>
-                </div>
+                    <div class="flex justify-end space-x-2">
+                        @if (isset($analisisPenetapanProgram))
+                            <a href="{{ route('analisis_penetapan_program.index') }}"
+                                class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600">Batal</a>
+                        @endif
+                        <button type="submit" id="submit-button"
+                            class="text-white px-4 py-2 rounded-md text-sm bg-blue-600 hover:bg-blue-700 transition-colors">
+                            <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

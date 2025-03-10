@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('periode_id');
             $table->string('judul');
-            $table->string('file_jadwal')->unique();
+            $table->string('file_jadwal');
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->foreign('periode_id')->references('id')->on('periodes');

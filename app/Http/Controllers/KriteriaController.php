@@ -23,7 +23,6 @@ class KriteriaController extends Controller
         $allKriterias = Cache::remember('all_kriterias', 3600, function () {
             return Kriteria::all();
         });
-    
 
         return view('pages.kriteria.index', compact('kriteria', 'allKriterias'));
     }

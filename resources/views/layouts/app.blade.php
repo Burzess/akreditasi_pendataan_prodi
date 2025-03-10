@@ -3,62 +3,97 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="description" content="Deskripsi aplikasi">
-    <meta name="author" content="Nama Developer">
-    <meta name="keywords" content="Laravel, Aplikasi, Bootstrap">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Aplikasi Laravel')</title>
-    @vite(['resources/css/dashboard.css', 'resources/js/app.js'])
-    <style>
-        .menu-item {
-            border-radius: 8px;
-            padding: 20px;
-            text-align: center;
-            background-color: #fff;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: background-color 0.3s, color 0.3s, transform 0.2s;
-        }
-
-        .menu-item:hover {
-            background-color: #f8b501;
-            color: white;
-            transform: scale(1.05);
-        }
-
-        .menu-item i {
-            font-size: 30px;
-            margin-bottom: 10px;
-            transition: color 0.3s;
-        }
-
-        .menu-item:hover i {
-            color: white;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width" />
+    <title>@yield('title', '')</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/izitoast/dist/css/iziToast.min.css">
+    <link rel="icon" href="{{ asset('images/logo_itats.png') }}" type="image/png">
+    @yield('styles')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
-    <div class="container-fluid">
-        <div class="left-section">
-            @include('layouts.sidebar')
-        </div>
-        <div class="right-section">
-            <div class="main-content bg-light">
-                @yield('content')    
-            </div>
+<body class="bg-gray-100">
+    <!-- Sidebar -->
+    @include('layouts.sidebar')
+    {{-- <x-sidebar user="{{ Auth::user()->name }}" /> --}}
+
+    <!-- Main Content -->
+    <div class="sm:ml-64 p-4">
+        <div class="p-4">
+            @yield('content')
         </div>
     </div>
-    @yield('scripts')
+
+    <script src="https://cdn.jsdelivr.net/npm/izitoast/dist/js/iziToast.min.js"></script>
     <script>
-        window.onload = function() {
-            const alerts = document.querySelectorAll('.alert');
-            alerts.forEach(function(alert) {
-                setTimeout(() => {
-                    alert.style.display = 'none';
-                }, 3000);
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar-multi-level-sidebar');
+            const button = document.querySelector('[data-drawer-toggle="sidebar-multi-level-sidebar"]');
+
+            if (!sidebar.contains(event.target) && !button.contains(event.target)) {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        document.querySelectorAll("[data-collapse-toggle]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const target = document.getElementById(button.getAttribute("aria-controls"));
+                console.log(`Button clicked for target: ${target.id}`);
+
+                if (target.classList.contains("hidden")) {
+                    console.log(`Target is hidden, showing it.`);
+                    target.classList.remove("hidden");
+                    target.style.height = "0px";
+                    target.style.overflow = "hidden";
+                    button.classList.add("bg-blue-700");
+
+                    requestAnimationFrame(() => {
+                        console.log(`Setting target height to its scroll height.`);
+                        target.style.height = target.scrollHeight + "px";
+                    });
+
+                    target.addEventListener("transitionend", function removeInlineStyle(event) {
+                        if (event.propertyName === "height" && !target.classList.contains(
+                            "hidden")) {
+                            console.log(`Transition end, removing inline styles.`);
+                            target.style.removeProperty("height");
+                            target.style.removeProperty("overflow");
+                            target.removeEventListener("transitionend", removeInlineStyle);
+                        }
+                    }, {
+                        once: true
+                    });
+
+                } else {
+                    console.log(`Target is visible, hiding it.`);
+                    target.style.height = `${target.scrollHeight}px`;
+
+                    requestAnimationFrame(() => {
+                        console.log(`Setting target height to 0 after allowing for scrollHeight.`);
+                        target.style.height = "0px";
+                        button.classList.remove("bg-blue-700");
+                    });
+
+                    target.addEventListener("transitionend", function hideElement(event) {
+                        if (event.propertyName === "height" && target.classList.contains(
+                            "hidden")) {
+                            console.log(`Transition end, ensuring target remains hidden.`);
+                            target.classList.add("hidden");
+                            target.style.removeProperty("height");
+                            target.style.removeProperty("overflow");
+                            target.removeEventListener("transitionend", hideElement);
+                        }
+                    }, {
+                        once: true
+                    });
+                }
             });
-        };
+        });
     </script>
+    <!-- Custom Scripts -->
+    @yield('scripts')
+
 </body>
 
 </html>

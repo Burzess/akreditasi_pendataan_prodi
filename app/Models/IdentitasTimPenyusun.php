@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use App\Traits\TracksUser;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Periode;
 
 class IdentitasTimPenyusun extends Model
 {
-    use TracksUser;
+    use TracksUser, HasFactory;
     protected $table = 'identitas_tim_penyusuns';
 
     protected $fillable = [
