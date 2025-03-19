@@ -28,21 +28,3 @@
         </div>
     </div>
 </nav>
-
-
-{{--
-<nav class="navbar navbar-expand-lg" style="background-color: #f8f9fa;">
-    <div class="container-fluid">
-        <ul class="nav nav-tabs" id="nav-tabs">
-            <li class="nav-item">
-                <a class="nav-link active" href="#" data-target="penetapan_tim_penyusun">Penetapan Tim Penyusun</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#" data-target="jadwal_kegiatan">Jadwal Kegiatan</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="#" data-target="pembagian_tugas">Pembagian Tugas</a>
-            </li>
-        </ul>
-    </div>
-</nav> --}}

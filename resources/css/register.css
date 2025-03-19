@@ -95,39 +95,6 @@ label {
     padding: 20px;
 }
 
-/* .register-box {
-    background-color: #3b5998;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 500px;
-}
-
-.register-box input {
-    width: 100%;
-    margin-bottom: 15px;
-    padding: 12px;
-    border: 1px solid #ddd;
-    color: antiquewhite !important;
-    border-radius: 5px;
-}
-
-.register-box button {
-    width: 100%;
-    padding: 12px;
-    background-color: #024CAA;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.register-box button:hover {
-    background-color: #e68729 !important;
-} */
-
-
-
-
 .register-box {
     max-width: 500px;
     margin: 0 auto;

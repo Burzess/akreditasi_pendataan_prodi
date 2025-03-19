@@ -14,8 +14,8 @@
     }
 
     .sidebar img {
-        max-width: 100%; /* Pastikan gambar tidak melebihi lebar sidebar */
-        height: auto; /* Biarkan tinggi mengikuti aspek rasio */
+        max-width: 100%;
+        height: auto;
     }
 
     .dropdown-submenu .dropdown-menu {
@@ -120,7 +120,7 @@ body {
 .sidebar ul li a {
     color: white;
     text-decoration: none;
-    white-space: normal; 
+    white-space: normal;
     word-wrap: break-word;
 }
 
@@ -218,7 +218,6 @@ table {
 table th:nth-child(6),
 table td:nth-child(6) {
     width: 150px;
-    /* Atur sesuai kebutuhan */
     text-align: center;
 }
 

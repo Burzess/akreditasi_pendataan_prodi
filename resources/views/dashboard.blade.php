@@ -129,7 +129,7 @@
             var periode = select.value === 'other' ? document.getElementById('new_periode').value : select.value;
 
             if (periode.trim() === '') {
-                alert('Silakan masukkan periode yang valid.');
+                alert('Silahkan masukkan periode yang valid.');
                 return;
             }
 
