@@ -19,7 +19,7 @@ class KondisiEksternalController extends Controller
     public function index()
     {
         $kondisiEksternal = KondisiEksternal::where('periode_id', $this->periodeId)->first();
-        return view('pages.kondisi_eksternal.index', compact('kondisiEksternal'));
+        return view('pages.kondisi_eksternal', compact('kondisiEksternal'));
     }
 
     /**

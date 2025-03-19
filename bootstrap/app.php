@@ -12,7 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
-            'check.periode' => \App\Http\Middleware\CheckPeriode::class
+            'check.periode' => \App\Http\Middleware\CheckPeriode::class,
+            'guest.custom' => \App\Http\Middleware\GuestMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

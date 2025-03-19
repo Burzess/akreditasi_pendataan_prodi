@@ -17,8 +17,8 @@ class PendahuluanController extends Controller
 
     public function index()
     {
-        $pendahuluan = Pendahuluan::where('periode_id', $this->periodeId)->first();
-        return view('pendahuluan.index', compact('pendahuluan'));
+        $pendahuluan = Pendahuluan::where('periode_id', $this->periodeId)->first(); 
+        return view('pages.pendahuluan.index', compact('pendahuluan'));
     }
 
     public function store(Request $request)
@@ -42,9 +42,9 @@ class PendahuluanController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'dasar_penyusunan' => 'required|string',
-            'tim_penyusun_dan_tanggung_jawabnya' => 'required|string',
-            'mekanisme_kerja' => 'required|string',
+            'dasar_penyusunan' => 'nullable|string',
+            'tim_penyusun_dan_tanggung_jawabnya' => 'nullable|string',
+            'mekanisme_kerja' => 'nullable|string',
         ]);
 
         $pendahuluan = Pendahuluan::findOrFail($id);

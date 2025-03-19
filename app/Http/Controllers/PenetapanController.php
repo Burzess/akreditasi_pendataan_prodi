@@ -26,17 +26,17 @@ class PenetapanController extends Controller
 
     public function index(Request $request)
     {
-        $kriteriaId = $request->kriteria_id;
+        $kriteria_id = $request->kriteria_id;
         $allKriterias = Cache::remember('all_kriterias', 3600, function () {
             return Kriteria::all();
         });
 
-        $penetapan = Penetapan::where('kriteria_id', $kriteriaId)
+        $penetapan = Penetapan::where('kriteria_id', $kriteria_id)
             ->where('periode_id', $this->periodeId)
             ->with(['iku', 'ikt'])
             ->first();
 
-        return view('pages.kriteria.penetapan', compact('penetapan', 'kriteriaId', 'allKriterias'));
+        return view('pages.kriteria.penetapan.index', compact('penetapan', 'kriteria_id', 'allKriterias'));
     }
 
     public function create($kriteria_id)
@@ -44,7 +44,7 @@ class PenetapanController extends Controller
         $allKriterias = Cache::remember('all_kriterias', 3600, function () {
             return Kriteria::all();
         });
-        return view('pages.kriteria.form_penetapan', compact('kriteria_id', 'allKriterias'));
+        return view('pages.kriteria.penetapan.create', compact('kriteria_id', 'allKriterias'));
     }
 
     public function store(Request $request)
@@ -70,7 +70,7 @@ class PenetapanController extends Controller
                 'capaian_ikt.required' => 'Capaian harus diisi.',
             ];
 
-            $request->validate( [
+            $request->validate([
                 'RENTRA' => 'required|file|mimes:pdf,doc,docx|max:2048',
                 'RENOP' => 'required|file|mimes:pdf,doc,docx|max:2048',
                 'SK' => 'required|file|mimes:pdf,doc,docx|max:2048',
@@ -122,13 +122,13 @@ class PenetapanController extends Controller
         $allKriterias = Cache::remember('all_kriterias', 3600, function () {
             return Kriteria::all();
         });
-    return view('pages.kriteria.edit_penetapan', compact('penetapan', 'kriteria_id', 'allKriterias'));
+        return view('pages.kriteria.penetapan.edit', compact('penetapan', 'kriteria_id', 'allKriterias'));
     }
-    
+
 
     public function update(Request $request, $kriteria_id, $penetapan_id)
     {
-        $section = $request->input('section', 'iku'); // Default ke IKU
+        $section = $request->input('section', 'iku');
 
         $rules = [];
 
@@ -183,12 +183,12 @@ class PenetapanController extends Controller
             }
         }
 
-        $penetapan->updated_by =auth()->id();
+        $penetapan->updated_by = auth()->id();
         $penetapan->save();
 
         return redirect()->route('penetapan.index', $kriteria_id)->with('success', 'Penetapan berhasil diperbarui.');
     }
 
-    
+
 
 }

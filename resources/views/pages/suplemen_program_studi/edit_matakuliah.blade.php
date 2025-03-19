@@ -3,62 +3,75 @@
 @section('title', 'kriteria')
 
 @section('content')
-    <h1 class="mb-3 mt-2">SUPLEMEN PROGRAM STUDI</h1>
-    <nav aria-label="breadcrumb" class="mt-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('laporan_evaluasi_diri')}}">Laporan Evaluasi Diri</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('suplemen_program_studi.index')}}">Sumplemen Program Studi</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Update Matakuliah</li>
-        </ol>
-    </nav>
-    <hr>
+    {{-- Header --}}
+    <header class="mb-4 mt-2">
+        <h1 class="text-3xl font-bold text-yellow-400 mb-2">
+            Suplemen Program Studi
+        </h1>
+        <x-breadcrumb :items="[
+            ['label' => 'Dashboard', 'url' => route('dashboard')],
+            ['label' => 'Laporan Evaluasi Diri', 'url' => route('laporan_evaluasi_diri')],
+            ['label' => 'Suplemen Program Studi', 'url' => route('suplemen_program_studi.index')],
+            ['label' => 'Perbarui Matakuliah'],
+        ]" />
+    </header>
+
     <div class="container mt-4">
-        {{-- Tampilkan pesan error jika ada --}}
-        @if (session('error'))
-            <div class="alert alert-danger">
-                {{ session('error') }}
-            </div>
-        @endif
-        {{-- upload dok --}}
-        <div class="cocol-md-12 mb-4">
-            <div class="card">
-                <!-- Card Header -->
-                <div class="card-header" style="background-color: #1795a5; color: white;">
-                    <h2>Update Data</h2>
+        <div class="w-full mb-4">
+            <div class="bg-white shadow-md rounded-lg">
+                <div class="bg-teal-600 text-white p-4 rounded-t-lg">
+                    <h2 class="text-lg font-semibold">Update Data</h2>
                 </div>
-                <div class="card-body">
-                    <form action="{{ route('matakuliah.update', ['id' => $matakuliah->id]) }}" method="POST" enctype="multipart/form-data">
+                <div class="p-6">
+                    <form action="{{ route('matakuliah.update', ['id' => $matakuliah->id]) }}" method="POST"
+                        enctype="multipart/form-data" class="space-y-4">
                         @csrf
                         @method('PUT')
 
-                        <div class="form-group">
-                            <label for="semester">Semester</label>
-                            <input type="text" class="form-control" id="semester" name="semester" value="{{ $matakuliah->semester }}">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="semester" class="block font-medium">Semester</label>
+                                <input type="text"
+                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
+                                    id="semester" name="semester" value="{{ $matakuliah->semester }}">
+                            </div>
+                            <div>
+                                <label for="nama_mata_kuliah" class="block font-medium">Nama Mata Kuliah</label>
+                                <input type="text"
+                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
+                                    id="nama_mata_kuliah" name="nama_mata_kuliah"
+                                    value="{{ $matakuliah->nama_mata_kuliah }}">
+                            </div>
+                            <div>
+                                <label for="teori" class="block font-medium">Teori</label>
+                                <input type="text"
+                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
+                                    id="teori" name="teori" value="{{ $matakuliah->teori }}">
+                            </div>
+                            <div>
+                                <label for="praktikum" class="block font-medium">Praktikum</label>
+                                <input type="text"
+                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
+                                    id="praktikum" name="praktikum" value="{{ $matakuliah->praktikum }}">
+                            </div>
+                            <div>
+                                <label for="sks" class="block font-medium">SKS</label>
+                                <input type="text"
+                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
+                                    id="sks" name="sks" value="{{ $matakuliah->sks }}">
+                            </div>
+                            <div>
+                                <label for="keterangan" class="block font-medium">Keterangan</label>
+                                <input type="text"
+                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
+                                    id="keterangan" name="keterangan" value="{{ $matakuliah->keterangan }}">
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="nama_mata_kuliah">Nama Mata Kuliah</label>
-                            <input type="text" class="form-control" id="nama_mata_kuliah" name="nama_mata_kuliah" value="{{ $matakuliah->nama_mata_kuliah }}">
-                        </div>
-                        <div class="form-group">
-                            <label for="teori">Teori</label>
-                            <input type="text" class="form-control" id="teori" name="teori" value="{{ $matakuliah->teori }}">
-                        </div>
-                        <div class="form-group">
-                            <label for="praktikum">Praktikum</label>
-                            <input type="text" class="form-control" id="praktikum" name="praktikum" value="{{ $matakuliah->praktikum }}">
-                        </div>
-                        <div class="form-group">
-                            <label for="sks">SKS</label>
-                            <input type="text" class="form-control" id="sks" name="sks" value="{{ $matakuliah->sks }}">
-                        </div>
-                        <div class="form-group">
-                            <label for="keterangan">Keterangan</label>
-                            <input type="text" class="form-control" id="keterangan" name="keterangan" value="{{ $matakuliah->keterangan }}">
-                        </div>
-                        <div class="d-flex justify-content-end mt-3 gap-2">
-                            <button type="submit" class="btn btn-primary">Update</button>
-                            <a href="{{ route('suplemen_program_studi.index') }}" class="btn btn-secondary">Batal</a>
+                        <div class="flex justify-end mt-3 gap-2">
+                            <button type="submit"
+                                class="bg-teal-600 text-white px-4 py-2 rounded hover:bg-teal-700">Update</button>
+                            <a href="{{ route('suplemen_program_studi.index') }}"
+                                class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">Batal</a>
                         </div>
                     </form>
                 </div>
@@ -66,4 +79,3 @@
         </div>
     </div>
 @endsection
-

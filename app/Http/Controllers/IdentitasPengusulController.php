@@ -19,7 +19,7 @@ class IdentitasPengusulController extends Controller
     public function index()
     {
         $identitasPengusul = IdentitasPengusul::where('periode_id', $this->periodeId)->first();
-        return view('identitas_pengusul.index', compact('identitasPengusul'));
+        return view('pages.identitas_pengusul.index', compact('identitasPengusul'));
     }
 
     /**

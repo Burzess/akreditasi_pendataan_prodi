@@ -3,12 +3,11 @@
 @section('title', 'Dashboard')
 
 @section('content')
-    <div class="d-flex align-items-center">
-        <img src="{{ asset('Asset/Img/logo_itats.png') }}" alt="Logo"
-            style="width: 140px; height: auto; margin-right: 0px;">
+    <div class="flex items-center space-x-4">
+        <img src="{{ asset('Asset/img/logo_itats.webp') }}" alt="Logo" class="w-36 h-auto">
         <div>
-            <h2>REPODIGI-LED INFOR</h2>
-            <p style="margin: 0;">
+            <h2 class="text-2xl font-bold">REPODIGI-LED INFOR</h2>
+            <p class="text-gray-600">
                 Aplikasi Penyimpanan Digital Terpusat LAPORAN EVALUASI DIRI<br>
                 JURUSAN TEKNIK INFORMATIKA<br>
                 FAKULTAS TEKNIK ELEKTRO DAN TEKNOLOGI INFORMASI<br>
@@ -16,111 +15,86 @@
             </p>
         </div>
     </div>
-    <hr>
-
-    @if (session('warning'))
-        <div class="alert-container">
-            <div id="warning-message" class="alert alert-warning" role="alert">
-                {{ session('warning') }}
-            </div>
+    <hr class="my-4">
+    
+    <div class="flex flex-wrap justify-between space-x-4 md:space-x-8">
+        <div class="w-full mb-2 md:w-auto">
+            <label for="periode" class="block font-bold">Pilih Periode</label>
+            <select name="periode" id="periode" class="block w-full p-2 border rounded-md" onchange="toggleInput()">
+                <option value="" disabled {{ session('periode') ? '' : 'selected' }}>Pilih Periode</option>
+                @foreach ($periodes as $periode)
+                    <option value="{{ $periode->periode }}"
+                        {{ session('periode') === $periode->periode ? 'selected' : '' }}>{{ $periode->periode }}</option>
+                @endforeach
+                <option value="other">Lainnya</option>
+            </select>
+            <input type="text" id="new_periode" class="mt-2 p-2 border rounded-md hidden"
+                placeholder="Masukkan Periode Baru" onblur="savePeriode()">
         </div>
-    @endif
-
-    <div class="row" style="padding-left: 10px;">
-        <div class="col-md-3">
-            <div class="form-group">
-                <label for="periode" class="form-label" style="font-weight: bold;">Pilih Periode</label>
-                <select name="periode" id="periode" class="form-control" onchange="toggleInput()" class="bg-success">
-                    <option value="" disabled {{ session('periode') ? '' : 'selected' }}>Pilih Periode</option>
-                    @foreach ($periodes as $periode)
-                        <option value="{{ $periode->periode }}"
-                            {{ session('periode') === $periode->periode ? 'selected' : '' }}>{{ $periode->periode }}
-                        </option>
-                    @endforeach
-                    <option value="other">Lainnya</option>
-                </select>
-                <input type="text" id="new_periode" class="form-control mt-2" placeholder="Masukkan Periode Baru"
-                    style="display: none;" onblur="savePeriode()">
-            </div>
-        </div>
-        <!-- Card 1 -->
-        <div class="d-flex justify-content-end">
-            <div class="col-md-3">
-                <div class="card text-white bg-primary mb-3">
-                    <div class="card-body">
-                        <h4 class="card-title">Total Pengguna</h4>
-                        <p class="card-text">Pengguna Terdaftar {{ $totalPengguna }}</p>
-                    </div>
-                </div>
+        <div class="w-full md:w-auto text-right">
+            <div class="bg-blue-500 text-white p-4 rounded-lg shadow-md">
+                <h4 class="text-lg font-bold">Total Pengguna</h4>
+                <p>Pengguna Terdaftar {{ $totalPengguna }}</p>
             </div>
         </div>
     </div>
 
-    <div class="container mt-3 mb-3">
-        <div class="row g-3">
-            <div class="col-md-4">
-                <a href="{{ route('identitas_pengusul.index') }}" class="text-decoration-none">
-                    <div class="menu-item">
-                        <i class="fas fa-user"></i>
-                        <h5 style="color: black !important;">Identitas Pengusul</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="{{ route('identitas_tim_penyusun.index') }}" class="text-decoration-none">
-                    <div class="menu-item">
-                        <i class="fas fa-users"></i>
-                        <h5 style="color: black !important;">Identitas Tim Penyusun LED</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="{{ route('kataPengantar.index') }}" class="text-decoration-none">
-                    <div class="menu-item">
-                        <i class="fas fa-pen"></i>
-                        <h5 style="color: black !important;">Kata Pengantar</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="{{ route('ringkasanEksekutif.index') }}" class="text-decoration-none">
-                    <div class="menu-item">
-                        <i class="fas fa-clipboard"></i>
-                        <h5 style="color: black !important;">Ringkasan Eksekutif</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="{{ route('pendahuluan.index') }}" class="text-decoration-none">
-                    <div class="menu-item">
-                        <i class="fas fa-lightbulb"></i>
-                        <h5 style="color: black !important;">Pendahuluan</h5>
-                    </div>
-                </a>
-            </div>
-            <div class="col-md-4">
-                <a href="{{ route('laporan_evaluasi_diri') }}" class="text-decoration-none">
-                    <div class="menu-item">
-                        <i class="fas fa-book"></i>
-                        <h5 style="color: black !important;">Laporan Evaluasi Diri</h5>
-                    </div>
-                </a>
-            </div>
-        </div>
+    @php
+        $menuItems = [
+            ['route' => 'identitas_pengusul.index', 'icon' => 'fas fa-user', 'name' => 'Identitas Pengusul'],
+            [
+                'route' => 'identitas_tim_penyusun.index',
+                'icon' => 'fas fa-users',
+                'name' => 'Identitas Tim Penyusun LED',
+            ],
+            ['route' => 'kataPengantar.index', 'icon' => 'fas fa-pen', 'name' => 'Kata Pengantar'],
+            ['route' => 'ringkasanEksekutif.index', 'icon' => 'fas fa-clipboard', 'name' => 'Ringkasan Eksekutif'],
+            ['route' => 'pendahuluan.index', 'icon' => 'fas fa-lightbulb', 'name' => 'Pendahuluan'],
+            ['route' => 'laporan_evaluasi_diri', 'icon' => 'fas fa-book', 'name' => 'Laporan Evaluasi Diri'],
+        ];
+    @endphp
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+        @foreach ($menuItems as $item)
+            <a href="{{ route($item['route']) }}" class="menu-item">
+                <i class="{{ $item['icon'] }} text-xl text-blue-500 hover:text-white"></i>
+                <h5 class="font-bold text-black">{{ $item['name'] }}</h5>
+            </a>
+        @endforeach
     </div>
 @endsection
+
 @section('scripts')
     <script>
+        @if (session('success'))
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+
+        @if (session('warning'))
+            console.log("Session warning ditemukan: {{ session('warning') }}");
+            iziToast.warning({
+                title: 'Peringatan',
+                message: '{{ session('warning') }}',
+                position: 'topRight',
+                timeout: 5000,
+                color: '#F2C464'
+            });
+        @endif
+
         function toggleInput() {
             var select = document.getElementById('periode');
             var input = document.getElementById('new_periode');
             if (select.value === 'other') {
-                input.style.display = 'block';
+                input.classList.remove('hidden');
                 input.focus();
             } else {
                 savePeriode();
-                input.style.display = 'none';
-                document.getElementById('alert-container')?.classList.add('d-none');
+                input.classList.add('hidden');
             }
         }
 
@@ -133,7 +107,6 @@
                 return;
             }
 
-            console.log("periode" + periode);
             fetch('/save-periode', {
                 method: 'POST',
                 headers: {
@@ -146,4 +119,37 @@
             });
         }
     </script>
+@endsection
+
+@section('styles')
+    <style>
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s, color 0.3s, transform 0.2s;
+        }
+
+        .menu-item:hover {
+            background-color: #f8b501;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .menu-item i {
+            font-size: 30px;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .menu-item:hover i {
+            color: white;
+        }
+    </style>
 @endsection

@@ -3,74 +3,72 @@
 @section('title', 'kriteria')
 
 @section('content')
-    @include('components.nav_kriteria')
+    <x-nav-kriteria :allKriterias="$allKriterias" kriteriaId="{{ $kriteria->id }}" />
 
-    <h1 class="mb-3 mt-2">Kriteria - C.{{ $kriteria->id . " " . $kriteria->nama_kriteria }}</h1>
-    <nav aria-label="breadcrumb" class="mt-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Struktur Laporan</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('laporan_evaluasi_diri')}}">Laporan Evaluasi Diri</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Kriteria C.{{ $kriteria->id }}</li>
-        </ol>
-    </nav>
-    <hr>
-    <div class="container mt-4">
-        <div class="row">
-            <!-- Card 1 -->
-            <div class="col-md-4 mb-3">
-                <a href="{{route('penetapan.index', $kriteria->id)}}" class="text-decoration-none">
-                    <div class="card text-center shadow-sm bg-secondary text-white d-flex flex-column" style="min-height: 150px;">
-                        <div class="card-body">
-                            <h5 class="card-title text-white">Penetapan</h5>
-                            <p class="card-text">Deskripsi singkat Penetapan</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <!-- Card 2 -->
-            <div class="col-md-4 mb-3">
-                <a href="{{ route('pelaksanaan.index', $kriteria->id)}}" class="text-decoration-none">
-                    <div class="card text-center shadow-sm bg-danger text-white d-flex flex-column" style="min-height: 150px;">
-                        <div class="card-body">
-                            <h5 class="card-title text-white">Pelaksanaan</h5>
-                            <p class="card-text">Deskripsi singkat tentang Pelaksanaan</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <!-- Card 3 -->
-            <div class="col-md-4 mb-3">
-                <a href="{{ route('evaluasi.index', $kriteria->id)}}" class="text-decoration-none">
-                    <div class="card text-center shadow-sm bg-warning text-white d-flex flex-column" style="min-height: 150px;">
-                        <div class="card-body">
-                            <h5 class="card-title text-white">Evaluasi</h5>
-                            <p class="card-text">Deskripsi singkat tentang Evaluasi</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <!-- Card 4 -->
-            <div class="col-md-4 mb-3">
-                <a href="{{ route('pengendalian.index', $kriteria->id)}}" class="text-decoration-none">
-                    <div class="card text-center shadow-sm bg-primary text-white d-flex flex-column" style="min-height: 150px;">
-                        <div class="card-body">
-                            <h5 class="card-title text-white">Pengendalian</h5>
-                            <p class="card-text">Deskripsi singkat tentang Pengendalian</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-            <!-- Card 5 -->
-            <div class="col-md-4 mb-3">
-                <a href="{{ route('peningkatan.index', $kriteria->id)}}" class="text-decoration-none">
-                    <div class="card text-center shadow-sm bg-success text-white d-flex flex-column" style="min-height: 150px;">
-                        <div class="card-body">
-                            <h5 class="card-title text-white">Peningkatan</h5>
-                            <p class="card-text">Deskripsi singkat tentang Peningkatan</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
+    {{-- Header --}}
+    <header class="mb-4 mt-2">
+        <h1 class="text-3xl font-bold text-yellow-400 mb-2">Kriteria - C.{{ $kriteria->id . ' ' . $kriteria->nama_kriteria }}
+        </h1>
+        <x-breadcrumb :items="[
+            ['label' => 'Dashboard', 'url' => route('dashboard')],
+            ['label' => 'Laporan Evaluasi Diri', 'url' => route('laporan_evaluasi_diri')],
+            ['label' => 'Kriteria C' . $kriteria->id],
+        ]" />
+    </header>
+
+    <div class="flex justify-end mb-4">
+        <a href="{{ route('laporan_evaluasi_diri') }}"
+            class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700 transition-colors">
+            Kembali
+        </a>
+    </div>
+
+    <div class="container mx-auto mt-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Card 1: Penetapan -->
+            <a href="{{ route('penetapan.index', $kriteria->id) }}" class="text-decoration-none group">
+                <div
+                    class="block max-w-sm p-6 bg-gray-600 rounded-lg shadow-md text-white text-center transition-transform duration-300 ease-in-out hover:scale-105">
+                    <h5 class="mb-2 text-xl font-bold">Penetapan</h5>
+                    <p class="text-sm">Deskripsi singkat Penetapan</p>
+                </div>
+            </a>
+
+            <!-- Card 2: Pelaksanaan -->
+            <a href="{{ route('pelaksanaan.index', $kriteria->id) }}" class="text-decoration-none group">
+                <div
+                    class="block max-w-sm p-6 bg-red-600 rounded-lg shadow-md text-white text-center transition-transform duration-300 ease-in-out hover:scale-105">
+                    <h5 class="mb-2 text-xl font-bold">Pelaksanaan</h5>
+                    <p class="text-sm">Deskripsi singkat tentang Pelaksanaan</p>
+                </div>
+            </a>
+
+            <!-- Card 3: Evaluasi -->
+            <a href="{{ route('evaluasi.index', $kriteria->id) }}" class="text-decoration-none group">
+                <div
+                    class="block max-w-sm p-6 bg-yellow-400 rounded-lg shadow-md text-white text-center transition-transform duration-300 ease-in-out hover:scale-105">
+                    <h5 class="mb-2 text-xl font-bold">Evaluasi</h5>
+                    <p class="text-sm">Deskripsi singkat tentang Evaluasi</p>
+                </div>
+            </a>
+
+            <!-- Card 4: Pengendalian -->
+            <a href="{{ route('pengendalian.index', $kriteria->id) }}" class="text-decoration-none group">
+                <div
+                    class="block max-w-sm p-6 bg-blue-600 rounded-lg shadow-md text-white text-center transition-transform duration-300 ease-in-out hover:scale-105">
+                    <h5 class="mb-2 text-xl font-bold">Pengendalian</h5>
+                    <p class="text-sm">Deskripsi singkat tentang Pengendalian</p>
+                </div>
+            </a>
+
+            <!-- Card 5: Peningkatan -->
+            <a href="{{ route('peningkatan.index', $kriteria->id) }}" class="text-decoration-none group">
+                <div
+                    class="block max-w-sm p-6 bg-green-600 rounded-lg shadow-md text-white text-center transition-transform duration-300 ease-in-out hover:scale-105">
+                    <h5 class="mb-2 text-xl font-bold">Peningkatan</h5>
+                    <p class="text-sm">Deskripsi singkat tentang Peningkatan</p>
+                </div>
+            </a>
         </div>
     </div>
 @endsection

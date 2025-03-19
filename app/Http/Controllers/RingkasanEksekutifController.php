@@ -20,7 +20,7 @@ class RingkasanEksekutifController extends Controller
     public function index()
     {
         $ringkasanEksekutif = RingkasanEksekutif::where('periode_id', $this->periodeId)->first();
-        return view('pages.ringkasan_eksekutif', compact('ringkasanEksekutif'));
+        return view('pages.ringkasan_eksekutif.index', compact('ringkasanEksekutif'));
     }
 
     /**
@@ -28,11 +28,11 @@ class RingkasanEksekutifController extends Controller
      */
     public function store(Request $request)
     {
-        $content = $request->input('content');
-        $ringkasanEksekutif = new RingkasanEksekutif();
-        $ringkasanEksekutif->periode_id = $this->periodeId;
-        $ringkasanEksekutif->content = $content;
-        $ringkasanEksekutif->save();
+        \Log::info($request);
+        $ringkasanEksekutif = RingkasanEksekutif::create([
+            'periode_id' => $this->periodeId,
+            'content' => $request->input('content'),
+        ]);
 
         return redirect()->route('ringkasanEksekutif.index');
     }
@@ -43,10 +43,8 @@ class RingkasanEksekutifController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $content = $request->input('content');
         $ringkasanEksekutif = RingkasanEksekutif::findOrFail($id);
-        $ringkasanEksekutif->content = $content;
-        $ringkasanEksekutif->save();
+        $ringkasanEksekutif->update(['content' => $request->input('content')]);
 
         return redirect()->route('ringkasanEksekutif.index');
     }

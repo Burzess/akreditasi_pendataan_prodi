@@ -14,11 +14,12 @@ return new class extends Migration
         Schema::create('pembagian_tugas', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('periode_id');
-            $table->string('nama_PIC');
+            $table->unsignedBigInteger('PIC');
             $table->string('nama_anggota');
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->foreign('periode_id')->references('id')->on('periodes');
+            $table->foreign('PIC')->references('id')->on('penetapan_tim_penyusuns')->onDelete('cascade');
             $table->foreign('created_by')->references('id')->on('users')->onDelete('set null');
             $table->foreign('updated_by')->references('id')->on('users')->onDelete('set null');
             $table->timestamps();

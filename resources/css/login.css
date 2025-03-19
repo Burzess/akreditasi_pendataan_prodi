@@ -70,26 +70,6 @@ body {
     font-size: 1.1rem;
 }
 
-.social-login a {
-    text-decoration: none;
-    display: inline-block;
-    width: 48%;
-    text-align: center;
-    padding: 10px;
-    color: #fff;
-    font-size: 1rem;
-    margin: 10px 0;
-    border-radius: 5px;
-}
-
-.social-login a.facebook {
-    background-color: #3b5998;
-}
-
-.social-login a.google {
-    background-color: #db4437;
-}
-
 .right-section {
     width: 55%;
     height: 80%;
@@ -205,10 +185,6 @@ body {
 
 .login-box button[type="submit"]:hover {
     background-color: #e68729 !important;
-}
-
-.login-box .social-login a {
-    margin-bottom: 10px;
 }
 
 .login-box .terms {

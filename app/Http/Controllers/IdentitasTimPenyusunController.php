@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\IdentitasTimPenyusun;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Validator;
 
 class IdentitasTimPenyusunController extends Controller
 {
@@ -19,8 +21,30 @@ class IdentitasTimPenyusunController extends Controller
      */
     public function index()
     {
-        $identitasTimPenyusuns = IdentitasTimPenyusun::where('periode_id', $this->periodeId)->paginate(10);
-        return view('identitas_tim_penyusun.index', compact('identitasTimPenyusuns'));
+        $identitasTimPenyusuns = IdentitasTimPenyusun::where('periode_id', $this->periodeId)->get();
+
+        return view('pages.identitas_tim_penyusun.index', compact('identitasTimPenyusuns'));
+    }
+
+    public function getData()
+    {
+        $identitasTimPenyusuns = IdentitasTimPenyusun::where('periode_id', $this->periodeId)->get();
+        return response()->json($identitasTimPenyusuns);
+    }
+
+    public function search(Request $request)
+    {
+        $searchTerm = $request->input('query');
+
+        $identitasTimPenyusuns = IdentitasTimPenyusun::where('nama', 'like', "%$searchTerm%")
+            ->orWhere('NIP', 'like', "%$searchTerm%")
+            ->orWhere('jabatan', 'like', "%$searchTerm%")
+            ->paginate(10);
+
+        return response()->json([
+            'data' => $identitasTimPenyusuns->items(),
+            'pagination' => (string) $identitasTimPenyusuns->links()
+        ]);
     }
 
     /**
@@ -28,7 +52,15 @@ class IdentitasTimPenyusunController extends Controller
      */
     public function create()
     {
-        return view('identitas_tim_penyusun.form');
+        return view('pages.identitas_tim_penyusun.form');
+    }
+
+    protected function handleValidationError($request, $validator, $user = null)
+    {
+        return Redirect::back()
+            ->withErrors($validator)
+            ->withInput()
+            ->with('edit_user', $user);
     }
 
     /**
@@ -36,9 +68,9 @@ class IdentitasTimPenyusunController extends Controller
      */
     public function store(Request $request)
     {
-        $validatedData = $request->validate([
+        $validatedData = Validator::make($request->all(), [
             'nama' => 'required|string|max:255',
-            'NIP' => 'required|string|max:255',
+            'NIP' => 'required|string|max:255|unique:identitas_tim_penyusuns,NIP',
             'jabatan' => 'required|string|max:255',
         ], [
             'nama.required' => 'Nama harus diisi.',
@@ -47,14 +79,20 @@ class IdentitasTimPenyusunController extends Controller
             'NIP.required' => 'NIP harus diisi.',
             'NIP.string' => 'NIP harus berupa string.',
             'NIP.max' => 'NIP tidak boleh lebih dari 255 karakter.',
+            'NIP.unique' => 'NIP telah tersedia.',
             'jabatan.required' => 'Jabatan harus diisi.',
             'jabatan.string' => 'Jabatan harus berupa string.',
             'jabatan.max' => 'Jabatan tidak boleh lebih dari 255 karakter.',
         ]);
-        $validatedData['periode_id'] = $this->periodeId;
 
-        IdentitasTimPenyusun::create($validatedData);
-        
+        $request['periode_id'] = $this->periodeId;
+
+        if ($validatedData->fails()) {
+            return $this->handleValidationError($request, $validatedData);
+        }
+
+        IdentitasTimPenyusun::create($request->all());
+
         return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil ditambahkan.');
     }
 
@@ -72,7 +110,7 @@ class IdentitasTimPenyusunController extends Controller
     public function edit($id)
     {
         $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
-        return view('identitas_tim_penyusun.form', compact('identitasTimPenyusun'));
+        return view('pages.identitas_tim_penyusun.form', compact('identitasTimPenyusun'));
     }
 
     /**
@@ -80,9 +118,11 @@ class IdentitasTimPenyusunController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $validatedData = $request->validate([
+        $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
+
+        $validatedData = Validator::make($request->all(),[
             'nama' => 'required|string|max:255',
-            'NIP' => 'required|string|max:255',
+            'NIP' => 'required|string|max:255|unique:identitas_tim_penyusuns,NIP',
             'jabatan' => 'required|string|max:255',
         ], [
             'nama.required' => 'Nama harus diisi.',
@@ -93,10 +133,11 @@ class IdentitasTimPenyusunController extends Controller
             'jabatan.max' => 'Jabatan tidak boleh lebih dari 255 karakter.',
         ]);
 
-        \Log::info($request);
+        if ($validatedData->fails()) {
+            return $this->handleValidationError($request, $validatedData, $identitasTimPenyusun);
+        }
 
-        $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
-        $identitasTimPenyusun->update($validatedData);
+        $identitasTimPenyusun->update($request->all());
 
         return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil diperbarui.');
     }
@@ -107,8 +148,9 @@ class IdentitasTimPenyusunController extends Controller
     public function destroy($id)
     {
         $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
+        $nama = $identitasTimPenyusun->nama;
         $identitasTimPenyusun->delete();
 
-        return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil dihapus.');
+        return redirect()->route('identitas_tim_penyusun.index')->with('success', $nama . ' berhasil dihapus.');
     }
 }

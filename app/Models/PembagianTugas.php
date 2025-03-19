@@ -22,12 +22,17 @@ class PembagianTugas extends Model
      */
     protected $fillable = [
         'periode_id',
-        'nama_PIC',
+        'PIC',
         'nama_anggota',
+        'deskripsi',
         'kriteria_id',
         'created_by',
         'updated_by',
     ];
+
+    public function pic(){
+        return $this->belongsTo(PenetapanTimPenyusun::class, 'PIC');
+    }
 
     public function kriteria()
     {
