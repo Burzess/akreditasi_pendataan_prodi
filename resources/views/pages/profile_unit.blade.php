@@ -20,16 +20,14 @@
         </a>
     </div>
 
-    <!-- Alert Success -->
-    @if (session('success'))
-        <x-alert color="green" type="success" message="{{ session('success') }}" />
-    @endif
-
-    <!-- Alert Error -->
-    @if (session('error'))
-        <x-alert color="green" type="error" message="{{ session('error') }}" />
-    @endif
-
+    <!-- Loading Overlay -->
+    <div id="loading-overlay"
+        class="hidden fixed inset-0 z-50 flex justify-center items-center w-full h-full bg-gray-50/90">
+        <div
+            class="px-6 py-3 text-lg font-medium leading-none text-center text-gray-800 animate-pulse">
+            Menyimpan...
+        </div>
+    </div>
     <!-- Fields -->
     @php
         $fields = [
@@ -49,7 +47,7 @@
             <!-- Card Header -->
             <div class="flex items-center justify-between p-4 border-b border-gray-200">
                 <h5 class="text-base font-semibold text-gray-900">{{ $label }}</h5>
-                <div class="text-sm text-gray-500">
+                <div class="text-sm text-end text-gray-500">
                     @if ($profilUnit && isset($profilUnit->metadata[$field]))
                         <small>Dibuat oleh: {{ $profilUnit->metadata[$field]['created_by'] }} pada
                             {{ \Carbon\Carbon::parse($profilUnit->metadata[$field]['created_at'])->locale('id')->translatedFormat('l, F j, Y') }}</small>
@@ -106,11 +104,22 @@
 
 @section('scripts')
     <script>
+        @if (session('success'))
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+
         function disableButton(form) {
             const button = form.querySelector('.submit-button');
             button.disabled = true;
             button.innerText = 'Menyimpan...';
             button.style.cursor = 'not-allowed';
+
+            document.getElementById('loading-overlay').classList.remove('hidden');
         }
 
         function editField(field) {

@@ -17,6 +17,14 @@
             </a>
         </div>
 
+        <div id="loading-overlay"
+            class="hidden fixed inset-0 z-50 flex justify-center items-center w-full h-full bg-gray-50/90">
+            <div
+                class="px-6 py-3 text-lg font-medium leading-none text-center text-gray-800 animate-pulse">
+                Menyimpan...
+            </div>
+        </div>
+
         <!-- Form Identitas Pengusul -->
         <form method="POST"
             action="{{ $identitasPengusul ? route('identitas_pengusul.update', $identitasPengusul) : route('identitas_pengusul.store') }}"
@@ -56,24 +64,27 @@
                                 <td class="py-3 px-4">
                                     @if ($key == 'alamat')
                                         <textarea name="{{ $key }}"
-                                            class="w-full border border-gray-300 rounded-lg p-2 focus:ring focus:ring-blue-200">{{ $identitasPengusul->$key ?? '' }}</textarea>
+                                            class="w-full border @error($key) border-red-500 @else border-gray-300 @enderror rounded-lg p-2 focus:ring focus:ring-blue-200">{{ $identitasPengusul->$key ?? '' }}</textarea>
                                     @elseif ($key == 'email')
                                         <input type="email" name="{{ $key }}"
                                             value="{{ $identitasPengusul->$key ?? '' }}"
-                                            class="w-full border border-gray-300 rounded-lg p-2 focus:ring focus:ring-blue-200">
+                                            class="w-full border @error($key) border-red-500 @else border-gray-300 @enderror rounded-lg p-2 focus:ring focus:ring-blue-200">
                                     @elseif ($key == 'website')
                                         <input type="url" name="{{ $key }}"
                                             value="{{ $identitasPengusul->$key ?? '' }}"
-                                            class="w-full border border-gray-300 rounded-lg p-2 focus:ring focus:ring-blue-200">
+                                            class="w-full border @error($key) border-red-500 @else border-gray-300 @enderror rounded-lg p-2 focus:ring focus:ring-blue-200">
                                     @elseif (str_contains($key, 'tanggal'))
                                         <input type="date" name="{{ $key }}"
                                             value="{{ $identitasPengusul->$key ?? '' }}"
-                                            class="w-full border border-gray-300 rounded-lg p-2 focus:ring focus:ring-blue-200">
+                                            class="w-full border @error($key) border-red-500 @else border-gray-300 @enderror rounded-lg p-2 focus:ring focus:ring-blue-200">
                                     @else
                                         <input type="text" name="{{ $key }}"
                                             value="{{ $identitasPengusul->$key ?? '' }}"
-                                            class="w-full border border-gray-300 rounded-lg p-2 focus:ring focus:ring-blue-200">
+                                            class="w-full border @error($key) border-red-500 @else border-gray-300 @enderror rounded-lg p-2 focus:ring focus:ring-blue-200">
                                     @endif
+                                    @error($key)
+                                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                                    @enderror
                                 </td>
                             </tr>
                         @endforeach
@@ -108,6 +119,8 @@
             button.disabled = true;
             button.innerText = 'Menyimpan...';
             button.style.cursor = 'not-allowed';
+
+            document.getElementById('loading-overlay').classList.remove('hidden');
         }
     </script>
 @endsection

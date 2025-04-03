@@ -9,17 +9,20 @@
             <x-breadcrumb :items="[['label' => 'Dashboard', 'url' => route('dashboard')], ['label' => 'Pendahuluan']]" />
         </header>
 
-        <!-- Informasi Pembuatan/Pembaruan -->
-        @if ($pendahuluan)
-            <p class="font-bold text-sm text-gray-700">
-                Dibuat oleh: {{ $pendahuluan->createdBy->name ?? 'Tidak diketahui' }} pada
-                {{ \Carbon\Carbon::parse($pendahuluan->created_at)->locale('id')->translatedFormat('l, j F Y') }}
-                @if ($pendahuluan->created_at != $pendahuluan->updated_at)
-                    <br> Diperbarui oleh: {{ $pendahuluan->createdBy->name ?? 'Tidak diketahui' }} pada
-                    {{ \Carbon\Carbon::parse($pendahuluan->updated_at)->locale('id')->translatedFormat('l, j F Y') }}
-                @endif
-            </p>
-        @endif
+        <div class="flex justify-end mb-4">
+            <a href="{{ route('dashboard') }}"
+                class="text-white px-4 py-2 rounded-md text-sm bg-gray-600 hover:bg-gray-700 transition-colors">
+                Kembali
+            </a>
+        </div>
+
+        <div id="loading-overlay"
+            class="hidden fixed inset-0 z-50 flex justify-center items-center w-full h-full bg-gray-50/90">
+            <div
+                class="px-6 py-3 text-lg font-medium leading-none text-center text-gray-800 animate-pulse">
+                Menyimpan...
+            </div>
+        </div>
 
         <div class="p-6 mx-auto bg-white border border-gray-200 rounded-lg shadow-md max-w-screen mt-4">
             <h3 class="mb-3 text-2xl font-semibold text-center text-gray-800">Pendahuluan</h3>
@@ -38,7 +41,19 @@
                 </div>
             </div>
 
-            <div class="flex justify-end mt-6">
+            <!-- Tombol Create/Update -->
+            <hr class="my-4">
+            <div class="flex justify-between mt-4">
+                @if ($pendahuluan)
+                    <p class="font-semibold text-sm text-gray-600/80">
+                        Dibuat oleh: {{ $pendahuluan->createdBy->name ?? 'Tidak diketahui' }} pada
+                        {{ \Carbon\Carbon::parse($pendahuluan->created_at)->locale('id')->translatedFormat('l, F j, Y') }}
+                        @if ($pendahuluan->created_at != $pendahuluan->updated_at)
+                        <br> Diperbarui oleh: {{ $pendahuluan->createdBy->name ?? 'Tidak diketahui' }} pada
+                        {{ \Carbon\Carbon::parse($pendahuluan->updated_at)->locale('id')->translatedFormat('l, F j, Y') }}
+                        @endif
+                    </p>
+                @endif
                 <button data-modal-target="prefaceModal" data-modal-toggle="prefaceModal"
                     class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-6 py-2.5 text-center">
                     {{ $pendahuluan ? 'Perbarui Pendahuluan' : 'Buat Pendahuluan' }}
@@ -70,7 +85,7 @@
                     </div>
                     <!-- Modal body -->
                     <div class="p-4 md:p-5">
-                        <form id="form"
+                        <form id="form-editor" onsubmit="disableButton(this)"
                             action="{{ $pendahuluan ? route('pendahuluan.update', $pendahuluan->id) : route('pendahuluan.store') }}"
                             method="post">
                             @csrf
@@ -80,17 +95,17 @@
                             <div class="space-y-4">
                                 <div>
                                     <label class="font-semibold text-lg">Dasar Penyusunan</label>
-                                    <x-tiptap-editor id="editor1" name="dasar_penyusunan" :content="$pendahuluan->dasar_penyusunan ?? ''"
+                                    <x-tiptap-editor id="dasarPenyusunan" name="dasar_penyusunan" :content="$pendahuluan->dasar_penyusunan ?? ''"
                                         class="text-lg" />
                                 </div>
                                 <div>
                                     <label class="font-semibold text-lg">Tim Penyusun dan Tanggung Jawabnya</label>
-                                    <x-tiptap-editor id="editor2" name="tim_penyusun_dan_tanggung_jawabnya"
+                                    <x-tiptap-editor id="timPenyusunDanTanggungJawabnya" name="tim_penyusun_dan_tanggung_jawabnya"
                                         :content="$pendahuluan->tim_penyusun_dan_tanggung_jawabnya ?? ''" />
                                 </div>
                                 <div>
                                     <label class="font-semibold text-lg">Mekanisme Kerja</label>
-                                    <x-tiptap-editor id="editor3" name="mekanisme_kerja" :content="$pendahuluan->mekanisme_kerja ?? ''" />
+                                    <x-tiptap-editor id="mekanismeKerja" name="mekanisme_kerja" :content="$pendahuluan->mekanisme_kerja ?? ''" />
                                 </div>
                             </div>
                             <!-- Modal footer -->
@@ -122,5 +137,22 @@
                 timeout: 5000
             });
         @endif
+
+        @if (session('error'))
+            iziToast.error({
+                title: 'Gagal',
+                message: '{{ session('error') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+        function disableButton(form) {
+            const button = form.querySelector('#submit-button');
+            button.disabled = true;
+            button.innerText = 'Menyimpan...';
+            button.style.cursor = 'not-allowed';
+
+            document.getElementById('loading-overlay').classList.remove('hidden');
+        }
     </script>
 @endsection

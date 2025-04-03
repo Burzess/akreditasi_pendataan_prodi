@@ -17,6 +17,15 @@
             </a>
         </div>
 
+        <!-- Loading Overlay -->
+        <div id="loading-overlay"
+            class="hidden fixed inset-0 z-50 flex justify-center items-center w-full h-full bg-gray-50/90">
+            <div
+                class="px-6 py-3 text-lg font-medium leading-none text-center text-gray-800 animate-pulse">
+                Menyimpan...
+            </div>
+        </div>
+
         <!-- Container Kata Pengantar -->
         <div class="p-4 mx-auto bg-white border border-gray-200 rounded-lg shadow-md max-w-screen mt-4">
             <h3 class="mb-3 text-2xl font-semibold text-center text-gray-800">Kata Pengantar</h3>
@@ -73,7 +82,7 @@
                     </div>
                     <!-- Modal body -->
                     <div class="p-4 md:p-5">
-                        <form id="form-editor" onsubmit="disableButton(this)"
+                        <form id="form-kataPengantar" onsubmit="disableButton(this)"
                             action="{{ $kataPengantar ? route('kataPengantar.update', $kataPengantar->id) : route('kataPengantar.store') }}"
                             method="post">
                             @csrf
@@ -118,6 +127,8 @@
             button.disabled = true;
             button.innerText = 'Menyimpan...';
             button.style.cursor = 'not-allowed';
+
+            document.getElementById('loading-overlay').classList.remove('hidden');
         }
     </script>
 @endsection

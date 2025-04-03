@@ -12,11 +12,6 @@
             ]" />
         </header>
 
-        <!-- Alert Success -->
-        @if (session('success'))
-            <x-alert color="green" type="success" message="{{ session('success') }}" />
-        @endif
-
         <div class="flex justify-end mb-4">
             <a href="{{ route('laporan_evaluasi_diri') }}"
                 class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700 transition-colors">
@@ -24,14 +19,24 @@
             </a>
         </div>
 
+        <!-- Loading Overlay -->
+        <div id="loading-overlay"
+            class="hidden fixed inset-0 z-50 flex justify-center items-center w-full h-full bg-gray-50/90">
+            <div
+                class="px-6 py-3 text-lg font-medium leading-none text-center text-gray-800 animate-pulse">
+                Menyimpan...
+            </div>
+        </div>
+
         <!-- Container Kondisi Eksternal -->
         <div class="p-6 mx-auto bg-white border border-gray-200 rounded-lg shadow-md max-w-screen mt-4">
             <h3 class="mb-3 text-2xl font-semibold text-center text-gray-800">Kondisi Eksternal</h3>
             <!-- Konten Kondisi Eksternal -->
-            <div id="preface-content" class="p-3 text-gray-700 text-break overflow-auto max-w-full">
+            <div id="preface-content" class="p-3 mx-auto bg-gray-50 rounded-md text-gray-700 text-break overflow-auto max-w-full">
                 {!! $kondisiEksternal->content ?? 'Belum ada kondisi eksternal yang tersedia.' !!}
             </div>
             <!-- Tombol Create/Update -->
+            <hr class="my-4">
             <div class="flex justify-between mt-4">
                 @if ($kondisiEksternal)
                     <p class="font-semibold text-sm text-gray-600/80">
@@ -81,7 +86,7 @@
                     </div>
                     <!-- Modal body -->
                     <div class="p-4 md:p-5">
-                        <form id="form" onsubmit="disableButton(this)"
+                        <form id="form-kondisiEksternal" onsubmit="disableButton(this)"
                             action="{{ $kondisiEksternal ? route('kondisiEksternal.update', $kondisiEksternal->id) : route('kondisiEksternal.store') }}"
                             method="post">
                             @csrf
@@ -117,6 +122,8 @@
             button.disabled = true;
             button.innerText = 'Menyimpan...';
             button.style.cursor = 'not-allowed';
+
+            document.getElementById('loading-overlay').classList.remove('hidden');
         }
     </script>
 @endsection
