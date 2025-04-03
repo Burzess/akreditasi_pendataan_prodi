@@ -19,4 +19,12 @@ class PendahuluanRequest extends FormRequest
             'mekanisme_kerja' => 'required|string',
         ];
     }
+
+    public function messages(){
+        return [
+            'dasar_penyusunan.required' => 'Dasar Penyusunan harus diisi',
+            'tim_penyusun_dan_tanggung_jawabnya.required' => 'Tim Penyusun dan Tanggung Jawabnya harus diisi',
+            'mekanisme_kerja.required' => 'Mekanisme Kerja harus diisi',
+        ];
+    }
 } 
