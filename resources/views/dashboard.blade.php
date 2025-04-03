@@ -76,7 +76,6 @@
         @endif
 
         @if (session('warning'))
-            console.log("Session warning ditemukan: {{ session('warning') }}");
             iziToast.warning({
                 title: 'Peringatan',
                 message: '{{ session('warning') }}',
@@ -128,17 +127,6 @@
                     return response.json();
                 }
                 throw new Error('Terjadi kesalahan saat menyimpan periode.');
-            })
-            .then(data => {
-                iziToast.success({
-                    title: 'Berhasil',
-                    message: 'Periode berhasil disimpan',
-                    position: 'topRight',
-                    timeout: 5000
-                });
-                setTimeout(() => {
-                    window.location.reload();
-                }, 1000);
             })
             .catch(error => {
                 iziToast.error({
