@@ -140,17 +140,15 @@ window.addEventListener("load", function () {
                 editor.chain().focus().setTextAlign("justify").run();
             });
 
-        const form = document.querySelector(`#form-editor`);
-        if (form) {
+        const forms = document.querySelectorAll("form");
+        for (const form of forms) {
             form.addEventListener("submit", function (e) {
                 e.preventDefault();
                 const content = editor.getHTML();
-                const hiddenInput = document.getElementById(
-                    `${id}-modal-content`
-                );
+                const hiddenInput = form.querySelector(`#${id}-modal-content`);
                 if (hiddenInput) {
                     hiddenInput.value = content;
-                    if (content.trim() === '') {
+                    if (content.trim() === "") {
                         console.log("conteng ga ono");
                         return;
                     }
