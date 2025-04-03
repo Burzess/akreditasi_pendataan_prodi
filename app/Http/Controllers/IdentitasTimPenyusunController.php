@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\IdentitasTimPenyusunRequest;
 use App\Models\IdentitasTimPenyusun;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
@@ -66,42 +67,13 @@ class IdentitasTimPenyusunController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(IdentitasTimPenyusunRequest $request)
     {
-        $validatedData = Validator::make($request->all(), [
-            'nama' => 'required|string|max:255',
-            'NIP' => 'required|string|max:255|unique:identitas_tim_penyusuns,NIP',
-            'jabatan' => 'required|string|max:255',
-        ], [
-            'nama.required' => 'Nama harus diisi.',
-            'nama.string' => 'Nama harus berupa string.',
-            'nama.max' => 'Nama tidak boleh lebih dari 255 karakter.',
-            'NIP.required' => 'NIP harus diisi.',
-            'NIP.string' => 'NIP harus berupa string.',
-            'NIP.max' => 'NIP tidak boleh lebih dari 255 karakter.',
-            'NIP.unique' => 'NIP telah tersedia.',
-            'jabatan.required' => 'Jabatan harus diisi.',
-            'jabatan.string' => 'Jabatan harus berupa string.',
-            'jabatan.max' => 'Jabatan tidak boleh lebih dari 255 karakter.',
-        ]);
-
         $request['periode_id'] = $this->periodeId;
-
-        if ($validatedData->fails()) {
-            return $this->handleValidationError($request, $validatedData);
-        }
 
         IdentitasTimPenyusun::create($request->all());
 
         return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil ditambahkan.');
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
     }
 
     /**
@@ -116,30 +88,14 @@ class IdentitasTimPenyusunController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(IdentitasTimPenyusunRequest $request, $id)
     {
+        $request['periode_id'] = $this->periodeId;
+
         $identitasTimPenyusun = IdentitasTimPenyusun::findOrFail($id);
-
-        $validatedData = Validator::make($request->all(),[
-            'nama' => 'required|string|max:255',
-            'NIP' => 'required|string|max:255|unique:identitas_tim_penyusuns,NIP',
-            'jabatan' => 'required|string|max:255',
-        ], [
-            'nama.required' => 'Nama harus diisi.',
-            'nama.max' => 'Nama tidak boleh lebih dari 255 karakter.',
-            'NIP.required' => 'NIP harus diisi.',
-            'NIP.max' => 'NIP tidak boleh lebih dari 255 karakter.',
-            'jabatan.required' => 'Jabatan harus diisi.',
-            'jabatan.max' => 'Jabatan tidak boleh lebih dari 255 karakter.',
-        ]);
-
-        if ($validatedData->fails()) {
-            return $this->handleValidationError($request, $validatedData, $identitasTimPenyusun);
-        }
-
         $identitasTimPenyusun->update($request->all());
 
-        return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil diperbarui.');
+        return redirect()->route('identitas_tim_penyusun.index')->with('success', 'Identitas Tim Penyusun berhasil diupdate.');
     }
 
     /**

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\KataPengantar;
+use App\Http\Requests\KataPengantarRequest;
+use Illuminate\Support\Facades\DB;
 
 class KataPengantarController extends Controller
 {
@@ -19,34 +21,69 @@ class KataPengantarController extends Controller
      */
     public function index()
     {
-        $kataPengantar = KataPengantar::where('periode_id', $this->periodeId)->first();
-        return view('pages.kata_pengantar', compact('kataPengantar'));
+        try {
+            $kataPengantar = KataPengantar::where('periode_id', $this->periodeId)->first();
+            return view('pages.kata_pengantar', compact('kataPengantar'));
+        } catch (\Exception $e) {
+            return back()->with('error', 'Terjadi kesalahan saat mengambil data kata pengantar.');
+        }
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(KataPengantarRequest $request)
     {
-        $content = $request->input('content');
-        $newKataPengantar = new KataPengantar();
-        $newKataPengantar->periode_id = $this->periodeId;
-        $newKataPengantar->content = $content;
-        $newKataPengantar->save();
-
-        return redirect()->route('kataPengantar.index');
+        try {
+            DB::beginTransaction();
+            
+            $this->saveKataPengantar($request->validated()['content']);
+            
+            DB::commit();
+            return redirect()->route('kataPengantar.index')
+                ->with('success', 'Kata pengantar berhasil disimpan.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Terjadi kesalahan saat menyimpan kata pengantar.');
+        }
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(KataPengantarRequest $request, $id)
     {
-        $content = $request->input('content');
-        $kataPengantar = KataPengantar::findOrFail($id);
+        try {
+            DB::beginTransaction();
+            
+            $kataPengantar = KataPengantar::findOrFail($id);
+            $this->saveKataPengantar($request->validated()['content'], $kataPengantar);
+            
+            DB::commit();
+            return redirect()->route('kataPengantar.index')
+                ->with('success', 'Kata pengantar berhasil diperbarui.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Terjadi kesalahan saat memperbarui kata pengantar.');
+        }
+    }
+
+    /**
+     * Save kata pengantar to database
+     * 
+     * @param string $content
+     * @param KataPengantar|null $kataPengantar
+     * @return void
+     */
+    private function saveKataPengantar(string $content, ?KataPengantar $kataPengantar = null): void
+    {
+        if (!$kataPengantar) {
+            $kataPengantar = new KataPengantar([
+                'periode_id' => $this->periodeId
+            ]);
+        }
+        
         $kataPengantar->content = $content;
         $kataPengantar->save();
-
-        return redirect()->route('kataPengantar.index');
     }
 }

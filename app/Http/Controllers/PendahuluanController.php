@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pendahuluan;
-use Illuminate\Http\Request;
+use App\Http\Requests\PendahuluanRequest;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class PendahuluanController extends Controller
 {
@@ -14,46 +16,77 @@ class PendahuluanController extends Controller
         $this->periodeId = session()->get('periode_id');
     }
 
-
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
-        $pendahuluan = Pendahuluan::where('periode_id', $this->periodeId)->first(); 
-        return view('pages.pendahuluan.index', compact('pendahuluan'));
+        try {
+            $pendahuluan = Pendahuluan::where('periode_id', $this->periodeId)->first();
+            return view('pages.pendahuluan.index', compact('pendahuluan'));
+        } catch (\Exception $e) {
+            Log::error('Error fetching pendahuluan: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat mengambil data pendahuluan.');
+        }
     }
 
-    public function store(Request $request)
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(PendahuluanRequest $request)
     {
-        $request->validate([
-            'dasar_penyusunan' => 'required|string',
-            'tim_penyusun_dan_tanggung_jawabnya' => 'required|string',
-            'mekanisme_kerja' => 'required|string',
-        ]);
-
-        Pendahuluan::create([
-            'periode_id' => $this->periodeId,
-            'dasar_penyusunan' => $request->dasar_penyusunan,
-            'tim_penyusun_dan_tanggung_jawabnya' => $request->tim_penyusun_dan_tanggung_jawabnya,
-            'mekanisme_kerja' => $request->mekanisme_kerja,
-        ]);
-
-        return redirect('pendahuluan')->with('success', 'Data berhasil ditambahkan!');
+        try {
+            DB::beginTransaction();
+            
+            $this->savePendahuluan($request->validated());
+            
+            DB::commit();
+            return redirect()->route('pendahuluan.index')
+                ->with('success', 'Data pendahuluan berhasil ditambahkan.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error storing pendahuluan: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat menyimpan data pendahuluan.');
+        }
     }
 
-    public function update(Request $request, $id)
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(PendahuluanRequest $request, $id)
     {
-        $request->validate([
-            'dasar_penyusunan' => 'nullable|string',
-            'tim_penyusun_dan_tanggung_jawabnya' => 'nullable|string',
-            'mekanisme_kerja' => 'nullable|string',
-        ]);
+        try {
+            DB::beginTransaction();
+            
+            $pendahuluan = Pendahuluan::findOrFail($id);
+            $this->savePendahuluan($request->validated(), $pendahuluan);
+            
+            DB::commit();
+            return redirect()->route('pendahuluan.index')
+                ->with('success', 'Data pendahuluan berhasil diperbarui.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error('Error updating pendahuluan: ' . $e->getMessage());
+            return back()->with('error', 'Terjadi kesalahan saat memperbarui data pendahuluan.');
+        }
+    }
 
-        $pendahuluan = Pendahuluan::findOrFail($id);
-        $pendahuluan->update([
-            'dasar_penyusunan' => $request->dasar_penyusunan,
-            'tim_penyusun_dan_tanggung_jawabnya' => $request->tim_penyusun_dan_tanggung_jawabnya,
-            'mekanisme_kerja' => $request->mekanisme_kerja,
-        ]);
-
-        return redirect()->back()->with('success', 'Data berhasil diperbarui!');
+    /**
+     * Save pendahuluan data to database
+     * 
+     * @param array $data
+     * @param Pendahuluan|null $pendahuluan
+     * @return void
+     */
+    private function savePendahuluan(array $data, ?Pendahuluan $pendahuluan = null): void
+    {
+        if (!$pendahuluan) {
+            $pendahuluan = new Pendahuluan([
+                'periode_id' => $this->periodeId
+            ]);
+        }
+        
+        $pendahuluan->fill($data);
+        $pendahuluan->save();
     }
 }

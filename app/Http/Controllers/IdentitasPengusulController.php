@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\IdentitasPengusulRequest;
 use Illuminate\Http\Request;
 use App\Models\IdentitasPengusul;
 
@@ -33,31 +34,11 @@ class IdentitasPengusulController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(IdentitasPengusulRequest $request)
     {
-        $validatedData = $request->validate([
-            'perguruan_tinggi' => 'required',
-            'unit_pengelola_program_studi' => 'required',
-            'jenis_program' => 'required',
-            'nama_program_studi' => 'required',
-            'alamat' => 'required',
-            'nomor_telpon' => 'required',
-            'email' => 'required|email',
-            'website' => 'required',
-            'nomor_SK_pendirian_PT' => 'required',
-            'tanggal_SK_pendirian_PT' => 'required',
-            'pejabat_penandatangan' => 'required',
-            'nomor_SK_pembukaan_PS' => 'required',
-            'tanggal_SK_pembukaan_PS' => 'required',
-            'pejabat_penandatangan_PS' => 'required',
-            'tahun_pertama_kali_menerima_mahasiswa' => 'required',
-            'peringkat_terbaru' => 'required',
-            'akreditasi_PS' => 'required',
-            'nomor_SK_BAN_PT' => 'required',
-        ]);
-        $validatedData['periode_id'] = $this->periodeId;
+        $request['periode_id'] = $this->periodeId;
 
-        IdentitasPengusul::create($validatedData);
+        IdentitasPengusul::create($request->all());
 
         return redirect()->route('identitas_pengusul.index')->with('success', 'Identitas Pengusul berhasil ditambahkan.');
     }
@@ -83,31 +64,12 @@ class IdentitasPengusulController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(IdentitasPengusulRequest $request, $id)
     {
-        $validatedData = $request->validate([
-            'perguruan_tinggi' => 'required',
-            'unit_pengelola_program_studi' => 'required',
-            'jenis_program' => 'required',
-            'nama_program_studi' => 'required',
-            'alamat' => 'required',
-            'nomor_telpon' => 'required',
-            'email' => 'required|email',
-            'website' => 'required',
-            'nomor_SK_pendirian_PT' => 'required',
-            'tanggal_SK_pendirian_PT' => 'required',
-            'pejabat_penandatangan' => 'required',
-            'nomor_SK_pembukaan_PS' => 'required',
-            'tanggal_SK_pembukaan_PS' => 'required',
-            'pejabat_penandatangan_PS' => 'required',
-            'tahun_pertama_kali_menerima_mahasiswa' => 'required',
-            'peringkat_terbaru' => 'required',
-            'akreditasi_PS' => 'required',
-            'nomor_SK_BAN_PT' => 'required',
-        ]);
+        $request['periode_id'] = $this->periodeId;
 
         $identitasPengusul = IdentitasPengusul::findOrFail($id);
-        $identitasPengusul->update($validatedData);
+        $identitasPengusul->update($request->all());
 
         return redirect()->route('identitas_pengusul.index')->with('success', 'Identitas Pengusul berhasil diupdate.');
     }
