@@ -24,17 +24,6 @@
             </a>
         </div>
 
-        <!-- Informasi Pembuatan/Pembaruan -->
-        @if ($kondisiEksternal)
-            <p class="font-bold text-sm text-gray-700">
-                Dibuat oleh: {{ $kondisiEksternal->createdBy->name ?? 'Tidak diketahui' }} pada
-                {{ \Carbon\Carbon::parse($kondisiEksternal->created_at)->locale('id')->translatedFormat('l, F j, Y') }}
-                @if ($kondisiEksternal->created_at != $kondisiEksternal->updated_at)
-                    <br> Diperbarui oleh: {{ $kondisiEksternal->createdBy->name ?? 'Tidak diketahui' }} pada
-                    {{ \Carbon\Carbon::parse($kondisiEksternal->updated_at)->locale('id')->translatedFormat('l, F j, Y') }}
-                @endif
-            </p>
-        @endif
         <!-- Container Kondisi Eksternal -->
         <div class="p-6 mx-auto bg-white border border-gray-200 rounded-lg shadow-md max-w-screen mt-4">
             <h3 class="mb-3 text-2xl font-semibold text-center text-gray-800">Kondisi Eksternal</h3>
@@ -43,24 +32,34 @@
                 {!! $kondisiEksternal->content ?? 'Belum ada kondisi eksternal yang tersedia.' !!}
             </div>
             <!-- Tombol Create/Update -->
-            <div class="flex justify-end mt-4">
+            <div class="flex justify-between mt-4">
                 @if ($kondisiEksternal)
+                    <p class="font-semibold text-sm text-gray-600/80">
+                        Dibuat oleh: {{ $kondisiEksternal->createdBy->name ?? 'Tidak diketahui' }} pada
+                        {{ \Carbon\Carbon::parse($kondisiEksternal->created_at)->locale('id')->translatedFormat('l, F j, Y') }}
+                        @if ($kondisiEksternal->created_at != $kondisiEksternal->updated_at)
+                            <br> Diperbarui oleh: {{ $kondisiEksternal->createdBy->name ?? 'Tidak diketahui' }} pada
+                            {{ \Carbon\Carbon::parse($kondisiEksternal->updated_at)->locale('id')->translatedFormat('l, F j, Y') }}
+                        @endif
+                    </p>
                     <button data-modal-target="prefaceModal" data-modal-toggle="prefaceModal"
                         class="text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
                         Perbarui Kondisi Eksternal
                     </button>
                 @else
-                    <button data-modal-target="prefaceModal" data-modal-toggle="prefaceModal"
-                        class="text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
-                        Buat Kondisi Eksternal
-                    </button>
+                    <div class="flex justify-end">
+                        <button data-modal-target="prefaceModal" data-modal-toggle="prefaceModal"
+                            class="text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">
+                            Buat Kondisi Eksternal
+                        </button>
+                    </div>
                 @endif
             </div>
         </div>
 
         <!-- Modal untuk Create/Update Kondisi Eksternal -->
         <div id="prefaceModal" tabindex="-1" aria-hidden="true"
-            class=" bg-black bg-opacity-20 hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+            class=" bg-black/20 backdrop-blur-sm hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
             <div class="relative p-4 w-full max-w-3xl max-h-full">
                 <!-- Modal content -->
                 <div class="relative bg-white rounded-lg shadow">
@@ -90,7 +89,7 @@
                                 @method('PUT')
                             @endif
 
-                            <x-tiptap-editor id="editor3" :content="$kondisiEksternal->content ?? ''" />
+                            <x-tiptap-editor id="kondisiEksternal" :content="$kondisiEksternal->content ?? ''" />
 
                             <!-- Modal footer -->
                             <div class="flex justify-end items-center space-x-2 mt-4">
