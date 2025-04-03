@@ -3,7 +3,7 @@
 @section('title', 'Dashboard')
 
 @section('content')
-    <div class="flex items-center space-x-4">
+    <div class="flex itmems-center space-x-4">
         <img src="{{ asset('Asset/img/logo_itats.webp') }}" alt="Logo" class="w-36 h-auto">
         <div>
             <h2 class="text-2xl font-bold">REPODIGI-LED INFOR</h2>
@@ -16,9 +16,9 @@
         </div>
     </div>
     <hr class="my-4">
-    
+
     <div class="flex flex-wrap justify-between space-x-4 md:space-x-8">
-        <div class="w-full mb-2 md:w-auto">
+        <div class="w-full mb-2 md:w-[20%]">
             <label for="periode" class="block font-bold">Pilih Periode</label>
             <select name="periode" id="periode" class="block w-full p-2 border rounded-md" onchange="toggleInput()">
                 <option value="" disabled {{ session('periode') ? '' : 'selected' }}>Pilih Periode</option>
@@ -26,10 +26,10 @@
                     <option value="{{ $periode->periode }}"
                         {{ session('periode') === $periode->periode ? 'selected' : '' }}>{{ $periode->periode }}</option>
                 @endforeach
-                <option value="other">Lainnya</option>
+                <option value="other">New Periode</option>
             </select>
-            <input type="text" id="new_periode" class="mt-2 p-2 border rounded-md hidden"
-                placeholder="Masukkan Periode Baru" onblur="savePeriode()">
+            <input type="text" id="new_periode" class="mt-2 p-2 border min-w-full rounded-md hidden"
+                placeholder="Example: 2024-2025" onblur="savePeriode()">
         </div>
         <div class="w-full md:w-auto text-right">
             <div class="bg-blue-500 text-white p-4 rounded-lg shadow-md">
@@ -102,8 +102,14 @@
             var select = document.getElementById('periode');
             var periode = select.value === 'other' ? document.getElementById('new_periode').value : select.value;
 
-            if (periode.trim() === '') {
+            if (periode.trim() === '' || periode.trim() === 'other') {
                 alert('Silakan masukkan periode yang valid.');
+                return;
+            }
+
+            var periodePattern = /^\d{4}-\d{4}$/;
+            if (!periodePattern.test(periode)) {
+                alert('Format periode harus sesuai format TTTT-TTTT (contoh: 2023-2024).');
                 return;
             }
 
@@ -116,6 +122,31 @@
                 body: JSON.stringify({
                     periode: periode
                 })
+            })
+            .then(response => {
+                if (response.ok) {
+                    return response.json();
+                }
+                throw new Error('Terjadi kesalahan saat menyimpan periode.');
+            })
+            .then(data => {
+                iziToast.success({
+                    title: 'Berhasil',
+                    message: 'Periode berhasil disimpan',
+                    position: 'topRight',
+                    timeout: 5000
+                });
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            })
+            .catch(error => {
+                iziToast.error({
+                    title: 'Error',
+                    message: error.message,
+                    position: 'topRight',
+                    timeout: 5000
+                });
             });
         }
     </script>
