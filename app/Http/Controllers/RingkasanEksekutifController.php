@@ -28,13 +28,13 @@ class RingkasanEksekutifController extends Controller
      */
     public function store(Request $request)
     {
-        \Log::info($request);
         $ringkasanEksekutif = RingkasanEksekutif::create([
             'periode_id' => $this->periodeId,
             'content' => $request->input('content'),
         ]);
 
-        return redirect()->route('ringkasanEksekutif.index');
+        return redirect()->route('ringkasanEksekutif.index')
+            ->with('success', 'Ringkasan Eksekutif berhasil disimpan.');
     }
 
 
@@ -46,7 +46,8 @@ class RingkasanEksekutifController extends Controller
         $ringkasanEksekutif = RingkasanEksekutif::findOrFail($id);
         $ringkasanEksekutif->update(['content' => $request->input('content')]);
 
-        return redirect()->route('ringkasanEksekutif.index');
+        return redirect()->route('ringkasanEksekutif.index')
+            ->with('success', 'Ringkasan Eksekutif berhasil diperbarui.');
     }
 
 }
