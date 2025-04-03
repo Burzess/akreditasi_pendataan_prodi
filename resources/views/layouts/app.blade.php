@@ -39,24 +39,20 @@
         document.querySelectorAll("[data-collapse-toggle]").forEach((button) => {
             button.addEventListener("click", () => {
                 const target = document.getElementById(button.getAttribute("aria-controls"));
-                console.log(`Button clicked for target: ${target.id}`);
 
                 if (target.classList.contains("hidden")) {
-                    console.log(`Target is hidden, showing it.`);
                     target.classList.remove("hidden");
                     target.style.height = "0px";
                     target.style.overflow = "hidden";
                     button.classList.add("bg-blue-700");
 
                     requestAnimationFrame(() => {
-                        console.log(`Setting target height to its scroll height.`);
                         target.style.height = target.scrollHeight + "px";
                     });
 
                     target.addEventListener("transitionend", function removeInlineStyle(event) {
                         if (event.propertyName === "height" && !target.classList.contains(
                             "hidden")) {
-                            console.log(`Transition end, removing inline styles.`);
                             target.style.removeProperty("height");
                             target.style.removeProperty("overflow");
                             target.removeEventListener("transitionend", removeInlineStyle);
@@ -66,11 +62,9 @@
                     });
 
                 } else {
-                    console.log(`Target is visible, hiding it.`);
                     target.style.height = `${target.scrollHeight}px`;
 
                     requestAnimationFrame(() => {
-                        console.log(`Setting target height to 0 after allowing for scrollHeight.`);
                         target.style.height = "0px";
                         button.classList.remove("bg-blue-700");
                     });
@@ -78,7 +72,6 @@
                     target.addEventListener("transitionend", function hideElement(event) {
                         if (event.propertyName === "height" && target.classList.contains(
                             "hidden")) {
-                            console.log(`Transition end, ensuring target remains hidden.`);
                             target.classList.add("hidden");
                             target.style.removeProperty("height");
                             target.style.removeProperty("overflow");
