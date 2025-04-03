@@ -10,10 +10,6 @@
             <x-breadcrumb :items="[['label' => 'Dashboard', 'url' => route('dashboard')], ['label' => 'Ringkasan Eksekutif']]" />
         </header>
 
-        <!-- Alert Success -->
-        @if (session('success'))
-            <x-alert color="green" type="success" message="{{ session('success') }}" />
-        @endif
 
         <div class="flex justify-end mb-4">
             <a href="{{ route('dashboard') }}"
@@ -26,14 +22,14 @@
         <div class="p-4 mx-auto bg-white border border-gray-200 rounded-lg shadow-md max-w-screen mt-4">
             <h3 class="mb-3 text-2xl font-semibold text-center text-gray-800">Ringkasan Eksekutif</h3>
             <!-- Konten Ringkasan Eksekutif -->
-            <div id="preface-content" class="p-3 text-gray-700 text-break overflow-auto max-w-full">
+            <div id="preface-content" class="p-3 bg-gray-50 rounded-md text-gray-700 text-break overflow-auto max-w-full">
                 {!! $ringkasanEksekutif->content ?? 'Belum ada kata pengantar yang tersedia.' !!}
             </div>
             <!-- Tombol Create/Update -->
-            <hr>
+            <hr class="my-4">
             <div class="flex justify-between mt-4">
                 @if ($ringkasanEksekutif)
-                    <p class="font-bold text-sm text-gray-700">
+                    <p class="font-semibold text-sm text-gray-600/80">
                         Dibuat oleh: {{ $ringkasanEksekutif->createdBy->name ?? 'Tidak diketahui' }} pada
                         {{ \Carbon\Carbon::parse($ringkasanEksekutif->created_at)->locale('id')->translatedFormat('l, F j, Y') }}
                         @if ($ringkasanEksekutif->created_at != $ringkasanEksekutif->updated_at)
@@ -86,7 +82,7 @@
                                 @method('PUT')
                             @endif
 
-                            <x-tiptap-editor id="editor" :content="$ringkasanEksekutif->content ?? ''" />
+                            <x-tiptap-editor id="ringkasanEksekutif" :content="$ringkasanEksekutif->content ?? ''" />
 
                             <!-- Modal footer -->
                             <div class="flex justify-end items-center space-x-2 mt-4">
@@ -109,6 +105,15 @@
 
 @section('scripts')
     <script>
+        @if (session('success'))
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+
         function disableButton(form) {
             const button = form.querySelector('#submit-button');
             button.disabled = true;

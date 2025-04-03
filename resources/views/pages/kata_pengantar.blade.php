@@ -10,11 +10,6 @@
             <x-breadcrumb :items="[['label' => 'Dashboard', 'url' => route('dashboard')], ['label' => 'Kata Pengantar']]" />
         </header>
 
-        <!-- Alert Success -->
-        @if (session('success'))
-            <x-alert color="green" type="success" message="{{ session('success') }}" />
-        @endif
-
         <div class="flex justify-end mb-4">
             <a href="{{ route('dashboard') }}"
                 class="text-white px-4 py-2 rounded-md text-sm bg-gray-600 hover:bg-gray-700 transition-colors">
@@ -26,14 +21,14 @@
         <div class="p-4 mx-auto bg-white border border-gray-200 rounded-lg shadow-md max-w-screen mt-4">
             <h3 class="mb-3 text-2xl font-semibold text-center text-gray-800">Kata Pengantar</h3>
             <!-- Konten Kata Pengantar -->
-            <div id="preface-content" class="p-3 text-gray-700 text-break overflow-auto max-w-full">
+            <div id="preface-content" class="p-3 mx-auto bg-gray-50 rounded-md text-gray-700 text-break overflow-auto max-w-full">
                 {!! $kataPengantar->content ?? 'Belum ada kata pengantar yang tersedia.' !!}
             </div>
             <!-- Tombol Create/Update -->
-            <hr>
+            <hr class="my-4">
             <div class="flex justify-between mt-4">
                 @if ($kataPengantar)
-                    <p class="font-bold text-sm text-gray-700">
+                    <p class="font-semibold text-sm text-gray-600/80">
                         Dibuat oleh: {{ $kataPengantar->createdBy->name ?? 'Tidak diketahui' }} pada
                         {{ \Carbon\Carbon::parse($kataPengantar->created_at)->locale('id')->translatedFormat('l, F j, Y') }}
                         @if ($kataPengantar->created_at != $kataPengantar->updated_at)
@@ -86,7 +81,7 @@
                                 @method('PUT')
                             @endif
 
-                            <x-tiptap-editor id="editor" :content="$kataPengantar->content ?? ''" />
+                            <x-tiptap-editor id="kataPengantar" :content="$kataPengantar->content ?? ''" />
 
                             <!-- Modal footer -->
                             <div class="flex justify-end items-center space-x-2 mt-4">
@@ -109,6 +104,15 @@
 
 @section('scripts')
     <script>
+        @if (session('success'))
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+
         function disableButton(form) {
             const button = form.querySelector('#submit-button');
             button.disabled = true;

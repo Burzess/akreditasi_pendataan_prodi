@@ -140,7 +140,7 @@ window.addEventListener("load", function () {
                 editor.chain().focus().setTextAlign("justify").run();
             });
 
-        const form = document.querySelector(`#form-${id}`);
+        const form = document.querySelector(`#form-editor`);
         if (form) {
             form.addEventListener("submit", function (e) {
                 e.preventDefault();
