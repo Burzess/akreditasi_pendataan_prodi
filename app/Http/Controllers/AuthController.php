@@ -12,6 +12,9 @@ class AuthController extends Controller
 {
     public function showRegisterForm()
     {
+        if (auth()->check()) {
+            return redirect('/');
+        }
         return view('auth.register');
     }
 
@@ -40,6 +43,9 @@ class AuthController extends Controller
 
     public function showLoginForm()
     {
+        if (auth()->check()) {
+            return redirect('/');
+        }
         return view('auth.login');
     }
 
