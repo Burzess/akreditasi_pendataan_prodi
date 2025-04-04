@@ -11,7 +11,7 @@
         ]" />
     </header>
 
-    <!-- Tombol Kembali -->
+    {{-- Tombol Kembali --}}
     <div class="flex justify-between mb-4">
         <div></div>
         <a href="{{ route('laporan_evaluasi_diri') }}"
@@ -20,15 +20,10 @@
         </a>
     </div>
 
-    <!-- Loading Overlay -->
-    <div id="loading-overlay"
-        class="hidden fixed inset-0 z-50 flex justify-center items-center w-full h-full bg-gray-50/90">
-        <div
-            class="px-6 py-3 text-lg font-medium leading-none text-center text-gray-800 animate-pulse">
-            Menyimpan...
-        </div>
-    </div>
-    <!-- Fields -->
+    {{-- Loading Overlay --}}
+    <x-loading-overlay id="loading-overlay" />
+    {{-- End Loading Overlay --}}
+
     @php
         $fields = [
             'sejarah' => 'Sejarah Unit Pengelola Program Studi',

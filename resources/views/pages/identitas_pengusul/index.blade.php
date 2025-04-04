@@ -17,13 +17,9 @@
             </a>
         </div>
 
-        <div id="loading-overlay"
-            class="hidden fixed inset-0 z-50 flex justify-center items-center w-full h-full bg-gray-50/90">
-            <div
-                class="px-6 py-3 text-lg font-medium leading-none text-center text-gray-800 animate-pulse">
-                Menyimpan...
-            </div>
-        </div>
+        {{-- Loading Overlay --}}
+        <x-loading-overlay id="loading-overlay" />
+        {{-- End Loading Overlay --}}
 
         <!-- Form Identitas Pengusul -->
         <form method="POST"

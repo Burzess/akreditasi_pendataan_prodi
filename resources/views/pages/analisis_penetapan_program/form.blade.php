@@ -21,6 +21,10 @@
         </a>
     </div>
 
+    {{-- Loading Overlay --}}
+    <x-loading-overlay id="loading-overlay" />
+    {{-- End Loading Overlay --}}
+
     <div class="container mt-4">
         <div class="mb-6 shadow-lg">
             <div class="bg-blue-700 text-white p-4 rounded-t-lg">
@@ -29,7 +33,7 @@
             <div class="p-6">
                 <form
                     action="{{ isset($analisisPenetapanProgram) ? route('analisis_penetapan_program.update', ['id' => $analisisPenetapanProgram->id]) : route('analisis_penetapan_program.store') }}"
-                    method="POST" enctype="multipart/form-data" class="space-y-4">
+                    method="POST" enctype="multipart/form-data" class="space-y-4" onsubmit="disableButton(this)">
                     @csrf
                     @if (isset($analisisPenetapanProgram))
                         @method('PUT')
@@ -65,4 +69,17 @@
             </div>
         </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script>
+        function disableButton(form) {
+            const button = form.querySelector('#submit-button');
+            button.disabled = true;
+            button.innerText = 'Menyimpan...';
+            button.style.cursor = 'not-allowed';
+
+            document.getElementById('loading-overlay').classList.remove('hidden');
+        }
+    </script>
 @endsection
