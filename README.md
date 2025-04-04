@@ -1,66 +1,129 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Pendataan Akreditasi Program Studi
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+<img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo">
 </p>
 
-## About Laravel
+## Tentang Proyek
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Sistem Pendataan Akreditasi Program Studi adalah aplikasi web yang dibangun menggunakan Laravel Framework untuk membantu dalam proses pengumpulan dan pengelolaan data akreditasi program studi. Aplikasi ini menyediakan fitur-fitur untuk:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Pengelolaan data program studi
+- Pengumpulan dokumen akreditasi
+- Pembuatan laporan dalam format PDF dan Excel
+- Manajemen pengguna dan hak akses
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Persyaratan Sistem
 
-## Learning Laravel
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+- Database (MySQL/PostgreSQL/SQLite)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Instalasi
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+1. Clone repositori
+```bash
+git clone https://github.com/Burzess/akreditasi_pendataan_prodi.git
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. Install dependensi PHP
+```bash
+composer install
+```
 
-## Laravel Sponsors
+3. Install dependensi Node.js
+```bash
+npm install
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. Salin file .env
+```bash
+cp .env.example .env
+```
 
-### Premium Partners
+5. Generate key aplikasi
+```bash
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+6. Konfigurasi database di file .env
 
-## Contributing
+7. Jalankan migrasi database
+```bash
+php artisan migrate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+8. Jalankan seeder (opsional)
+```bash
+php artisan db:seed
+```
 
-## Code of Conduct
+9. Compile assets
+```bash
+npm run dev
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+10. Jalankan server development
+```bash
+php artisan serve
+```
 
-## Security Vulnerabilities
+## Fitur Utama
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- Manajemen data program studi
+- Pengelolaan dokumen akreditasi
+- Ekspor data ke format Excel (menggunakan PhpSpreadsheet)
+- Sistem autentikasi dan otorisasi
+- Antarmuka responsif
 
-## License
+## Teknologi yang Digunakan
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- Laravel Framework
+- PHP 8.2+
+- MySQL/PostgreSQL/SQLite
+- PhpSpreadsheet untuk manipulasi Excel
+- [Tailwind](https://tailwindcss.com/) CSS untuk frontend
+- [Flowbite](https://flowbite.com/docs/getting-started/quickstart/) untuk komponen UI
+
+## Kontribusi
+
+Terima kasih kepada semua yang telah berkontribusi dalam proyek ini:
+
+### Tim Pengembang
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/Burzess">
+        <img src="https://avatars.githubusercontent.com/u/103539851?v=4" width="100px;" alt="Halim" style="border-radius: 50%;"/>
+        <br />
+        <sub><b>Halim</b></sub>
+      </a>
+      <br />
+      <a href="https://github.com/Burzess" title="GitHub">@Burzess</a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Shiro03kuuhaku">
+        <img src="https://avatars.githubusercontent.com/u/122724528?s=64&v=4" width="100px;" alt="Putri" style="border-radius: 50%;"/>
+        <br />
+        <sub><b>Putri</b></sub>
+      </a>
+      <br />
+      <a href="https://github.com/Shiro03kuuhaku" title="GitHub">@Shiro03kuuhaku</a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/Aissy17">
+        <img src="https://avatars.githubusercontent.com/u/191825850?s=64&v=4" width="100px;" alt="Aissy" style="border-radius: 50%;"/>
+        <br />
+        <sub><b>Aissy</b></sub>
+      </a>
+      <br />
+      <a href="https://github.com/Aissy17" title="GitHub">@Aissy17</a>
+    </td>
+  </tr>
+</table>
+
+## Lisensi
+
+Proyek ini dilisensikan di bawah [MIT License](https://opensource.org/licenses/MIT).
