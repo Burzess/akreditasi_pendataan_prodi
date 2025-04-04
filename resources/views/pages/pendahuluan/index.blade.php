@@ -16,14 +16,6 @@
             </a>
         </div>
 
-        <div id="loading-overlay"
-            class="hidden fixed inset-0 z-50 flex justify-center items-center w-full h-full bg-gray-50/90">
-            <div
-                class="px-6 py-3 text-lg font-medium leading-none text-center text-gray-800 animate-pulse">
-                Menyimpan...
-            </div>
-        </div>
-
         <div class="p-6 mx-auto bg-white border border-gray-200 rounded-lg shadow-md max-w-screen mt-4">
             <h3 class="mb-3 text-2xl font-semibold text-center text-gray-800">Pendahuluan</h3>
             <div class="space-y-5 text-gray-700">
@@ -49,8 +41,8 @@
                         Dibuat oleh: {{ $pendahuluan->createdBy->name ?? 'Tidak diketahui' }} pada
                         {{ \Carbon\Carbon::parse($pendahuluan->created_at)->locale('id')->translatedFormat('l, F j, Y') }}
                         @if ($pendahuluan->created_at != $pendahuluan->updated_at)
-                        <br> Diperbarui oleh: {{ $pendahuluan->createdBy->name ?? 'Tidak diketahui' }} pada
-                        {{ \Carbon\Carbon::parse($pendahuluan->updated_at)->locale('id')->translatedFormat('l, F j, Y') }}
+                            <br> Diperbarui oleh: {{ $pendahuluan->createdBy->name ?? 'Tidak diketahui' }} pada
+                            {{ \Carbon\Carbon::parse($pendahuluan->updated_at)->locale('id')->translatedFormat('l, F j, Y') }}
                         @endif
                     </p>
                 @endif
@@ -63,7 +55,7 @@
 
         <!-- Modal untuk Create/Update Pendahuluan -->
         <div id="prefaceModal" tabindex="-1" aria-hidden="true"
-            class=" bg-black/20 hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
+            class="bg-black/20 hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full">
             <div class="relative p-4 w-full max-w-3xl max-h-full">
                 <!-- Modal content -->
                 <div class="relative bg-white rounded-lg shadow">
@@ -100,8 +92,8 @@
                                 </div>
                                 <div>
                                     <label class="font-semibold text-lg">Tim Penyusun dan Tanggung Jawabnya</label>
-                                    <x-tiptap-editor id="timPenyusunDanTanggungJawabnya" name="tim_penyusun_dan_tanggung_jawabnya"
-                                        :content="$pendahuluan->tim_penyusun_dan_tanggung_jawabnya ?? ''" />
+                                    <x-tiptap-editor id="timPenyusunDanTanggungJawabnya"
+                                        name="tim_penyusun_dan_tanggung_jawabnya" :content="$pendahuluan->tim_penyusun_dan_tanggung_jawabnya ?? ''" />
                                 </div>
                                 <div>
                                     <label class="font-semibold text-lg">Mekanisme Kerja</label>

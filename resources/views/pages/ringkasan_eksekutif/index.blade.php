@@ -17,14 +17,6 @@
                 Kembali
             </a>
         </div>
-        
-        <div id="loading-overlay"
-            class="hidden fixed inset-0 z-50 flex justify-center items-center w-full h-full bg-gray-50/90">
-            <div
-                class="px-6 py-3 text-lg font-medium leading-none text-center text-gray-800 animate-pulse">
-                Menyimpan...
-            </div>
-        </div>
 
         <!-- Container Ringkasan Eksekutif -->
         <div class="p-4 mx-auto bg-white border border-gray-200 rounded-lg shadow-md max-w-screen mt-4">
