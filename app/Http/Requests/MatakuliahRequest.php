@@ -25,31 +25,36 @@ class MatakuliahRequest extends FormRequest
 
     public function messages(): array
     {
-        return [
-            'semester.required' => 'Semester wajib diisi.',
-            'semester.integer' => 'Semester harus berupa angka.',
-            'semester.min' => 'Semester minimal 1.',
-            'semester.max' => 'Semester maksimal 14.',
-            
-            'nama_mata_kuliah.required' => 'Nama mata kuliah wajib diisi.',
-            'nama_mata_kuliah.string' => 'Nama mata kuliah harus berupa teks.',
-            'nama_mata_kuliah.max' => 'Nama mata kuliah maksimal 255 karakter.',
-            
-            'teori.required' => 'Jumlah SKS teori wajib diisi.',
-            'teori.integer' => 'SKS teori harus berupa angka.',
-            'teori.min' => 'SKS teori minimal 0.',
-            
-            'praktikum.required' => 'Jumlah SKS praktikum wajib diisi.',
-            'praktikum.integer' => 'SKS praktikum harus berupa angka.',
-            'praktikum.min' => 'SKS praktikum minimal 0.',
-            
-            'sks.required' => 'Total SKS wajib diisi.',
-            'sks.integer' => 'Total SKS harus berupa angka.',
-            'sks.min' => 'Total SKS minimal 1.',
-            'sks.max' => 'Total SKS maksimal 10.',
-            
-            'keterangan.string' => 'Keterangan harus berupa teks.',
-            'keterangan.max' => 'Keterangan maksimal 255 karakter.',
+        $fields = [
+            'semester' => 'Semester',
+            'nama_mata_kuliah' => 'Nama mata kuliah',
+            'teori' => 'Jumlah SKS teori',
+            'praktikum' => 'Jumlah SKS praktikum',
+            'sks' => 'Total SKS',
+            'keterangan' => 'Keterangan',
         ];
+
+        return collect($fields)->mapWithKeys(function ($field, $key) {
+            $messages = [
+                "{$key}.required" => "{$field} wajib diisi.",
+                "{$key}.integer" => "{$field} harus berupa angka.",
+                "{$key}.string" => "{$field} harus berupa teks.",
+                "{$key}.max" => "{$field} maksimal 255 karakter.",
+            ];
+
+            if (in_array($key, ['semester', 'teori', 'praktikum', 'sks'])) {
+                $messages["{$key}.min"] = "{$field} minimal " . ($key === 'semester' ? 1 : 0) . ".";
+            }
+
+            if ($key === 'semester') {
+                $messages["{$key}.max"] = "{$field} maksimal 14.";
+            }
+
+            if ($key === 'sks') {
+                $messages["{$key}.max"] = "{$field} maksimal 10.";
+            }
+
+            return $messages;
+        })->toArray();
     }
 }

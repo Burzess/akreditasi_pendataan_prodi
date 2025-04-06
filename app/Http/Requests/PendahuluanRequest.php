@@ -6,12 +6,12 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class PendahuluanRequest extends FormRequest
 {
-    public function authorize()
+    public function authorize(): bool
     {
         return true;
     }
 
-    public function rules()
+    public function rules(): array
     {
         return [
             'dasar_penyusunan' => 'required|string',
@@ -20,11 +20,18 @@ class PendahuluanRequest extends FormRequest
         ];
     }
 
-    public function messages(){
-        return [
-            'dasar_penyusunan.required' => 'Dasar Penyusunan harus diisi',
-            'tim_penyusun_dan_tanggung_jawabnya.required' => 'Tim Penyusun dan Tanggung Jawabnya harus diisi',
-            'mekanisme_kerja.required' => 'Mekanisme Kerja harus diisi',
+    public function messages(): array
+    {
+        $fields = [
+            'dasar_penyusunan' => 'Dasar Penyusunan',
+            'tim_penyusun_dan_tanggung_jawabnya' => 'Tim Penyusun dan Tanggung Jawabnya',
+            'mekanisme_kerja' => 'Mekanisme Kerja',
         ];
+
+        return collect($fields)->mapWithKeys(function ($field, $key) {
+            return [
+                "{$key}.required" => "{$field} harus diisi",
+            ];
+        })->toArray();
     }
-} 
+}

@@ -21,14 +21,17 @@ class IdentitasTimPenyusunRequest extends FormRequest
 
     public function messages()
     {
-        return [
-            'nama.required' => 'Nama harus diisi.',
-            'nama.max' => 'Nama tidak boleh lebih dari 255 karakter.',
-            'NIP.required' => 'NIP harus diisi.',
-            'NIP.numeric' => 'NIP harus berupa angka.',
-            'NIP.digits' => 'NIP harus 12 digit.',
-            'jabatan.required' => 'Jabatan harus diisi.',
-            'jabatan.max' => 'Jabatan tidak boleh lebih dari 100 karakter.',
-        ];
+        return collect([
+            'nama' => 'Nama',
+            'NIP' => 'NIP',
+            'jabatan' => 'Jabatan',
+        ])->mapWithKeys(function ($field, $key) {
+            return [
+                "{$key}.required" => "{$field} harus diisi.",
+                "{$key}.max" => "{$field} tidak boleh lebih dari " . ($key === 'nama' ? 255 : 100) . " karakter.",
+                "{$key}.numeric" => "{$field} harus berupa angka.",
+                "{$key}.digits" => "{$field} harus 12 digit.",
+            ];
+        })->toArray();
     }
 }

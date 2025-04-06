@@ -21,20 +21,16 @@ class SuplementProdiRequest extends FormRequest
      */
     public function rules(): array
     {
-        \Log::info("Rules SuplementProdi");
-        $rules = [];
+        $method = $this->getMethod();
+        $isPost = $method === 'POST';
+        $isPutOrPatch = $method === 'PUT' || $method === 'PATCH';
 
-        if ($this->isMethod('post')) {
-            $rules['dokumen_MBKM'] = 'required|mimes:pdf,doc,docx';
-        } elseif ($this->isMethod('put') || $this->isMethod('patch')) {
-            $rules['dokumen_MBKM'] = 'nullable|mimes:pdf,doc,docx';
-        }
-
-        return $rules;
+        return [
+            'dokumen_MBKM' => ($isPost ? 'required' : 'nullable') . '|mimes:pdf,doc,docx',
+        ];
     }
 
-
-    public function messages()
+    public function messages(): array
     {
         return [
             'dokumen_MBKM.required' => 'Silahkan mengunggah file MBKM',

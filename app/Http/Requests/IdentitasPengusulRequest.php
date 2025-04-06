@@ -37,29 +37,32 @@ class IdentitasPengusulRequest extends FormRequest
 
     public function messages()
     {
-        return [
-            'perguruan_tinggi.required' => 'Perguruan Tinggi harus diisi.',
-            'unit_pengelola_program_studi.required' => 'Unit Pengelola Program Studi harus diisi.',
-            'jenis_program.required' => 'Jenis Program harus diisi.',
-            'nama_program_studi.required' => 'Nama Program Studi harus diisi.',
-            'alamat.required' => 'Alamat harus diisi.',
-            'nomor_telpon.required' => 'Nomor Telepon harus diisi.',
-            'email.required' => 'Email harus diisi.',
-            'website.required' => 'Website harus diisi.',
-            'nomor_SK_pendirian_PT.required' => 'Nomor SK Pendirian PT harus diisi.',
-            'tanggal_SK_pendirian_PT.required' => 'Tanggal SK Pendirian PT harus diisi.',
-            'tanggal_SK_pendirian_PT.date' => 'Tanggal SK Pendirian PT harus berupa tanggal yang valid.',
-            'pejabat_penandatangan.required' => 'Pejabat Penandatangan harus diisi.',
-            'nomor_SK_pembukaan_PS.required' => 'Nomor SK Pembukaan PS harus diisi.',
-            'tanggal_SK_pembukaan_PS.required' => 'Tanggal SK Pembukaan PS harus diisi.',
-            'tanggal_SK_pembukaan_PS.date' => 'Tanggal SK Pembukaan PS harus berupa tanggal yang valid.',
-            'pejabat_penandatangan_PS.required' => 'Pejabat Penandatangan PS harus diisi.',
-            'tahun_pertama_kali_menerima_mahasiswa.required' => 'Tahun Pertama Kali Menerima Mahasiswa harus diisi.',
-            'tahun_pertama_kali_menerima_mahasiswa.numeric' => 'Tahun Pertama Kali Menerima Mahasiswa harus berupa angka.',
-            'tahun_pertama_kali_menerima_mahasiswa.digits' => 'Tahun Pertama Kali Menerima Mahasiswa harus 4 digit.',
-            'peringkat_terbaru.required' => 'Peringkat Terbaru harus diisi.',
-            'akreditasi_PS.required' => 'Akreditasi PS harus diisi.',
-            'nomor_SK_BAN_PT.required' => 'Nomor SK BAN PT harus diisi.',
-        ];
+        return collect([
+            'perguruan_tinggi' => 'Perguruan Tinggi',
+            'unit_pengelola_program_studi' => 'Unit Pengelola Program Studi',
+            'jenis_program' => 'Jenis Program',
+            'nama_program_studi' => 'Nama Program Studi',
+            'alamat' => 'Alamat',
+            'nomor_telpon' => 'Nomor Telepon',
+            'email' => 'Email',
+            'website' => 'Website',
+            'nomor_SK_pendirian_PT' => 'Nomor SK Pendirian PT',
+            'tanggal_SK_pendirian_PT' => 'Tanggal SK Pendirian PT',
+            'pejabat_penandatangan' => 'Pejabat Penandatangan',
+            'nomor_SK_pembukaan_PS' => 'Nomor SK Pembukaan PS',
+            'tanggal_SK_pembukaan_PS' => 'Tanggal SK Pembukaan PS',
+            'pejabat_penandatangan_PS' => 'Pejabat Penandatangan PS',
+            'tahun_pertama_kali_menerima_mahasiswa' => 'Tahun Pertama Kali Menerima Mahasiswa',
+            'peringkat_terbaru' => 'Peringkat Terbaru',
+            'akreditasi_PS' => 'Akreditasi PS',
+            'nomor_SK_BAN_PT' => 'Nomor SK BAN PT',
+        ])->mapWithKeys(function ($field, $key) {
+            return [
+                "{$key}.required" => "{$field} harus diisi.",
+                "{$key}.date" => "{$field} harus berupa tanggal yang valid.",
+                "{$key}.numeric" => "{$field} harus berupa angka.",
+                "{$key}.digits" => "{$field} harus 4 digit.",
+            ];
+        })->toArray();
     }
 }
