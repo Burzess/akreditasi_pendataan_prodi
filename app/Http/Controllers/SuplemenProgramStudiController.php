@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\MatakuliahImportRequest;
+use App\Http\Requests\SuplementProdiRequest;
 use App\Models\Matakuliah;
 use App\Traits\FileStorageTrait;
-use Illuminate\Http\Request;
 use App\Models\SuplemenProgramStudi;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use Storage;
@@ -33,26 +34,37 @@ class SuplemenProgramStudiController extends Controller
         return view('pages.suplemen_program_studi.create');
     }
 
-    public function store(Request $request)
+    public function store(SuplementProdiRequest $request, MatakuliahImportRequest $excelRequest)
     {
-        $request->validate([
-            'matakuliah' => 'required|mimes:xlsx,xls',
-            'dokumen_MBKM' => 'required|mimes:pdf,doc,docx'
-        ]);
-
-        $file = $request->file('matakuliah');
+        \Log::info('Store');
+        $matakuliah = $excelRequest->file('matakuliah');
 
         try {
+            \DB::beginTransaction();
+
             $suplemenProgramStudi = SuplemenProgramStudi::create([
-                'dokumen_MBKM' => $this->simpanFile($request->file('dokumen_MBKM'), 'suplement_progrram_studi/MBKM', 'MBKM'),
+                'dokumen_MBKM' => $this->simpanFile($request->file('dokumen_MBKM'), 'suplement_program_studi/MBKM', 'MBKM'),
                 'periode_id' => $this->periodeId,
             ]);
 
-            $spreadsheet = IOFactory::load($file->getPathname());
+            $spreadsheet = IOFactory::load($matakuliah->getPathname());
             $sheet = $spreadsheet->getActiveSheet();
             $rows = $sheet->toArray(null, true, true, true);
 
-            // Mulai dari baris ke-2 (mengabaikan header)
+            // Validasi header
+            $expectedHeaders = ['A' => 'Semester', 'B' => 'Nama Mata Kuliah', 'C' => 'Teori', 'D' => 'Praktikum', 'E' => 'SKS', 'F' => 'Keterangan'];
+            $header = $rows[1];
+
+            foreach ($expectedHeaders as $column => $expectedValue) {
+                if (!isset($header[$column]) || strtolower(trim($header[$column])) !== strtolower($expectedValue)) {
+                    \Log::error('Error cik');
+                    throw new \Exception("Format kolom Excel tidak sesuai. Kolom {$column} harus berisi '{$expectedValue}'");
+                }
+            }
+
+            \Log::info("validated success");
+
+            // Simpan data matakuliah mulai dari baris ke-2
             foreach ($rows as $index => $row) {
                 if ($index == 1)
                     continue;
@@ -68,9 +80,13 @@ class SuplemenProgramStudiController extends Controller
                 ]);
             }
 
-            return redirect()->route('suplemen_program_studi.index')->with('success', 'Data berhasil di tambahkan!');
+            \DB::commit();
+
+            return redirect()->route('suplemen_program_studi.index')->with('success', 'Data berhasil ditambahkan!');
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
+            \DB::rollBack();
+            \Log::error($e->getMessage());
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 
@@ -80,12 +96,9 @@ class SuplemenProgramStudiController extends Controller
         return view('pages.suplemen_program_studi.edit', compact('suplemenProgramStudi'));
     }
 
-    public function update(Request $request, $id)
+    public function update(SuplementProdiRequest $request, $id)
     {
         $suplemenProgramStudi = SuplemenProgramStudi::find($id);
-        $request->validate([
-            'dokumen_MBKM' => 'nullable|mimes:pdf,doc,docx'
-        ]);
 
         if ($request->hasFile('dokumen_MBKM')) {
             if ($suplemenProgramStudi->dokumen_MBKM) {
