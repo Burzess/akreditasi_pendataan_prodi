@@ -12,13 +12,18 @@
     </header>
 
     <!-- Actions -->
-    <div class="flex flex-col md:flex-row justify-between items-center mb-4 gap-3">
-        <button onclick="openCreateModal()"
-            class="w-full md:w-auto bg-green-600 text-white px-3 md:px-4 py-2 rounded-md text-sm text-center hover:bg-green-700">
-            Tambah Jadwal
-        </button>
+    <div class="flex flex-row justify-between items-center mb-4 gap-3">
+        <div class="flex items-center gap-2 w-full">
+            <button onclick="openCreateModal()"
+                class="flex items-center bg-green-600 text-white px-3 py-2 rounded-md text-sm hover:bg-green-700 transition-colors">
+                <svg class="w-5 h-5 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12h4m-2 2v-4M4 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                </svg>
+                Tambah Anggota
+            </button>
+        </div>
         <a href="{{ route('dashboard') }}"
-            class="w-full md:w-auto bg-gray-600 text-white px-3 md:px-4 py-2 rounded-md text-sm text-center hover:bg-gray-700 transition-colors">
+            class="bg-gray-600 text-white px-3 py-2 rounded-md text-sm text-center hover:bg-gray-700 transition-colors">
             Kembali
         </a>
     </div>
@@ -46,7 +51,7 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse ($jadwalKegiatans as $jadwal)
+                @foreach ($jadwalKegiatans as $jadwal)
                     <tr>
                         <td
                             class="px-4 py-2 md:px-5 md:py-5 border-b border-gray-200 {{ $loop->iteration % 2 == 0 ? 'bg-gray-100' : 'bg-white' }} text-sm">
@@ -63,24 +68,30 @@
                         </td>
                         <td
                             class="px-4 py-2 md:px-5 md:py-5 border-b border-gray-200 {{ $loop->iteration % 2 == 0 ? 'bg-gray-100' : 'bg-white' }} text-sm">
-                            <div class="flex flex-col md:flex-row gap-2">
+                            <div class="flex flex-row gap-2">
                                 <button onclick="openEditModal({{ $jadwal->toJson() }}, '{{ $jadwal->file_jadwal }}')"
-                                    class="w-full md:w-auto bg-blue-500 hover:bg-blue-700 text-white text-xs md:text-sm font-bold py-1.5 px-3 rounded">
-                                    Edit
+                                    class="w-auto bg-blue-500 hover:bg-blue-700 text-white text-xs font-bold py-1 px-2 rounded">
+                                    <svg class="w-4 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M7 19H5a1 1 0 0 1-1-1v-1a3 3 0 0 1 3-3h1m4-6a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm7.441 1.559a1.907 1.907 0 0 1 0 2.698l-6.069 6.069L10 19l.674-3.372 6.07-6.07a1.907 1.907 0 0 1 2.697 0Z" />
+                                    </svg>
                                 </button>
                                 <button
-                                    onclick="openDeleteModal('{{ $jadwal->judul }}','{{ route('jadwal_kegiatan.destroy', $jadwal->id) }}')"
-                                    class="w-full md:w-auto bg-red-500 hover:bg-red-700 text-white text-xs md:text-sm font-bold py-1.5 px-3 rounded">
-                                    Delete
+                                    onclick="openDeleteModal('{{ $jadwal->nama }}','{{ route('jadwal_kegiatan.destroy', $jadwal->id) }}')"
+                                    class="w-auto bg-red-500 hover:bg-red-700 text-xs font-bold py-1 px-2 rounded">
+                                    <svg class="w-4 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 24 24">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+                                    </svg>
                                 </button>
                             </div>
                         </td>
                     </tr>
-                @empty
-                    <tr>
-                        <td colspan="5" class="px-4 py-5 md:px-5 md:py-5 text-center text-sm">Tidak ada jadwal yang tersedia</td>
-                    </tr>
-                @endforelse
+                @endforeach
             </tbody>
         </table>
     </div>
@@ -230,7 +241,7 @@
             filePreview.className = 'mt-2 text-xs text-gray-500';
             filePreview.innerHTML = `
                 File saat ini: 
-                <a href="/storage/${filePath}" target="_blank" rel="noopener noreferrer" class="underline text-blue-500">
+                <a href="/file/${filePath}" target="_blank" rel="noopener noreferrer" class="underline text-blue-500">
                     File Jadwal
                 </a>
             `;
