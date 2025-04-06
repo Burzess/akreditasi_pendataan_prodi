@@ -67,7 +67,7 @@
                         </td>
                         <td
                             class="px-4 py-2 md:px-5 md:py-5 border-b border-gray-200 {{ $loop->iteration % 2 == 0 ? 'bg-gray-100' : 'bg-white' }} text-sm">
-                            {{ $task->pic }}
+                            {{ $task->pic->nama_PIC }}
                         </td>
                         <td
                             class="px-4 py-2 md:px-5 md:py-5 border-b border-gray-200 {{ $loop->iteration % 2 == 0 ? 'bg-gray-100' : 'bg-white' }} text-sm">
@@ -84,7 +84,7 @@
                         <td
                             class="px-4 py-2 md:px-5 md:py-5 border-b border-gray-200 {{ $loop->iteration % 2 == 0 ? 'bg-gray-100' : 'bg-white' }} text-sm">
                             <div class="flex flex-row gap-2">
-                                <button onclick="openEditModal({{ $user->toJson() }}, '{{ $user->surat_tugas }}')"
+                                <button onclick="openEditModal({{ $task->toJson() }}, '{{ $task->surat_tugas }}')"
                                     class="w-auto bg-blue-500 hover:bg-blue-700 text-white text-xs font-bold py-1 px-2 rounded">
                                     <svg class="w-4 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                         fill="none" viewBox="0 0 24 24">
@@ -94,7 +94,7 @@
                                     </svg>
                                 </button>
                                 <button
-                                    onclick="openDeleteModal('{{ $user->nama }}','{{ route('pembagian_tugas.destroy', $user->id) }}')"
+                                    onclick="openDeleteModal('{{ $task->nama }}','{{ route('pembagian_tugas.destroy', $task->id) }}')"
                                     class="w-auto bg-red-500 hover:bg-red-700 text-xs font-bold py-1 px-2 rounded">
                                     <svg class="w-4 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                         fill="none" viewBox="0 0 24 24">
@@ -111,7 +111,7 @@
         </table>
     </div>
 
-    <!-- Modal -->
+    <!-- Modal Delete -->
     <form method="POST" id="delete-form" onsubmit="disableButton(this)"
         class="hidden fixed inset-0 bg-gray-900/50 backdrop-blur-md flex justify-center items-center z-50">
         @csrf
@@ -143,7 +143,7 @@
         </div>
     </form>
 
-    <!-- Universal Modal -->
+    <!-- Modal Create/Edit -->
     <div id="task-modal" class="hidden fixed inset-0 bg-gray-900/50 backdrop-blur-md flex justify-center items-center z-50">
         <form method="POST" id="task-form" class="bg-white rounded-lg p-4 md:p-6 w-11/12 md:w-1/2 lg:w-1/3">
             @csrf
@@ -158,7 +158,7 @@
                     <option value="" disabled selected>Pilih PIC</option>
                     @foreach ($pic as $p)
                         <option value="{{ $p->id }}" {{ old('PIC') == $p->id ? 'selected' : '' }}>
-                            {{ $p->PIC }}</option>
+                            {{ $p->nama_PIC }}</option>
                     @endforeach
                 </select>
                 @error('PIC')
