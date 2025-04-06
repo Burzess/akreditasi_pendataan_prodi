@@ -8,7 +8,7 @@
     <title>@yield('title', '')</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/izitoast/dist/css/iziToast.min.css">
-    <link rel="icon" href="{{ asset('images/logo_itats.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('Asset/Img/logo_itats.png') }}" type="image/png">
     @yield('styles')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -16,7 +16,7 @@
 <body class="bg-gray-100">
     <!-- Sidebar -->
     @include('layouts.sidebar')
-    {{-- <x-sidebar user="{{ Auth::user()->name }}" /> --}}
+    <!-- End Sidebar -->
 
     <!-- Main Content -->
     <div class="sm:ml-64 p-4">
@@ -24,6 +24,7 @@
             @yield('content')
         </div>
     </div>
+    <!-- End Main Content -->
 
     <script src="https://cdn.jsdelivr.net/npm/izitoast/dist/js/iziToast.min.js"></script>
     <script>
