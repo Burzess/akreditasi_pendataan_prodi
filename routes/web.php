@@ -24,6 +24,8 @@ use App\Http\Controllers\PelaksanaanController;
 use App\Http\Controllers\EvaluasiController;
 use App\Http\Controllers\PengendalianController;
 use App\Http\Controllers\PeningkatanController;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Response;
 
 Route::get('register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('register', [AuthController::class, 'register']);
@@ -37,6 +39,21 @@ Route::middleware(['auth'])->group(function () {
         $periodes = Periode::all();
         return view('dashboard', compact('totalPengguna', 'periodes'));
     })->name('dashboard');
+
+    // Route::get('file',function(){
+    //     return response()->file(storage_path('app/public/analisis_penetapan_program/SWOT/SWOT_2023-2024_1620815958.pdf'));
+    // })->name('private.file');
+
+    Route::get('file/{filename}', function ($filename) {
+        if (!Storage::disk('public')->exists($filename)) {
+            abort(404);
+        }
+
+        return Response::make(Storage::disk('public')->get($filename), 200, [
+            'Content-Type' => Storage::disk('public')->mimeType($filename),
+            'Content-Disposition' => 'inline; filename="' . basename($filename) . '"'
+        ]);
+    })->where('filename', '.*')->name('private.file');
 
     Route::post('/save-periode', [PeriodeController::class, 'savePeriode']);
 
