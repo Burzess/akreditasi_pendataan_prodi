@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('periode_id');
             $table->unsignedBigInteger('PIC');
             $table->string('nama_anggota');
+            $table->string('deskripsi');
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->foreign('periode_id')->references('id')->on('periodes');
