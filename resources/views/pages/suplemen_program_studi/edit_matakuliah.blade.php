@@ -16,6 +16,10 @@
         ]" />
     </header>
 
+    {{-- Loading Overlay --}}
+    <x-loading-overlay id="loading-overlay" />
+    {{-- End Loading Overlay --}}
+
     <div class="container mt-4">
         <div class="w-full mb-4">
             <div class="bg-white shadow-md rounded-lg">
@@ -24,7 +28,7 @@
                 </div>
                 <div class="p-6">
                     <form action="{{ route('matakuliah.update', ['id' => $matakuliah->id]) }}" method="POST"
-                        enctype="multipart/form-data" class="space-y-4">
+                        enctype="multipart/form-data" class="space-y-4" onsubmit="disableButton(this)">
                         @csrf
                         @method('PUT')
 
@@ -32,39 +36,69 @@
                             <div>
                                 <label for="semester" class="block font-medium">Semester</label>
                                 <input type="text"
-                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
-                                    id="semester" name="semester" value="{{ $matakuliah->semester }}">
+                                    class="block w-full mt-1 border p-2 rounded focus:ring focus:ring-teal-300 @error('semester') border-red-500 @else border-gray-300 @enderror"
+                                    id="semester" name="semester" value="{{ old('semester', $matakuliah->semester) }}">
+                                @error('semester')
+                                    <div class="text-red-500 text-sm mt-1">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
                             <div>
                                 <label for="nama_mata_kuliah" class="block font-medium">Nama Mata Kuliah</label>
                                 <input type="text"
-                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
+                                    class="block w-full mt-1 border p-2 rounded focus:ring focus:ring-teal-300 @error('nama_mata_kuliah') border-red-500 @else border-gray-300 @enderror"
                                     id="nama_mata_kuliah" name="nama_mata_kuliah"
-                                    value="{{ $matakuliah->nama_mata_kuliah }}">
+                                    value="{{ old('nama_mata_kuliah', $matakuliah->nama_mata_kuliah) }}">
+                                @error('nama_mata_kuliah')
+                                    <div class="text-red-500 text-sm mt-1">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
                             <div>
                                 <label for="teori" class="block font-medium">Teori</label>
                                 <input type="text"
-                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
-                                    id="teori" name="teori" value="{{ $matakuliah->teori }}">
+                                    class="block w-full mt-1 border p-2 rounded focus:ring focus:ring-teal-300 @error('teori') border-red-500 @else border-gray-300 @enderror"
+                                    id="teori" name="teori" value="{{ old('teori', $matakuliah->teori) }}">
+                                @error('teori')
+                                    <div class="text-red-500 text-sm mt-1">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
                             <div>
                                 <label for="praktikum" class="block font-medium">Praktikum</label>
                                 <input type="text"
-                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
-                                    id="praktikum" name="praktikum" value="{{ $matakuliah->praktikum }}">
+                                    class="block w-full mt-1 border p-2 rounded focus:ring focus:ring-teal-300 @error('praktikum') border-red-500 @else border-gray-300 @enderror"
+                                    id="praktikum" name="praktikum" value="{{ old('praktikum', $matakuliah->praktikum) }}">
+                                @error('praktikum')
+                                    <div class="text-red-500 text-sm mt-1">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
                             <div>
                                 <label for="sks" class="block font-medium">SKS</label>
                                 <input type="text"
-                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
-                                    id="sks" name="sks" value="{{ $matakuliah->sks }}">
+                                    class="block w-full mt-1 border p-2 rounded focus:ring focus:ring-teal-300 @error('sks') border-red-500 @else border-gray-300 @enderror"
+                                    id="sks" name="sks" value="{{ old('sks', $matakuliah->sks) }}">
+                                @error('sks')
+                                    <div class="text-red-500 text-sm mt-1">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
                             <div>
                                 <label for="keterangan" class="block font-medium">Keterangan</label>
                                 <input type="text"
-                                    class="block w-full mt-1 border border-gray-300 p-2 rounded focus:ring focus:ring-teal-300"
-                                    id="keterangan" name="keterangan" value="{{ $matakuliah->keterangan }}">
+                                    class="block w-full mt-1 border p-2 rounded focus:ring focus:ring-teal-300 @error('keterangan') border-red-500 @else border-gray-300 @enderror"
+                                    id="keterangan" name="keterangan" value="{{ old('keterangan', $matakuliah->keterangan) }}">
+                                @error('keterangan')
+                                    <div class="text-red-500 text-sm mt-1">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
                         </div>
                         <div class="flex justify-end mt-3 gap-2">
@@ -78,4 +112,17 @@
             </div>
         </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script>
+        function disableButton(form) {
+            const button = form.querySelector('#submit-button');
+            button.disabled = true;
+            button.innerText = 'Menyimpan...';
+            button.style.cursor = 'not-allowed';
+
+            document.getElementById('loading-overlay').classList.remove('hidden');
+        }
+    </script>
 @endsection

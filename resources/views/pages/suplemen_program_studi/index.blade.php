@@ -12,11 +12,8 @@
             ['label' => 'Suplemen Program Studi'],
         ]" />
     </header>
-    @if ($suplemenProgramStudis)
-        @if (session('success'))
-            <x-alert color="green" type="success" message="{{ session('success') }}" />
-        @endif
 
+    @if ($suplemenProgramStudis)
         <div class="mb-6">
             <div class="bg-indigo-600 text-white p-4 rounded-t-lg">
                 <h2 class="text-lg font-bold">Dokumen Suplemen Program Studi</h2>
@@ -33,7 +30,7 @@
                         <tr class="border-b border-gray-300 text-center">
                             <td class="p-3">MBKM</td>
                             <td class="p-3 flex space-x-3 justify-center">
-                                <a href="{{ asset('storage/' . $suplemenProgramStudis->dokumen_MBKM) }}" target="_blank"
+                                <a href="{{ route('private.file', $suplemenProgramStudis->dokumen_MBKM) }}" target="_blank"
                                     class="text-white px-4 py-2 rounded-md bg-sky-500 hover:bg-sky-600 transition-all">
                                     <i class="fas fa-eye"></i> Lihat
                                 </a>
@@ -91,4 +88,17 @@
             window.location.href = '{{ route('suplemen_program_studi.create') }}';
         </script>
     @endif
+@endsection
+
+@section('scripts')
+    <script>
+        @if (session('success'))
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+    </script>
 @endsection

@@ -16,6 +16,10 @@
         ]" />
     </header>
 
+    {{-- Loading Overlay --}}
+    <x-loading-overlay id="loading-overlay" />
+    {{-- End Loading Overlay --}}
+
     <div class="mt-4">
         <form action="{{ route('suplemen_program_studi.update', $suplemenProgramStudi->id) }}" method="POST"
             enctype="multipart/form-data" class="space-y-4" onsubmit="disableButton(this)">
@@ -28,10 +32,10 @@
                 </div>
                 <div class="p-4">
                     <label class="block mb-1 text-gray-700 font-semibold">
-                        Laporan Rapat Tinjau Manajemen
+                        Dokumen MBKM
                     </label>
                     <input type="file" name="dokumen_MBKM" required accept=".pdf, .doc, .docx"
-                        class="@error('dokumen_MBKM') border-red-500 file:border-red-500 @enderror {{ !$errors->has('dokumen_MBKM') ? 'border-gray-400' : '' }} block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-100">
+                        class="@error('dokumen_MBKM') border-red-500 file:border-red-500 @enderror {{ !$errors->has('dokumen_MBKM') ? 'border-gray-400' : '' }} block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-6 file:border-0 file:text-sm file:font-semibold file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-100">
                     @error('dokumen_MBKM')
                         <div class="text-red-500 text-sm mt-1">
                             {{ $message }}
@@ -60,6 +64,8 @@
             button.disabled = true;
             button.innerText = 'Menyimpan...';
             button.style.cursor = 'not-allowed';
+
+            document.getElementById('loading-overlay').classList.remove('hidden');
         }
     </script>
 @endsection
