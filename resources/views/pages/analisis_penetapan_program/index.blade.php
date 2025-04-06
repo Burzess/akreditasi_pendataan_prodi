@@ -49,7 +49,7 @@
                         <tr class="border border-gray-300 bg-gray-50 hover:bg-gray-100 transition">
                             <td class="p-4 text-center">SWOT</td>
                             <td class="p-4 flex space-x-3 justify-center">
-                                <a href="{{ asset('storage/' . $analisisPenetapanProgram->dokumen_SWOT) }}" target="_blank"
+                                <a href="{{ route('private.file', ['filename' => $analisisPenetapanProgram->dokumen_SWOT]) }}" target="_blank"
                                     class="px-4 py-2 text-white bg-blue-700 hover:bg-cyan-800 rounded-md transition">
                                     Preview
                                 </a>

@@ -58,7 +58,7 @@
                         </td>
                         <td
                             class="px-4 py-2 md:px-5 md:py-5 border-b border-gray-200 {{ $loop->iteration % 2 == 0 ? 'bg-gray-100' : 'bg-white' }} text-sm">
-                            <a href="{{ asset('storage/' . $jadwal->file_jadwal) }}" target="_blank" rel="noopener noreferrer"
+                            <a href="{{ route('private.file', $jadwal->file_jadwal) }}" target="_blank" rel="noopener noreferrer"
                                 class="underline text-blue-500">Jadwal Kegiatan</a>
                         </td>
                         <td
@@ -139,7 +139,7 @@
             <div class="mb-3 md:mb-4">
                 <label class="block text-gray-700 mb-1 text-xs md:text-sm">Upload File Jadwal</label>
                 <input type="file" name="file_jadwal" id="file_jadwal"
-                    class="@error('file_jadwal') border-red-500 file:border-red-500 @enderror block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-gray-300 file:text-gray-900 {{ !$errors->has('file_jadwal') ? 'border-gray-800' : '' }}"
+                    class="@error('file_jadwal') border-red-500 file:border-red-500 @enderror block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-6 file:border-0 file:text-sm file:font-semibold file:bg-gray-300 file:text-gray-900 {{ !$errors->has('file_jadwal') ? 'border-gray-800' : '' }}"
                     value="{{ old('file_jadwal') }}">
                 @error('file_jadwal')
                     <div class="text-red-500 text-xs md:text-sm">{{ $message }}</div>

@@ -17,6 +17,10 @@
         ]" />
     </header>
 
+    {{-- Loading Overlay --}}
+    <x-loading-overlay id="loading-overlay" />
+    {{-- End Loading Overlay --}}
+
     <div class="container mx-auto mt-4">
         @if (session()->has('error'))
             <div class="p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg" role="alert">
@@ -106,7 +110,7 @@
                                         class="block font-medium">{{ strtoupper(str_replace('_', ' ', $file)) }}</label>
                                     <input type="file" id="{{ $file }}" name="{{ $file }}" required
                                         accept=".doc, .docx, .pdf"
-                                        class="@error($file) border-red-500 file:border-red-500 @enderror block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-100 {{ !$errors->has($file) ? 'border-gray-400' : '' }}">
+                                        class="@error($file) border-red-500 file:border-red-500 @enderror block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-6 file:border-0 file:text-sm file:font-semibold file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-100 {{ !$errors->has($file) ? 'border-gray-400' : '' }}">
                                     @error($file)
                                         <div class="text-red-500 text-sm mt-1">
                                             {{ $message }}
@@ -137,6 +141,8 @@
             button.disabled = true;
             button.innerText = 'Menyimpan...';
             button.style.cursor = 'not-allowed';
+
+            document.getElementById('loading-overlay').classList.remove('hidden');
         }
     </script>
 @endsection

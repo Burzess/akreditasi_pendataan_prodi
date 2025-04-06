@@ -126,7 +126,7 @@
                                 <tr>
                                     <td class="py-2 px-4 text-left">SOP</td>
                                     <td class="py-4 px-4 text-left">
-                                        <a href="{{ asset('storage/' . $pelaksanaan->dokumen_SOP) }}" target="_blank"
+                                        <a href="{{ route('private.file', $pelaksanaan->dokumen_SOP) }}" target="_blank"
                                             class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
                                             <i class="fas fa-eye"></i> Lihat
                                         </a>
@@ -139,7 +139,7 @@
                                 <tr>
                                     <td class="py-4 px-4 text-left">Laporan Pelaksanaan</td>
                                     <td class="py-4 px-4 text-left">
-                                        <a href="{{ asset('storage/' . $pelaksanaan->laporan_pelaksanaan) }}" target="_blank"
+                                        <a href="{{ route('private.file', $pelaksanaan->laporan_pelaksanaan) }}" target="_blank"
                                             class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
                                             <i class="fas fa-eye"></i> Lihat
                                         </a>

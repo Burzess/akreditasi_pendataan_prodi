@@ -118,7 +118,7 @@
                                 <tr>
                                     <td class="py-2 px-4 text-left">Dokumen AMI</td>
                                     <td class="py-4 px-4 text-left">
-                                        <a href="{{ asset('storage/' . $evaluasi->dokumen_AMI) }}" target="_blank"
+                                        <a href="{{ route('private.file', $evaluasi->dokumen_AMI) }}" target="_blank"
                                             class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
                                             <i class="fas fa-eye"></i> Lihat
                                         </a>
@@ -131,7 +131,7 @@
                                 <tr>
                                     <td class="py-4 px-4 text-left">Dokumen Survey</td>
                                     <td class="py-4 px-4 text-left">
-                                        <a href="{{ asset('storage/' . $evaluasi->dokumen_survey) }}" target="_blank"
+                                        <a href="{{ route('private.file', $evaluasi->dokumen_survey) }}" target="_blank"
                                             class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
                                             <i class="fas fa-eye"></i> Lihat
                                         </a>

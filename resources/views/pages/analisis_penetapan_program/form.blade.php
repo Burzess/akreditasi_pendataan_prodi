@@ -42,14 +42,14 @@
                     <div>
                         <label for="dokumen_SWOT" class="block font-semibold mb-2">Dokumen SWOT</label>
                         <input type="file" id="dokumen_SWOT" name="dokumen_SWOT" required accept=".pdf, .doc, .docx"
-                        class="@error('dokumen_SWOT') border-red-500 file:border-red-500 @enderror {{ !$errors->has('dokumen_SWOT') ? 'border-gray-400' : '' }} block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-300 ">
+                        class="@error('dokumen_SWOT') border-red-500 file:border-red-500 @enderror {{ !$errors->has('dokumen_SWOT') ? 'border-gray-400' : '' }} block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-6 file:border-0 file:text-sm file:font-semibold file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-300 ">
                         <p class="text-sm text-red-500 mt-1">Format: .pdf, .doc, .docx</p>
                         @error('dokumen_SWOT')
                             <p class="text-sm text-red-500 mt-1">{{ $message }}</p>
                         @enderror
                         @if (isset($analisisPenetapanProgram))
                             <p class="mt-2 text-blue-600 underline">
-                                <a href="{{ asset('storage/' . $analisisPenetapanProgram->dokumen_SWOT) }}"
+                                <a href="{{ route('private.file', ['filename' => $analisisPenetapanProgram->dokumen_SWOT]) }}"
                                     target="_blank">Lihat Dokumen</a>
                             </p>
                         @endif

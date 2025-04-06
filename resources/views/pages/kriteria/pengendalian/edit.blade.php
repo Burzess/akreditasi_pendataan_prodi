@@ -17,6 +17,10 @@
         ]" />
     </header>
 
+    {{-- Loading Overlay --}}
+    <x-loading-overlay id="loading-overlay" />
+    {{-- End Loading Overlay --}}
+
     <div class="mt-4">
         @php
             $section = request('section') ?? 'iku';
@@ -39,7 +43,7 @@
                             Laporan Rapat Tinjau Manajemen
                         </label>
                         <input type="file" name="rapat_tinjauan" required accept=".pdf, .doc, .docx"
-                            class="@error('rapat_tinjauan') border-red-500 file:border-red-500 @enderror block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-100 {{ !$errors->has('rapat_tinjauan') ? 'border-gray-400' : '' }}">
+                            class="@error('rapat_tinjauan') border-red-500 file:border-red-500 @enderror block w-full text-sm text-gray-500 border rounded-lg file:mr-4 file:py-2 file:px-6 file:border-0 file:text-sm file:font-semibold file:bg-gray-200 file:text-gray-700 hover:file:bg-gray-100 {{ !$errors->has('rapat_tinjauan') ? 'border-gray-400' : '' }}">
                         @error('rapat_tinjauan')
                             <div class="text-red-500 text-sm mt-1">
                                 {{ $message }}
@@ -70,6 +74,8 @@
             button.disabled = true;
             button.innerText = 'Menyimpan...';
             button.style.cursor = 'not-allowed';
+
+            document.getElementById('loading-overlay').classList.remove('hidden');
         }
     </script>
 @endsection

@@ -118,7 +118,7 @@
                                 <tr>
                                     <td class="py-2 px-4 text-left">Laporan Rapat Tinjau Manajemen</td>
                                     <td class="py-4 px-4 text-left">
-                                        <a href="{{ asset('storage/' . $pengendalian->laporan_rapat_tinjau_manajemen) }}" target="_blank"
+                                        <a href="{{ route('private.file', $pengendalian->laporan_rapat_tinjau_manajemen) }}" target="_blank"
                                             class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
                                             <i class="fas fa-eye"></i> Lihat
                                         </a>
