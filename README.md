@@ -92,37 +92,35 @@ Terima kasih kepada semua yang telah berkontribusi dalam proyek ini:
 
 ### Tim Pengembang
 
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/Burzess">
-        <img src="https://avatars.githubusercontent.com/u/103539851?v=4" width="100px;" alt="Halim" style="border-radius: 50%;"/>
-        <br />
-        <sub><b>Halim</b></sub>
-      </a>
+<div style="display: flex; flex-direction: row; gap: 20px;">
+  <div style="text-align: center;">
+    <a href="https://github.com/Burzess">
+      <img src="https://avatars.githubusercontent.com/u/103539851?v=4" width="100px;" alt="Halim" style="border-radius: 50%;"/>
       <br />
-      <a href="https://github.com/Burzess" title="GitHub">@Burzess</a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Shiro03kuuhaku">
-        <img src="https://avatars.githubusercontent.com/u/122724528?s=64&v=4" width="100px;" alt="Putri" style="border-radius: 50%;"/>
-        <br />
-        <sub><b>Putri</b></sub>
-      </a>
+      <sub><b>Halim</b></sub>
+    </a>
+    <br />
+    <a href="https://github.com/Burzess" title="GitHub">@Burzess</a>
+  </div>
+  <div style="text-align: center;">
+    <a href="https://github.com/Shiro03kuuhaku">
+      <img src="https://avatars.githubusercontent.com/u/122724528?s=64&v=4" width="100px;" alt="Putri" style="border-radius: 50%;"/>
       <br />
-      <a href="https://github.com/Shiro03kuuhaku" title="GitHub">@Shiro03kuuhaku</a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/Aissy17">
-        <img src="https://avatars.githubusercontent.com/u/191825850?s=64&v=4" width="100px;" alt="Aissy" style="border-radius: 50%;"/>
-        <br />
-        <sub><b>Aissy</b></sub>
-      </a>
+      <sub><b>Putri</b></sub>
+    </a>
+    <br />
+    <a href="https://github.com/Shiro03kuuhaku" title="GitHub">@Shiro03kuuhaku</a>
+  </div>
+  <div style="text-align: center;">
+    <a href="https://github.com/Aissy17">
+      <img src="https://avatars.githubusercontent.com/u/191825850?s=64&v=4" width="100px;" alt="Aissy" style="border-radius: 50%;"/>
       <br />
-      <a href="https://github.com/Aissy17" title="GitHub">@Aissy17</a>
-    </td>
-  </tr>
-</table>
+      <sub><b>Aissy</b></sub>
+    </a>
+    <br />
+    <a href="https://github.com/Aissy17" title="GitHub">@Aissy17</a>
+  </div>
+</div>
 
 ## Lisensi
 

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 
 class AuthController extends Controller
 {
@@ -80,5 +81,50 @@ class AuthController extends Controller
         session()->flush();
         return redirect()->route('login')->with('success', 'Logout successful.');
     }
-    
+
+    public function showForgotPasswordForm()
+    {
+        return view('auth.forgot-password');
+    }
+
+    public function sendResetLink(Request $request)
+    {
+        $request->validate(['email' => 'required|email|exists:users,email']);
+
+        // Send the password reset link
+        // You can use Laravel's built-in password broker
+        $status = Password::sendResetLink($request->only('email'));
+        \Log::info($status);
+
+        return $status === Password::RESET_LINK_SENT
+            ? back()->with('status', __('Password reset link sent!'))
+            : back()->withErrors(['email' => __('Failed to send reset link.')]);
+    }
+
+    public function showResetPasswordForm(string $token){
+        return view('auth.reset-password', compact('token'));
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email|exists:users,email',
+            'password' => 'required|string|min:6|confirmed',
+            'token' => 'required',
+        ]);
+
+        // Reset the password
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function ($user, $password) {
+                $user->password = Hash::make($password);
+                $user->save();
+            }
+        );
+        \Log::info($status);
+
+        return $status === Password::PASSWORD_RESET
+            ? redirect()->route('login')->with('status', __('Password has been reset!'))
+            : back()->withErrors(['email' => __('Failed to reset password.')]);
+    }
 }

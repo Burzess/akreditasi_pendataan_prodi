@@ -48,7 +48,10 @@
                     @enderror
                 </div>
                 <div class="mb-8">
-                    <label class="block text-gray-700 text-lg">Kata Sandi</label>
+                    <div class="flex justify-between items-center">
+                        <label class="block text-gray-700 text-lg">Kata Sandi</label>
+                        <a class="text-orange-500 text-sm" href="{{ route('password.request') }}">Lupa Password?</a>
+                    </div>
                     <div class="relative">
                         <input id="password" class="w-full px-4 py-3 border rounded-lg text-lg @error('password') border-red-500 @enderror" placeholder="Masukkan password"
                             type="password" name="password" required />
