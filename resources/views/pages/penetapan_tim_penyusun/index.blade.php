@@ -80,9 +80,9 @@
                         </td>
                         <td
                             class="px-4 py-2 md:px-5 md:py-5 border-b border-gray-200 {{ $loop->iteration % 2 == 0 ? 'bg-gray-100' : 'bg-white' }} text-sm">
-                            <div class="flex flex-row gap-2">
+                            <div class="flex flex-row gap-1">
                                 <button onclick="openEditModal({{ $user->toJson() }}, '{{ $user->surat_tugas }}')"
-                                    class="w-auto bg-blue-500 hover:bg-blue-700 text-white text-xs font-bold py-1 px-2 rounded">
+                                    class="w-auto bg-blue-500 hover:bg-blue-700 text-white text-xs font-bold py-1 px-2 rounded-l-sm">
                                     <svg class="w-4 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                         fill="none" viewBox="0 0 24 24">
                                         <path stroke="currentColor" stroke-linecap="square" stroke-linejoin="round"
@@ -92,7 +92,7 @@
                                 </button>
                                 <button
                                     onclick="openDeleteModal('{{ $user->nama }}','{{ route('penetapan_tim_penyusun.destroy', $user->id) }}')"
-                                    class="w-auto bg-red-500 hover:bg-red-700 text-xs font-bold py-1 px-2 rounded">
+                                    class="w-auto bg-red-500 hover:bg-red-700 text-xs font-bold py-1 px-2 rounded-r-sm">
                                     <svg class="w-4 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                                         fill="none" viewBox="0 0 24 24">
                                         <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"

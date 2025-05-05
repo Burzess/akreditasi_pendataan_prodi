@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PenetapanTimPenyusunRequest;
 use App\Traits\FileStorageTrait;
 use App\Models\Kriteria;
 use App\Models\PenetapanTimPenyusun;
@@ -9,8 +10,6 @@ use Cache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Validator;
-
 
 class PenetapanTimPenyusunController extends Controller
 {
@@ -50,29 +49,11 @@ class PenetapanTimPenyusunController extends Controller
         return view('pages.penetapan_tim_penyusun.form_penetapan', compact('allKriterias'));
     }
 
-    protected function handleValidationError($request, $validator, $user = null)
-    {
-        return Redirect::back()
-            ->withErrors($validator)
-            ->withInput()
-            ->with('edit_user', $user);
-    }
-
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(PenetapanTimPenyusunRequest $request)
     {
-        $validatedData = Validator::make($request->all(), [
-            'nama_PIC' => 'required|string|max:255',
-            'kriteria_id' => 'required|exists:kriterias,id',
-            'surat_tugas' => 'required|file|mimes:pdf,doc,docx|max:2048',
-        ]);
-
-        if ($validatedData->fails()) {
-            return $this->handleValidationError($request, $validatedData);
-        }
-
         PenetapanTimPenyusun::create([
             'nama_PIC' => $request['nama_PIC'],
             'kriteria_id' => $request['kriteria_id'],
@@ -86,19 +67,9 @@ class PenetapanTimPenyusunController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, PenetapanTimPenyusun $penetapanTimPenyusun)
+    public function update(PenetapanTimPenyusunRequest $request, PenetapanTimPenyusun $penetapanTimPenyusun)
     {
         try {
-            $validatedData = Validator::make($request->all(), [
-                'nama_PIC' => 'required|string|max:255',
-                'kriteria_id' => 'required|integer',
-                'surat_tugas' => 'nullable|file|mimes:pdf,doc,docx|max:2048',
-            ]);
-
-            if ($validatedData->fails()) {
-                return $this->handleValidationError($request, $validatedData);
-            }
-
             $data = $request->except('surat_tugas');
 
             if ($request->hasFile('surat_tugas')) {

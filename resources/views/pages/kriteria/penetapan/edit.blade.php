@@ -106,7 +106,7 @@
                 @if ($section == 'ikt' || $section == 'iku')
                     <button type="submit" id="submit-button"
                         class="text-white px-4 py-2 rounded-md text-sm bg-blue-600 hover:bg-blue-700 transition-colors">
-                        <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                        <i class="fa fa-pencil" aria-hidden="true"></i> Perbarui
                     </button>
                 @else
                     <button type="submit" id="submit-button"

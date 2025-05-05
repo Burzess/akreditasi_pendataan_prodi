@@ -123,7 +123,7 @@
                     <li>
                         <a href="{{ route('kerangka.indikator_kinerja') }}"
                             class="flex items-center w-full p-2 text-white transition duration-200 rounded-lg pl-11 group hover:bg-blue-600 @if (request()->route()->getName() == 'kerangka.indikator_kinerja') bg-blue-600 shadow-md @endif">
-                            Indikato Kinerja dan Kualitas
+                            Indikator Kinerja dan Kualitas
                         </a>
                     </li>
                     <div class="border-b border-gray-400 w-44 mx-auto"></div>

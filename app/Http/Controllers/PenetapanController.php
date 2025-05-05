@@ -128,67 +128,82 @@ class PenetapanController extends Controller
 
     public function update(Request $request, $kriteria_id, $penetapan_id)
     {
-        $section = $request->input('section', 'iku');
+        try {
+            $section = $request->input('section', 'iku');
 
-        $rules = [];
+            $rules = [];
 
-        if ($section == 'iku') {
-            $rules = [
-                'keterangan_iku' => 'required|string',
-                'target_iku' => 'required|string',
-                'capaian_iku' => 'required|numeric|min:0|max:100',
-            ];
-        } elseif ($section == 'ikt') {
-            $rules = [
-                'keterangan_ikt' => 'required|string',
-                'target_ikt' => 'required|string',
-                'capaian_ikt' => 'required|numeric|min:0|max:100',
-            ];
-        } elseif ($section == 'dokumen') {
-            $rules = [
-                'RENTRA' => 'nullable|mimes:pdf,doc,docx|max:2048',
-                'RENOP' => 'nullable|mimes:pdf,doc,docx|max:2048',
-                'SK' => 'nullable|mimes:pdf,doc,docx|max:2048',
-                'standar_mutu' => 'nullable|mimes:pdf,doc,docx|max:2048',
-            ];
-        }
+            if ($section == 'iku') {
+                $rules = [
+                    'keterangan_iku' => 'required|string',
+                    'target_iku' => 'required|string',
+                    'capaian_iku' => 'required|numeric|min:0|max:100',
+                ];
+            } elseif ($section == 'ikt') {
+                $rules = [
+                    'keterangan_ikt' => 'required|string',
+                    'target_ikt' => 'required|string',
+                    'capaian_ikt' => 'required|numeric|min:0|max:100',
+                ];
+            } elseif ($section == 'dokumen') {
+                $rules = [
+                    'RENTRA' => 'nullable|mimes:pdf,doc,docx|max:2048',
+                    'RENOP' => 'nullable|mimes:pdf,doc,docx|max:2048',
+                    'SK' => 'nullable|mimes:pdf,doc,docx|max:2048',
+                    'standar_mutu' => 'nullable|mimes:pdf,doc,docx|max:2048',
+                ];
+            }
 
-        $validatedData = $request->validate($rules);
+            $validatedData = $request->validate($rules);
 
-        $penetapan = Penetapan::where('kriteria_id', $kriteria_id)->findOrFail($penetapan_id);
+            $penetapan = Penetapan::where('kriteria_id', $kriteria_id)->findOrFail($penetapan_id);
 
-        if ($section == 'iku' && $penetapan->iku) {
-            $penetapan->iku->update([
-                'keterangan' => $validatedData['keterangan_iku'],
-                'target' => $validatedData['target_iku'],
-                'capaian' => $validatedData['capaian_iku'],
-            ]);
-        } elseif ($section == 'ikt' && $penetapan->ikt) {
-            $penetapan->ikt->update([
-                'keterangan' => $validatedData['keterangan_ikt'],
-                'target' => $validatedData['target_ikt'],
-                'capaian' => $validatedData['capaian_ikt'],
-            ]);
-        } elseif ($section == 'dokumen') {
-            $dokumenFields = ['RENTRA', 'RENOP', 'SK', 'standar_mutu'];
-
-            foreach ($dokumenFields as $field) {
-                if ($request->hasFile($field)) {
-                    if ($penetapan->$field && Storage::disk('public')->exists($penetapan->$field)) {
-                        Storage::disk('public')->delete($penetapan->$field);
+            $updatedSection = '';
+            if ($section == 'iku' && $penetapan->iku) {
+                $penetapan->iku->update([
+                    'keterangan' => $validatedData['keterangan_iku'],
+                    'target' => $validatedData['target_iku'],
+                    'capaian' => $validatedData['capaian_iku'],
+                ]);
+                $updatedSection = 'Data IKU';
+            } elseif ($section == 'ikt' && $penetapan->ikt) {
+                $penetapan->ikt->update([
+                    'keterangan' => $validatedData['keterangan_ikt'],
+                    'target' => $validatedData['target_ikt'],
+                    'capaian' => $validatedData['capaian_ikt'],
+                ]);
+                $updatedSection = 'Data IKT';
+            } elseif ($section == 'dokumen') {
+                $dokumenFields = ['RENTRA', 'RENOP', 'SK', 'standar_mutu'];
+                $updatedDocs = [];
+                foreach ($dokumenFields as $field) {
+                    if ($request->hasFile($field)) {
+                        if ($penetapan->$field && Storage::disk('public')->exists($penetapan->$field)) {
+                            Storage::disk('public')->delete($penetapan->$field);
+                        }
+                        $penetapan->$field = $this->simpanFile($request->file($field), "penetapan/{$field}", strtoupper($field));
+                        $updatedDocs[] = $field;
                     }
-
-                    $penetapan->$field = $this->simpanFile($request->file($field), "penetapan/{$field}", strtoupper($field));
+                }
+                if (count($updatedDocs) > 0) {
+                    $updatedSection = 'Dokumen: ' . implode(', ', $updatedDocs);
+                } else {
+                    $updatedSection = 'Dokumen (tidak ada file yang diunggah)';
                 }
             }
+
+            $penetapan->updated_by = auth()->id();
+            $penetapan->save();
+
+            $message = 'Penetapan berhasil diperbarui.';
+            if ($updatedSection) {
+                $message = $updatedSection . ' berhasil diperbarui.';
+            }
+
+            return redirect()->route('penetapan.index', $kriteria_id)->with('success', $message);
+        } catch (\Exception $e) {
+            \Log::error($e->getMessage());
+            return redirect()->back()->withErrors(['error' => 'Gagal memperbarui data: ' . $e->getMessage()]);
         }
-
-        $penetapan->updated_by = auth()->id();
-        $penetapan->save();
-
-        return redirect()->route('penetapan.index', $kriteria_id)->with('success', 'Penetapan berhasil diperbarui.');
     }
-
-
-
 }

@@ -79,7 +79,7 @@ class PengendalianController extends Controller
             'created_by' => auth()->id(),
         ]);
 
-        return redirect()->route('pengendalian.index', ['kriteria_id' => $request->kriteria_id])->with('success', 'Data pengendalian berhasil disimpan.');
+        return redirect()->route('pengendalian.index', ['kriteria_id' => $request->kriteria_id])->with('success', 'Dokumen pengendalian berhasil disimpan.');
     }
 
     public function edit($kriteria_id, Pengendalian $pengendalian)
@@ -108,7 +108,7 @@ class PengendalianController extends Controller
         $pengendalian->updated_by = auth()->id();
         $pengendalian->save();
 
-        return redirect()->route('pengendalian.index', ['kriteria_id' => $pengendalian->kriteria_id])->with('success', 'Data pengendalian berhasil diperbarui.');
+        return redirect()->route('pengendalian.index', ['kriteria_id' => $pengendalian->kriteria_id])->with('success', 'Dokumen pengendalian berhasil diperbarui.');
     }
 
 }

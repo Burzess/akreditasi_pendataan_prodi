@@ -29,10 +29,6 @@ class PenetapanTimPenyusun extends Model
         'updated_by',
     ];
 
-    public function suratTugas(){
-        return $this->belongsTo(File::class);
-    }
-    
     public function kriteria()
     {
         return $this->belongsTo(Kriteria::class);

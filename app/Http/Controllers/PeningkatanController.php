@@ -79,7 +79,7 @@ class PeningkatanController extends Controller
             'created_by' => auth()->id(),
         ]);
 
-        return redirect()->route('peningkatan.index', ['kriteria_id' => $request->kriteria_id])->with('success', 'Data peningkatan berhasil disimpan.');
+        return redirect()->route('peningkatan.index', ['kriteria_id' => $request->kriteria_id])->with('success', 'Dokumen peningkatan berhasil disimpan.');
     }
 
     public function edit($kriteria_id, Peningkatan $peningkatan)
@@ -120,7 +120,7 @@ class PeningkatanController extends Controller
             $peningkatan->save();
 
             return redirect()->route('peningkatan.index', ['kriteria_id' => $kriteria_id])
-                ->with('success', 'Data peningkatan berhasil diperbarui.');
+                ->with('success', 'Dokumen peningkatan berhasil diperbarui.');
         } catch (\Exception $e) {
             return redirect()->route('peningkatan.edit', ['kriteria_id' => $kriteria_id, 'peningkatan' => $peningkatan_id])
                 ->with('error', 'Gagal memperbarui peningkatan.');

@@ -88,7 +88,7 @@ class EvaluasiController extends Controller
             'created_by' => auth()->id(),
         ]);
 
-        return redirect()->route('evaluasi.index', ['kriteria_id' => $request->kriteria_id])->with('success', 'Evaluasi berhasil disimpan.');
+        return redirect()->route('evaluasi.index', ['kriteria_id' => $request->kriteria_id])->with('success', 'Dokumen evaluasi berhasil disimpan.');
     }
 
     public function edit($kriteria_id, Evaluasi $evaluasi)
@@ -127,7 +127,7 @@ class EvaluasiController extends Controller
         $evaluasi->updated_by = auth()->id();
         $evaluasi->save();
 
-        return redirect()->route('evaluasi.index', ['kriteria_id' => $evaluasi->kriteria_id])->with('success', 'Evaluasi berhasil diperbarui.');
+        return redirect()->route('evaluasi.index', ['kriteria_id' => $evaluasi->kriteria_id])->with('success', 'Dokumen evaluasi berhasil diperbarui.');
     }
 
 }

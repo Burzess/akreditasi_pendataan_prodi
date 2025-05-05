@@ -13,6 +13,13 @@
         ]" />
     </header>
 
+    <div class="flex justify-end mb-4">
+        <a href="{{ route('laporan_evaluasi_diri') }}"
+            class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700 transition-colors">
+            Kembali
+        </a>
+    </div>
+
     @if ($suplemenProgramStudis)
         <div class="mb-6">
             <div class="bg-indigo-600 text-white p-4 rounded-t-lg">

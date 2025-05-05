@@ -23,7 +23,8 @@
         <div class="p-6 mx-auto bg-white border border-gray-200 rounded-lg shadow-md max-w-screen mt-4">
             <h3 class="mb-3 text-2xl font-semibold text-center text-gray-800">Kondisi Eksternal</h3>
             <!-- Konten Kondisi Eksternal -->
-            <div id="preface-content" class="p-3 mx-auto bg-gray-50 rounded-md text-gray-700 text-break overflow-auto max-w-full">
+            <div id="preface-content"
+                class="p-3 mx-auto bg-gray-50 rounded-md text-gray-700 text-break overflow-auto max-w-full">
                 {!! $kondisiEksternal->content ?? 'Belum ada kondisi eksternal yang tersedia.' !!}
             </div>
             <!-- Tombol Create/Update -->
@@ -108,6 +109,24 @@
 
 @section('scripts')
     <script>
+        @if (session('success'))
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+
+        @if (session('error'))
+            iziToast.error({
+                title: 'Gagal',
+                message: '{{ session('error') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+
         function disableButton(form) {
             const button = form.querySelector('#submit-button');
             button.disabled = true;

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\KondisiEksternal;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class KondisiEksternalController extends Controller
 {
@@ -18,8 +19,12 @@ class KondisiEksternalController extends Controller
      */
     public function index()
     {
-        $kondisiEksternal = KondisiEksternal::where('periode_id', $this->periodeId)->first();
-        return view('pages.kondisi_eksternal', compact('kondisiEksternal'));
+        try {
+            $kondisiEksternal = KondisiEksternal::where('periode_id', $this->periodeId)->first();
+            return view('pages.kondisi_eksternal', compact('kondisiEksternal'));
+        } catch (\Exception $e) {
+            return back()->with('error', 'Terjadi kesalahan saat mengambil data kondisi eksternal.');
+        }
     }
 
     /**
@@ -27,13 +32,22 @@ class KondisiEksternalController extends Controller
      */
     public function store(Request $request)
     {
-        $content = $request->input('content');
-        $newKondisiEksternal = new KondisiEksternal();
-        $newKondisiEksternal->periode_id = $this->periodeId;
-        $newKondisiEksternal->content = $content;
-        $newKondisiEksternal->save();
+        try {
+            DB::beginTransaction();
 
-        return redirect()->route('kondisiEksternal.index');
+            $content = $request->input('content');
+            $newKondisiEksternal = new KondisiEksternal();
+            $newKondisiEksternal->periode_id = $this->periodeId;
+            $newKondisiEksternal->content = $content;
+            $newKondisiEksternal->save();
+
+            DB::commit();
+            return redirect()->route('kondisiEksternal.index')
+                ->with('success', 'Kondisi eksternal berhasil disimpan.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Terjadi kesalahan saat menyimpan kondisi eksternal.');
+        }
     }
 
     /**
@@ -41,12 +55,21 @@ class KondisiEksternalController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $content = $request->input('content');
-        $kondisiEksternal = KondisiEksternal::findOrFail($id);
-        $kondisiEksternal->content = $content;
-        $kondisiEksternal->save();
+        try {
+            DB::beginTransaction();
 
-        return redirect()->route('kondisiEksternal.index');
+            $content = $request->input('content');
+            $kondisiEksternal = KondisiEksternal::findOrFail($id);
+            $kondisiEksternal->content = $content;
+            $kondisiEksternal->save();
+
+            DB::commit();
+            return redirect()->route('kondisiEksternal.index')
+                ->with('success', 'Kondisi eksternal berhasil diperbarui.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Terjadi kesalahan saat memperbarui kondisi eksternal.');
+        }
     }
     
 }

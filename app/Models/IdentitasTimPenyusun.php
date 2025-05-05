@@ -14,7 +14,6 @@ class IdentitasTimPenyusun extends Model
 
     protected $fillable = [
         'periode_id',
-        'identitas_tim_penyusuns',
         'nama',
         'NIP',
         'jabatan',

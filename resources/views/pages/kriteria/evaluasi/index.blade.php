@@ -153,3 +153,25 @@
         @endif
     </div>
 @endsection
+
+@section('scripts')
+    <script>
+        @if (session('success'))
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+
+        @if (session('error'))
+            iziToast.error({
+                title: 'Gagal',
+                message: '{{ session('error') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+    </script>
+@endsection

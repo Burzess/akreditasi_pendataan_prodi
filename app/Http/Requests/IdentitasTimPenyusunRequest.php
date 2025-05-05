@@ -12,9 +12,15 @@ class IdentitasTimPenyusunRequest extends FormRequest
 
     public function rules()
     {
+        $id = $this->route('identitas_tim_penyusun') ?? $this->route('id');
         return [
             'nama' => 'required|string|max:255',
-            'NIP' => 'required|numeric|digits:12',
+            'NIP' => [
+                'required',
+                'numeric',
+                'digits:12',
+                'unique:identitas_tim_penyusuns,NIP' . ($id ? ',' . $id : ''),
+            ],
             'jabatan' => 'required|string|max:100',
         ];
     }
@@ -31,6 +37,7 @@ class IdentitasTimPenyusunRequest extends FormRequest
                 "{$key}.max" => "{$field} tidak boleh lebih dari " . ($key === 'nama' ? 255 : 100) . " karakter.",
                 "{$key}.numeric" => "{$field} harus berupa angka.",
                 "{$key}.digits" => "{$field} harus 12 digit.",
+                "{$key}.unique" => "{$field} sudah terdaftar.",
             ];
         })->toArray();
     }

@@ -118,7 +118,8 @@
                                 <tr>
                                     <td class="py-2 px-4 text-left">Laporan Rapat Tindak Lanjut</td>
                                     <td class="py-4 px-4 text-left">
-                                        <a href="{{ route('private.file', $peningkatan->laporan_rapat_tindak_lanjut) }}" target="_blank"
+                                        <a href="{{ route('private.file', $peningkatan->laporan_rapat_tindak_lanjut) }}"
+                                            target="_blank"
                                             class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
                                             <i class="fas fa-eye"></i> Lihat
                                         </a>
@@ -152,4 +153,26 @@
             </script>
         @endif
     </div>
+@endsection
+
+@section('scripts')
+    <script>
+        @if (session('success'))
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+
+        @if (session('error'))
+            iziToast.error({
+                title: 'Gagal',
+                message: '{{ session('error') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+    </script>
 @endsection

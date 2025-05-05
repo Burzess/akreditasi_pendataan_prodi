@@ -138,10 +138,12 @@
                                 <tr>
                                     <td class="py-2 px-4 text-left">RENTRA</td>
                                     <td class="py-4 px-4 text-left">
-                                        <a href="{{ route('private.file', $penetapan->RENTRA) }}" target="_blank" class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
+                                        <a href="{{ route('private.file', $penetapan->RENTRA) }}" target="_blank"
+                                            class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
                                             <i class="fas fa-eye"></i> Lihat
                                         </a>
-                                        <a href="{{ route('penetapan.edit', ['kriteria_id' => $penetapan->kriteria_id, 'penetapan' => $penetapan->id, 'section' => 'RENTRA']) }}" class="text-white px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 transition-colors">
+                                        <a href="{{ route('penetapan.edit', ['kriteria_id' => $penetapan->kriteria_id, 'penetapan' => $penetapan->id, 'section' => 'RENTRA']) }}"
+                                            class="text-white px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 transition-colors">
                                             <i class="fas fa-edit"></i> Perbarui
                                         </a>
                                     </td>
@@ -149,10 +151,12 @@
                                 <tr>
                                     <td class="py-4 px-4 text-left">RENOP</td>
                                     <td class="py-4 px-4 text-left">
-                                        <a href="{{ route('private.file', $penetapan->RENOP) }}" target="_blank" class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
+                                        <a href="{{ route('private.file', $penetapan->RENOP) }}" target="_blank"
+                                            class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
                                             <i class="fas fa-eye"></i> Lihat
                                         </a>
-                                        <a href="{{ route('penetapan.edit', ['kriteria_id' => $penetapan->kriteria_id, 'penetapan' => $penetapan->id, 'section' => 'RENOP']) }}" class="text-white px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 transition-colors">
+                                        <a href="{{ route('penetapan.edit', ['kriteria_id' => $penetapan->kriteria_id, 'penetapan' => $penetapan->id, 'section' => 'RENOP']) }}"
+                                            class="text-white px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 transition-colors">
                                             <i class="fas fa-edit"></i> Perbarui
                                         </a>
                                     </td>
@@ -160,10 +164,12 @@
                                 <tr>
                                     <td class="py-4 px-4 text-left">SK Rektor/SK Dekan</td>
                                     <td class="py-4 px-4 text-left">
-                                        <a href="{{ route('private.file', $penetapan->SK) }}" target="_blank" class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
+                                        <a href="{{ route('private.file', $penetapan->SK) }}" target="_blank"
+                                            class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
                                             <i class="fas fa-eye"></i> Lihat
                                         </a>
-                                        <a href="{{ route('penetapan.edit', ['kriteria_id' => $penetapan->kriteria_id, 'penetapan' => $penetapan->id, 'section' => 'SK']) }}" class="text-white px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 transition-colors">
+                                        <a href="{{ route('penetapan.edit', ['kriteria_id' => $penetapan->kriteria_id, 'penetapan' => $penetapan->id, 'section' => 'SK']) }}"
+                                            class="text-white px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 transition-colors">
                                             <i class="fas fa-edit"></i> Perbarui
                                         </a>
                                     </td>
@@ -171,10 +177,12 @@
                                 <tr>
                                     <td class="py-4 px-4 text-left">Standar Mutu</td>
                                     <td class="py-4 px-4 text-left">
-                                        <a href="{{ route('private.file', $penetapan->standar_mutu) }}" target="_blank" class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
+                                        <a href="{{ route('private.file', $penetapan->standar_mutu) }}" target="_blank"
+                                            class="text-white mr-2 px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 transition-colors">
                                             <i class="fas fa-eye"></i> Lihat
                                         </a>
-                                        <a href="{{ route('penetapan.edit', ['kriteria_id' => $penetapan->kriteria_id, 'penetapan' => $penetapan->id, 'section' => 'standar_mutu']) }}" class="text-white px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 transition-colors">
+                                        <a href="{{ route('penetapan.edit', ['kriteria_id' => $penetapan->kriteria_id, 'penetapan' => $penetapan->id, 'section' => 'standar_mutu']) }}"
+                                            class="text-white px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 transition-colors">
                                             <i class="fas fa-edit"></i> Perbarui
                                         </a>
                                     </td>
@@ -190,4 +198,26 @@
             </script>
         @endif
     </div>
+@endsection
+
+@section('scripts')
+    <script>
+        @if (session('success'))
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+
+        @if (session('error'))
+            iziToast.error({
+                title: 'Gagal',
+                message: '{{ session('error') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+    </script>
 @endsection

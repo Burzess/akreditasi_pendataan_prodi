@@ -17,6 +17,13 @@
         ]" />
     </header>
 
+    <div class="flex justify-end mb-4">
+        <a href="{{ route('kriteria.show', ['kriteria_id' => $kriteria_id]) }}"
+            class="bg-gray-600 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-700 transition-colors">
+            Kembali
+        </a>
+    </div>
+
     {{-- Loading Overlay --}}
     <x-loading-overlay id="loading-overlay" />
     {{-- End Loading Overlay --}}

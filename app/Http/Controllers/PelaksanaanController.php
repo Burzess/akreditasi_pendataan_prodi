@@ -80,9 +80,9 @@ class PelaksanaanController extends Controller
                 'created_by' => auth()->id(),
             ]);
 
-            return redirect()->route('pelaksanaan.index', ['kriteria_id' => $kriteria_id])->with('success', 'Pelaksanaan berhasil disimpan.');
+            return redirect()->route('pelaksanaan.index', ['kriteria_id' => $kriteria_id])->with('success', 'Dokumen pelaksanaan berhasil disimpan.');
         } catch (\Exception $e) {
-            return redirect()->route('pelaksanaan.create', ['kriteria_id' => $kriteria_id])->with('error', 'Gagal menyimpan pelaksanaan.');
+            return redirect()->route('pelaksanaan.create', ['kriteria_id' => $kriteria_id])->with('error', 'Gagal mengupload dokumen.');
         }
     }
 
@@ -117,7 +117,7 @@ class PelaksanaanController extends Controller
 
         $pelaksanaan->save();
 
-        return redirect()->route('pelaksanaan.index', $kriteria_id)->with('success', 'Data berhasil diperbarui!');
+        return redirect()->route('pelaksanaan.index', $kriteria_id)->with('success', 'Dokumen pelaksanaan berhasil diperbarui!');
     }
 
 
