@@ -37,7 +37,7 @@ class IdentitasTimPenyusunRequest extends FormRequest
                 "{$key}.max" => "{$field} tidak boleh lebih dari " . ($key === 'nama' ? 255 : 100) . " karakter.",
                 "{$key}.numeric" => "{$field} harus berupa angka.",
                 "{$key}.digits" => "{$field} harus 12 digit.",
-                "{$key}.unique" => "{$field} sudah terdaftar.",
+                "{$key}.unique" => "{$field} telah tersedia",
             ];
         })->toArray();
     }
