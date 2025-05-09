@@ -16,8 +16,10 @@
         <div class="flex items-center gap-2 w-full">
             <button onclick="openCreateModal()"
                 class="flex items-center bg-green-600 text-white px-3 py-2 rounded-md text-sm hover:bg-green-700 transition-colors">
-                <svg class="w-5 h-5 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12h4m-2 2v-4M4 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                <svg class="w-5 h-5 mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 12h4m-2 2v-4M4 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                 </svg>
                 Tambah Anggota
             </button>
@@ -117,10 +119,6 @@
         @csrf
         @method('DELETE')
         <div class="bg-white rounded-lg shadow-lg p-4 md:p-6 w-11/12 md:max-w-sm">
-            <button type="button" class="absolute top-2 right-2 text-gray-500 hover:text-gray-700"
-                onclick="this.closest('form').classList.add('hidden')">
-                ✕
-            </button>
             <div class="text-center">
                 <svg class="mx-auto mb-4 text-gray-800 w-10 h-10 md:w-12 md:h-12" aria-hidden="true"
                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
@@ -135,7 +133,7 @@
                     class="submit-button w-full md:w-auto text-xs md:text-sm text-white bg-red-600 hover:bg-red-700 font-medium rounded-lg px-4 py-2 md:px-5 md:py-2.5">
                     Ya, saya yakin
                 </button>
-                <button type="button"
+                <button type="button" onclick="this.closest('form').classList.add('hidden')"
                     class="mt-2 md:mt-3 w-full md:w-auto text-xs md:text-sm font-medium text-gray-900 bg-white rounded-lg border border-gray-300 hover:bg-gray-100 px-4 py-2 md:px-5 md:py-2.5">
                     Tidak, batalkan
                 </button>
@@ -145,14 +143,16 @@
 
     <!-- Modal Create/Edit -->
     <div id="task-modal" class="hidden fixed inset-0 bg-gray-900/50 backdrop-blur-md flex justify-center items-center z-50">
-        <form method="POST" id="task-form" class="bg-white rounded-lg p-4 md:p-6 w-11/12 md:w-1/2 lg:w-1/3">
+        <form method="POST" id="task-form" onsubmit="disableButton(this)"
+            class="bg-white rounded-lg p-4 md:p-6 w-11/12 md:w-1/2 lg:w-1/3">
             @csrf
             <input type="hidden" name="_method" value="POST">
 
             <h2 id="modal-title" class="text-lg md:text-xl font-bold mb-3 md:mb-4">Tambah Anggota</h2>
 
             <div class="mb-3 md:mb-4">
-                <label class="block text-gray-700 mb-1 text-xs md:text-sm">Nama PIC <span class="text-red-500">*</span></label>
+                <label class="block text-gray-700 mb-1 text-xs md:text-sm">Nama PIC <span
+                        class="text-red-500">*</span></label>
                 <select name="PIC" id="PIC"
                     class="w-full px-2 md:px-3 py-1.5 md:py-2 border rounded-lg text-xs md:text-sm @error('PIC') border-red-500 @enderror">
                     <option value="" disabled selected>Pilih PIC</option>
@@ -167,7 +167,8 @@
             </div>
 
             <div class="mb-3 md:mb-4">
-                <label class="block text-gray-700 mb-1 text-xs md:text-sm">Nama Anggota <span class="text-red-500">*</span></label>
+                <label class="block text-gray-700 mb-1 text-xs md:text-sm">Nama Anggota <span
+                        class="text-red-500">*</span></label>
                 <input type="text" name="nama_anggota" id="nama_anggota"
                     class="w-full px-2 md:px-3 py-1.5 md:py-2 border rounded-lg text-xs md:text-sm @error('nama_anggota') border-red-500 @enderror"
                     value="{{ old('nama_anggota') }}">
@@ -177,7 +178,8 @@
             </div>
 
             <div class="mb-3 md:mb-4">
-                <label class="block text-gray-700 mb-1 text-xs md:text-sm">Kriteria <span class="text-red-500">*</span></label>
+                <label class="block text-gray-700 mb-1 text-xs md:text-sm">Kriteria <span
+                        class="text-red-500">*</span></label>
                 <select name="kriteria_id" id="kriteria_id"
                     class="w-full px-2 md:px-3 py-1.5 md:py-2 border rounded-lg text-xs md:text-sm block @error('kriteria_id') border-red-500 @enderror">
                     <option value="" disabled selected>Pilih Kriteria</option>
@@ -194,8 +196,7 @@
             <div class="mb-3 md:mb-4">
                 <label class="block text-gray-700 mb-1 text-xs md:text-sm">Deskripsi</label>
                 <textarea name="deskripsi" id="deskripsi" rows="3"
-                    class="w-full px-2 md:px-3 py-1.5 md:py-2 border rounded-lg text-xs md:text-sm @error('deskripsi') border-red-500 @enderror"
-                >{{ old('deskripsi') }}</textarea>
+                    class="w-full px-2 md:px-3 py-1.5 md:py-2 border rounded-lg text-xs md:text-sm @error('deskripsi') border-red-500 @enderror">{{ old('deskripsi') }}</textarea>
                 @error('deskripsi')
                     <div class="text-red-500 text-xs md:text-sm">{{ $message }}</div>
                 @enderror
@@ -203,11 +204,11 @@
 
             <div class="flex flex-col md:flex-row justify-end space-y-2 md:space-y-0 md:space-x-3 mt-4">
                 <button type="button" onclick="closeModal()"
-                    class="submit-button w-full md:w-auto bg-gray-300 hover:bg-gray-400 text-xs md:text-sm text-gray-700 px-3 md:px-4 py-2 rounded-lg">
+                    class="w-full md:w-auto bg-gray-300 hover:bg-gray-400 text-xs md:text-sm text-gray-700 px-3 md:px-4 py-2 rounded-lg">
                     Batal
                 </button>
                 <button type="submit"
-                    class="w-full md:w-auto bg-green-600 hover:bg-green-700 text-xs md:text-sm text-white px-3 md:px-4 py-2 rounded-lg">
+                    class="submit-button w-full md:w-auto bg-green-600 hover:bg-green-700 text-xs md:text-sm text-white px-3 md:px-4 py-2 rounded-lg">
                     Simpan
                 </button>
             </div>

@@ -21,17 +21,6 @@
         </a>
     </div>
 
-    @if (session('success'))
-        <script>
-            iziToast.success({
-                title: 'Berhasil',
-                message: '{{ session('success') }}',
-                position: 'topRight',
-                timeout: 5000
-            });
-        </script>
-    @endif
-
     @if ($analisisPenetapanProgram)
         <div class="bg-white shadow-md rounded-md overflow-hidden">
             <div class="bg-slate-700 text-white p-4">
@@ -49,7 +38,8 @@
                         <tr class="border border-gray-300 bg-gray-50 hover:bg-gray-100 transition">
                             <td class="p-4 text-center">SWOT</td>
                             <td class="p-4 flex space-x-3 justify-center">
-                                <a href="{{ route('private.file', ['filename' => $analisisPenetapanProgram->dokumen_SWOT]) }}" target="_blank"
+                                <a href="{{ route('private.file', ['filename' => $analisisPenetapanProgram->dokumen_SWOT]) }}"
+                                    target="_blank"
                                     class="px-4 py-2 text-white bg-blue-700 hover:bg-cyan-800 rounded-md transition">
                                     Preview
                                 </a>
@@ -68,4 +58,26 @@
             window.location.href = '{{ route('analisis_penetapan_program.create') }}';
         </script>
     @endif
+@endsection
+
+@section('scripts')
+    <script>
+        @if (session('success'))
+            iziToast.success({
+                title: 'Berhasil',
+                message: '{{ session('success') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+
+        @if (session('error'))
+            iziToast.error({
+                title: 'Gagal',
+                message: '{{ session('error') }}',
+                position: 'topRight',
+                timeout: 5000
+            });
+        @endif
+    </script>
 @endsection

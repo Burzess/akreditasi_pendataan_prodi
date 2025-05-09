@@ -24,14 +24,6 @@
         </a>
     </div>
 
-    @if (session('success'))
-        <x-alert color="green" type="success" message="{{ session('success') }}" />
-    @endif
-
-    @if (session('error'))
-        <x-alert color="red" type="error" message="{{ session('error') }}" />
-    @endif
-
     <div class="container mt-4">
         @if ($pengendalian)
             <!-- Data IKU Section -->

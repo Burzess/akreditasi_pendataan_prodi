@@ -27,7 +27,7 @@ class PenetapanTimPenyusunController extends Controller
     public function index()
     {
         $timPenyusuns = PenetapanTimPenyusun::where('periode_id', $this->periodeId)
-            ->with('kriteria', 'suratTugas')
+            ->with('kriteria')
             ->get();
 
         $allKriterias = Cache::remember('all_kriterias', 3600, function () {
